@@ -23,6 +23,7 @@
       --shadow: 0 1px 3px rgba(16, 32, 48, 0.06), 0 4px 14px rgba(16, 32, 48, 0.04);
     }
     * { box-sizing: border-box; }
+    html, body { overflow-x: hidden; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
@@ -295,6 +296,7 @@
       padding: 14px 18px;
       border-bottom: 1px solid var(--border);
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
@@ -303,11 +305,57 @@
     .card-hint { font-size: 0.78rem; color: var(--muted); }
     .chart-box {
       padding: 16px;
-      min-height: 490px;
+      min-height: 460px;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 12px;
       position: relative;
+    }
+    .donut-legend {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 6px 10px;
+      padding: 4px 2px 0;
+    }
+    .donut-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      border: 1px solid #eceae2;
+      background: #faf9f5;
+      font-size: 0.77rem;
+      line-height: 1.25;
+      text-align: left;
+      color: var(--text);
+      touch-action: manipulation;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .donut-legend-item.clickable { cursor: pointer; }
+    .donut-legend-item.clickable:hover {
+      background: #eef4f9;
+      border-color: #c5d9ea;
+    }
+    .donut-legend-text {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .donut-legend-name {
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .donut-legend-val {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 1px;
     }
     .note-banner {
       padding: 11px 18px;
@@ -356,7 +404,7 @@
     }
 
     /* Table */
-    .table-wrap { max-height: 550px; overflow-y: auto; }
+    .table-wrap { max-height: 550px; overflow-y: auto; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
     th {
       position: sticky;
@@ -492,6 +540,49 @@
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
       .search-wrap { width: 100%; }
       .tab-btn { min-width: 130px; flex: 1; }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 12px 12px 36px; }
+      h1 { font-size: 1.28rem; }
+      .subtitle { font-size: 0.82rem; }
+      .tab-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 8px;
+        gap: 6px;
+      }
+      .tab-bar::-webkit-scrollbar { display: none; }
+      .tab-btn {
+        flex: 0 0 auto;
+        min-width: 0;
+        padding: 7px 11px;
+        white-space: nowrap;
+      }
+      .tab-name { font-size: 0.82rem; }
+      .tab-meta { font-size: 0.7rem; }
+      .controls { gap: 8px; margin-bottom: 10px; }
+      .right-controls { width: 100%; gap: 8px; }
+      .seg-control { flex-wrap: wrap; max-width: 100%; }
+      .seg-btn { padding: 6px 8px; font-size: 0.74rem; }
+      .kpi-grid { gap: 8px; margin-bottom: 12px; }
+      .kpi-card { padding: 10px 12px; }
+      .kpi-val { font-size: 1.16rem; }
+      .kpi-label { font-size: 0.67rem; }
+      .kpi-sub { font-size: 0.71rem; }
+      .card-header { padding: 12px 14px; }
+      .chart-box { padding: 12px 10px; min-height: 300px; }
+      .donut-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+      .donut-legend-item { padding: 6px 7px; font-size: 0.73rem; }
+      .reconcile-card, .peer-card { padding: 12px 14px; }
+      .history-chart-box { padding: 10px 8px 6px; min-height: 240px; }
+      .history-legend { padding: 0 12px 10px; gap: 8px 12px; font-size: 0.73rem; }
+      .note-banner { padding: 10px 14px; font-size: 0.76rem; }
+      table { font-size: 0.78rem; }
+      th, td { padding: 7px 8px; }
+      .bridge-row { font-size: 0.77rem; }
     }
   </style>
 </head>
@@ -1392,7 +1483,7 @@
     }
 
     function renderDonut(box, node, kids, colors) {
-      const size = Math.min(box.clientWidth - 20, 460);
+      const size = Math.max(240, Math.min(box.clientWidth - 16, 440));
       const r = size / 2;
       const innerR = r * 0.54;
       const isOv = Boolean(node._isOverview);
@@ -1485,31 +1576,54 @@
       centerG.append("circle").attr("r", innerR - 4).attr("fill", "#fff");
       centerG.append("text")
         .attr("text-anchor", "middle")
-        .attr("y", -14)
-        .style("font-size", "22px")
+        .attr("y", -12)
+        .style("font-size", size < 310 ? "18px" : "22px")
         .style("font-weight", "800")
         .style("fill", "#14212b")
         .text(isOv ? fmtExact(node.value) : fmtMoney(node.value));
       centerG.append("text")
         .attr("text-anchor", "middle")
         .attr("y", 8)
-        .style("font-size", "12px")
+        .style("font-size", size < 310 ? "10.5px" : "12px")
         .style("fill", "#5a6872")
         .text(isOv ? "per Tacoma resident / yr" : "per year (annualized)");
       if (pathStack.length > 1) {
         centerG.append("text")
           .attr("text-anchor", "middle")
-          .attr("y", 34)
+          .attr("y", 30)
           .style("font-size", "12px")
           .style("font-weight", "700")
           .style("fill", "#1d5c8c")
           .text("← Back up");
       }
+
+      // Compact clickable color legend directly under the donut (great for mobile & quick scanning)
+      const legend = document.createElement("div");
+      legend.className = "donut-legend";
+      plotItems.forEach(item => {
+        const canDrill = Boolean(item.node._jumpTab || (item.node.children && item.node.children.length));
+        const pct = node.value ? (item.value / node.value * 100) : 0;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "donut-legend-item" + (canDrill ? " clickable" : "");
+        btn.innerHTML = `
+          <span class="swatch" style="background:${item.color}"></span>
+          <span class="donut-legend-text">
+            <span class="donut-legend-name" title="${item.node.name}">${item.node.name}</span>
+            <span class="donut-legend-val">${isOv ? fmtExact(item.value) + "/res" : fmtMoney(item.value)} · ${fmtPct(pct)}${canDrill ? " ▸" : ""}</span>
+          </span>
+        `;
+        if (canDrill) {
+          btn.onclick = () => handleNodeClick(item.node);
+        }
+        legend.appendChild(btn);
+      });
+      box.appendChild(legend);
     }
 
     function renderTreemap(box, node, kids, colors) {
-      const w = Math.max(340, box.clientWidth - 20);
-      const h = 470;
+      const w = Math.max(260, box.clientWidth - 16);
+      const h = w < 500 ? 370 : 470;
       const isOv = Boolean(node._isOverview);
       const flatRoot = d3.hierarchy({
         name: node.name,
@@ -1577,11 +1691,13 @@
     function renderBars(box, node, kids, colors) {
       const top = kids.slice(0, 18);
       const isOv = Boolean(node._isOverview);
-      const w = Math.max(340, box.clientWidth - 24);
-      const rowH = isOv ? 42 : 26;
-      const h = Math.max(240, top.length * rowH + 24);
-      const margin = { top: 6, right: 92, bottom: 10, left: 195 };
-      const innerW = Math.max(100, w - margin.left - margin.right);
+      const w = Math.max(260, box.clientWidth - 16);
+      const isNarrow = w < 480;
+      const rowH = isOv ? 40 : 28;
+      const h = Math.max(220, top.length * rowH + 20);
+      const margin = { top: 6, right: isNarrow ? 64 : 92, bottom: 10, left: isNarrow ? 120 : 195 };
+      const innerW = Math.max(70, w - margin.left - margin.right);
+      const maxLbl = isNarrow ? 17 : 28;
 
       const svg = d3.select(box).append("svg").attr("width", w).attr("height", h);
       const g = svg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
@@ -1603,9 +1719,9 @@
         .attr("y", d => y(d.idx) + y.bandwidth() / 2)
         .attr("dy", "0.35em")
         .attr("text-anchor", "end")
-        .style("font-size", "11.5px")
+        .style("font-size", isNarrow ? "10.5px" : "11.5px")
         .style("fill", "#14212b")
-        .text(d => d.ref.name.length > 28 ? d.ref.name.slice(0, 27) + "…" : d.ref.name);
+        .text(d => d.ref.name.length > maxLbl ? d.ref.name.slice(0, maxLbl - 1) + "…" : d.ref.name);
 
       rows.append("rect")
         .attr("x", 0)
@@ -1742,10 +1858,11 @@
       box.innerHTML = "";
       legendEl.innerHTML = "";
 
-      const w = Math.max(320, box.clientWidth - 40);
-      const h = 270;
-      const margin = { top: 16, right: 24, bottom: 32, left: 72 };
-      const innerW = Math.max(120, w - margin.left - margin.right);
+      const w = Math.max(260, box.clientWidth - 16);
+      const isNarrow = w < 500;
+      const h = isNarrow ? 235 : 270;
+      const margin = { top: 14, right: isNarrow ? 12 : 24, bottom: 30, left: isNarrow ? 52 : 72 };
+      const innerW = Math.max(110, w - margin.left - margin.right);
       const innerH = h - margin.top - margin.bottom;
 
       const svg = d3.select(box).append("svg").attr("width", w).attr("height", h);
@@ -1767,12 +1884,12 @@
       // Axes
       g.append("g")
         .attr("transform", `translate(0,${innerH})`)
-        .call(d3.axisBottom(x).ticks(Math.min(pts.length, 8)).tickFormat(d3.format("d")))
-        .selectAll("text").style("font-size", "11px").style("fill", "#5a6872");
+        .call(d3.axisBottom(x).ticks(Math.min(pts.length, isNarrow ? 4 : 8)).tickFormat(d3.format("d")))
+        .selectAll("text").style("font-size", isNarrow ? "10px" : "11px").style("fill", "#5a6872");
 
       g.append("g")
         .call(d3.axisLeft(y).ticks(5).tickFormat(v => isPerPerson ? fmtExact(v) : fmtMoney(v)))
-        .selectAll("text").style("font-size", "11px").style("fill", "#5a6872");
+        .selectAll("text").style("font-size", isNarrow ? "10px" : "11px").style("fill", "#5a6872");
 
       if (activeTabId === "overview") {
         // Stacked area across the 4 tiers!
@@ -1906,10 +2023,11 @@
         noteEl.textContent = "Insight: On raw General Fund dollars per resident, Tacoma ($1,551; $1,981 incl. Parks OpEx) sits solidly mid-pack — well below Seattle ($2,500) and Bellevue ($2,635), and above Vancouver ($1,319) and Spokane ($1,162).";
       }
 
-      const w = Math.max(320, box.clientWidth);
+      const w = Math.max(260, box.clientWidth);
+      const isNarrow = w < 500;
       const rowH = 34;
-      const margin = { top: 8, right: 92, bottom: 26, left: 175 };
-      const innerW = Math.max(120, w - margin.left - margin.right);
+      const margin = { top: 8, right: isNarrow ? 58 : 92, bottom: 26, left: isNarrow ? 128 : 175 };
+      const innerW = Math.max(80, w - margin.left - margin.right);
       const innerH = rows.length * rowH;
       const h = innerH + margin.top + margin.bottom;
 
@@ -1921,19 +2039,19 @@
       const y = d3.scaleBand().domain(rows.map(d => d.name)).range([0, innerH]).padding(0.24);
 
       g.append("g")
-        .call(d3.axisBottom(x).ticks(5).tickSize(innerH).tickFormat(""))
+        .call(d3.axisBottom(x).ticks(isNarrow ? 3 : 5).tickSize(innerH).tickFormat(""))
         .selectAll("line").attr("stroke", "#eceae2");
       g.selectAll(".domain").remove();
 
       g.append("g")
         .attr("transform", `translate(0,${innerH})`)
-        .call(d3.axisBottom(x).ticks(5).tickFormat(v => peerMode === "raw" ? "$" + Math.round(v).toLocaleString() : v.toFixed(1) + "%"))
-        .selectAll("text").style("font-size", "11px").style("fill", "#5a6872");
+        .call(d3.axisBottom(x).ticks(isNarrow ? 3 : 5).tickFormat(v => peerMode === "raw" ? "$" + Math.round(v).toLocaleString() : v.toFixed(1) + "%"))
+        .selectAll("text").style("font-size", isNarrow ? "10px" : "11px").style("fill", "#5a6872");
 
       g.append("g")
-        .call(d3.axisLeft(y).tickSize(0))
+        .call(d3.axisLeft(y).tickSize(0).tickFormat(d => isNarrow && d.length > 18 ? d.slice(0, 17) + "…" : d))
         .selectAll("text")
-        .style("font-size", "12px")
+        .style("font-size", isNarrow ? "10.5px" : "12px")
         .style("font-weight", d => d.startsWith("Tacoma") ? "700" : "500")
         .style("fill", d => d.startsWith("Tacoma") ? "#14212b" : "#4a5862")
         .attr("dx", "-6");
