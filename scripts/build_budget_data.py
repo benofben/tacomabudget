@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """
-Build unified, granular Tacoma public-sector budget dataset (FY2027 annualized)
+Build unified, ultra-granular Tacoma public-sector budget dataset (FY2027 annualized)
 from official source files in raw/.
 
 Outputs:
   - data/tacoma_budget_tree.json
   - docs/data/tacoma_budget_tree.json
+  - docs/data/tacoma_budget_tree.js   (enables offline file:// browsing too)
   - data/tacoma_budget_flat.csv
 """
 import csv
+import html
 import json
 import re
 from collections import defaultdict
@@ -156,10 +158,16 @@ def clean_label(s: str) -> str:
     return re.sub(r"\s+", " ", s.replace("", "").replace("■", "").strip())
 
 
+def strip_html(s: str) -> str:
+    if not s:
+        return ""
+    s = re.sub(r"<[^>]+>", " ", s)
+    return re.sub(r"\s+", " ", html.unescape(s)).strip()
+
+
 def make_node(name, value=None, native_value=None, cycle="", category="", source="", ftes=None, notes="", children=None):
     node = {"name": name}
     if children is not None:
-        # Filter out zero or negative-only leaf noise if needed, keep positive children
         pos_children = [c for c in children if c.get("value", 0) > 0]
         node["children"] = pos_children
         calc_val = round(sum(c["value"] for c in pos_children), 2)
@@ -185,39 +193,158 @@ def make_node(name, value=None, native_value=None, cycle="", category="", source
 
 
 # ---------------------------------------------------------------------------
-# 1. CITY OF TACOMA (18 Non-TPU Departments from 2027-2028 Digital Budget Book)
+# 1. CITY OF TACOMA (General Fund 50 Programs + Non-GF 18 Depts + Table 14 CapEx)
 # ---------------------------------------------------------------------------
+def build_city_general_fund():
+    ba = json.loads((RAW / "tacoma_balancing_act_796.json").read_text())
+    goal_nodes = []
+    for g in ba["budget"]["expenseCategories"]:
+        sub_nodes = []
+        for s in g.get("subCategories", []):
+            amt = float(s.get("amount", 0) or 0)
+            if amt <= 0:
+                continue
+            desc = strip_html(s.get("description") or s.get("details") or "")
+            cat = "Debt Service" if "Debt Service" in s["name"] else "Operating"
+            sub_nodes.append(
+                make_node(
+                    s["name"].strip(),
+                    value=amt / 2.0,
+                    native_value=amt,
+                    cycle="2027-2028 Biennial",
+                    category=cat,
+                    notes=desc[:260] if desc else "",
+                    source="City of Tacoma 2027-2028 Proposed Budget (Balancing Act Program Data)",
+                )
+            )
+        sub_nodes.sort(key=lambda x: -x["value"])
+        goal_nodes.append(
+            make_node(
+                g["name"].strip(),
+                cycle="2027-2028 Biennial",
+                category="Operating",
+                source="City of Tacoma 2027-2028 Proposed Budget (Tacoma 2035 Goal Areas)",
+                children=sub_nodes,
+            )
+        )
+    goal_nodes.sort(key=lambda x: -x["value"])
+    return make_node(
+        "General Fund (7 Goal Areas · 50 Programs)",
+        cycle="2027-2028 Biennial",
+        category="Operating",
+        source="City of Tacoma 2027-2028 Proposed Budget ($696.46M Biennial)",
+        notes="Core tax-funded municipal operations (Police, Fire, Libraries, Homelessness, Courts, Parks transfer, Debt Service). Broken down into all 50 official budget programs.",
+        children=goal_nodes,
+    )
+
+
+def build_city_table14_capital():
+    """Exact 2027-2028 Capital Projects from Table 14 (Budget Book pp. 167-169)."""
+    projects = [
+        ("Fund 1060: Transportation Capital & Engineering", [
+            ("Capital Sidewalk Program (REET2)", 2_400_000, "Maintenance and replacement of substandard sidewalks to reduce property owner backlog."),
+            ("Transportation Benefit District Tax — Pedestrian Safety (Fund 1070)", 1_467_812, "0.1% sales tax for street maintenance, preservation, and pedestrian safety enhancements."),
+            ("City-Wide Striping Program (Fund 1065 STOP)", 1_436_000, "Maintenance of all roadway striping and pavement markings in street rights-of-way."),
+            ("South Tacoma Tree Canopy — Ecology Partnership (State Grant + City)", 1_362_000, "Interagency agreement with WA Dept. of Ecology for tree planting & capital improvements in Bridge Point area."),
+            ("Safe Routes to School Infrastructure Improvements (REET2)", 1_300_000, "Safe walking and biking infrastructure routes for youth."),
+            ("Vision Zero Infrastructure Improvements (REET1)", 1_100_000, "Infrastructure improvements to eliminate traffic fatalities and serious injuries."),
+            ("Transportation Grant Match Reserve (REET2)", 1_000_000, "Matching funds for transportation and engineering capital project grants."),
+            ("Active Transportation Infrastructure Improvements (REET1)", 900_000, "Complete streets, pedestrian enhancements, and missing sidewalk links."),
+            ("Traffic Signal Rebuild — 72nd & Hosmer Design/ROW (REET1)", 800_000, "Signal rebuild design and right-of-way acquisition at 72nd St & Hosmer."),
+            ("Citywide ADA Program (REET2)", 700_000, "Americans with Disabilities Act accessibility upgrades citywide."),
+            ("Pavement Marking Infrastructure Improvements (REET1)", 600_000, "Replace thermoplastic crosswalks and stop lines at ~100 high-priority intersections."),
+            ("Traffic Beacon Improvements — RRFBs (REET1)", 300_000, "Replace overhead crosswalk signs with Rectangular Rapid Flash Beacons."),
+            ("Neighborhood Traffic Calming Improvements (REET2)", 250_000, "Speed humps, traffic circles, and striped bulb-outs."),
+            ("Housing Equity-Accessibility Infrastructure (REET1)", 250_000, "Curb ramps and sidewalks partnering with affordable housing developments."),
+            ("Streetlight Infrastructure Improvements (REET1)", 200_000, "Replace failing streetlight circuits."),
+            ("Transportation Capital Cash Reserves (Other)", 200_000, "Additional cash reserve funding for transportation capital & engineering."),
+            ("Guardrail and Traffic Barrier Improvements (REET1)", 150_000, "Install/repair guardrails, fences, medians, and vehicle/bike/pedestrian barriers."),
+        ]),
+        ("Fund 3211: General Capital Projects", [
+            ("Tacoma Fire Prevention Relocation to Lighthouse Facility", 3_064_500, "Renovation of Lighthouse facility to consolidate Fire Prevention operations ($1.81M REET1 + $750k Fund 1155 + $500k Fund 5700)."),
+            ("Tacoma Fire Dispatch Relocation to South Sound 911 (REET1)", 520_000, "Tenant improvements at South Sound 911 facility for Fire emergency dispatch."),
+            ("Capital Projects Cash Reserves (Other)", 302_000, "Additional cash reserve funding for general capital projects."),
+        ]),
+        ("Fund 1140: Paths & Trails Reserve", [
+            ("Paths & Trails Cash Reserves", 8_000, "Additional funding for City paths and trails."),
+        ]),
+    ]
+    fund_nodes = []
+    for fname, items in projects:
+        kids = [
+            make_node(
+                pname,
+                value=amt / 2.0,
+                native_value=amt,
+                cycle="2027-2028 Biennial",
+                category="Capital",
+                notes=desc,
+                source="City of Tacoma 2027-2028 Budget Book (Table 14, pp. 167-169)",
+            )
+            for pname, amt, desc in items
+        ]
+        fund_nodes.append(
+            make_node(
+                fname,
+                cycle="2027-2028 Biennial",
+                category="Capital",
+                source="City of Tacoma 2027-2028 Budget Book (Table 14)",
+                children=kids,
+            )
+        )
+    return make_node(
+        "Capital Projects (Table 14 — Transportation & Fire Facilities)",
+        cycle="2027-2028 Biennial",
+        category="Capital",
+        source="City of Tacoma 2027-2028 Budget Book (Table 14, pp. 167-169)",
+        notes="21 newly appropriated 2027-2028 capital projects ($18.31M biennial). Netted out of EPW Non-GF Operating below to avoid double-counting.",
+        children=fund_nodes,
+    )
+
+
 def build_city_of_tacoma():
+    gf_node = build_city_general_fund()
+    table14_node = build_city_table14_capital()
+    gf_total_biennial = gf_node["native_value"]       # $696,464,723
+    t14_total_biennial = table14_node["native_value"] # $18,310,312
+
     doc = pymupdf.open(RAW / "city_digital_budget_book_27_28.pdf")
     toc = doc.get_toc()
     depts = [(t, pg) for lvl, t, pg in toc if lvl == 2 and 53 <= pg <= 142]
 
-    dept_nodes = []
+    # Parse all 18 non-TPU departments' Expenses by Category & General Fund share
+    # We net out each department's General Fund share (and Non-Departmental's GF remainder)
+    # so General Fund ($696.46M) + Non-GF Departments + Table 14 = exact $3,399,585,352 biennial!
+    raw_depts = []
+    dept_gf_sum = 0
     for i, (raw_name, start_pg) in enumerate(depts):
         if "PUBLIC UTILITIES" in raw_name.upper():
-            continue  # TPU is its own top-level pillar to avoid double-counting
+            continue
         end_pg = depts[i + 1][1] - 1 if i + 1 < len(depts) else 142
         txt = "\n".join(doc[p - 1].get_text("text") for p in range(start_pg, end_pg + 1))
 
-        exp_idx = txt.find("Expenses by Category")
-        if exp_idx == -1:
+        fi = txt.find("Funding by Category")
+        ei = txt.find("Expenses by Category")
+        if ei == -1:
             continue
-        sub = txt[exp_idx : exp_idx + 3500]
-        # Extract lines between "2027-2028 Proposed" and "Grand Total"
-        hdr_m = re.search(r"2027-2028 Proposed\s*\n", sub)
-        gt_m = re.search(r"Grand Total\s*\n\s*(\$[^\n]+)\n\s*(\$[^\n]+)\n\s*(\$[^\n]+)", sub)
+        fsub = txt[fi:ei] if fi != -1 else ""
+        esub = txt[ei : ei + 3500]
+        hdr_m = re.search(r"2027-2028 Proposed\s*\n", esub)
+        gt_m = re.search(r"Grand Total\s*\n\s*(\$[^\n]+)\n\s*(\$[^\n]+)\n\s*(\$[^\n]+)", esub)
         if not hdr_m or not gt_m:
             continue
 
         grand_27_28 = parse_amt(gt_m.group(3))
-        block = sub[hdr_m.end() : gt_m.start()]
-        lines = [l.strip() for l in block.splitlines() if l.strip()]
+        m_gf = re.search(r"General Fund\s*\n\s*(\$[^\n]+)\n\s*(\$[^\n]+)\n\s*(\$[^\n]+)", fsub)
+        gf_27_28 = parse_amt(m_gf.group(3)) if m_gf else 0
+        dept_gf_sum += gf_27_28
 
-        # Parse label + 3 dollar columns
-        cat_items = []
+        # Expense categories
+        block = esub[hdr_m.end() : gt_m.start()]
+        lines = [l.strip() for l in block.splitlines() if l.strip()]
+        cat_rows = []
         idx = 0
         while idx < len(lines):
-            # Gather label lines until we hit a line starting with '$'
             label_parts = []
             while idx < len(lines) and not lines[idx].startswith("$"):
                 label_parts.append(lines[idx])
@@ -230,70 +357,126 @@ def build_city_of_tacoma():
                 lbl = clean_label(" ".join(label_parts))
                 v27 = parse_amt(amts[2])
                 if v27 > 0:
-                    cat_type = "Operating"
-                    if "Capital" in lbl:
-                        cat_type = "Capital"
-                    elif "Debt" in lbl:
-                        cat_type = "Debt Service"
-                    elif "Reserve" in lbl or "Transfer" in lbl:
-                        cat_type = "Reserves & Transfers"
-                    cat_items.append(
-                        make_node(
-                            lbl,
-                            value=v27 / 2.0,
-                            native_value=v27,
-                            cycle="2027-2028 Biennial",
-                            category=cat_type,
-                            source=f"City of Tacoma 2027-2028 Budget Book (pp. {start_pg}-{end_pg})",
-                        )
-                    )
+                    cat_rows.append((lbl, v27))
 
-        # Extract FTEs if present
         ftes = None
-        fte_m = re.search(r"FTEs\s*\n\s*([\d.,]+)\s*\n\s*([\d.,]+)\s*\n\s*([\d.,]+)", sub[gt_m.end() : gt_m.end() + 400])
+        fte_m = re.search(r"FTEs\s*\n\s*([\d.,]+)\s*\n\s*([\d.,]+)\s*\n\s*([\d.,]+)", esub[gt_m.end() : gt_m.end() + 400])
         if fte_m:
             try:
                 ftes = float(fte_m.group(3).replace(",", ""))
             except ValueError:
                 pass
 
-        # Pretty title case for department name
         pretty_name = raw_name.title().replace("And ", "& ").replace("’S", "'s")
-        dept_cat = "Operating"
-        if "Retirement" in pretty_name:
-            dept_cat = "Pension / Trust"
-        elif "Environment" in pretty_name or "Venues" in pretty_name:
-            dept_cat = "Enterprise & Infrastructure"
+        raw_depts.append((pretty_name, start_pg, end_pg, grand_27_28, gf_27_28, cat_rows, ftes))
 
-        dept_nodes.append(
+    # Reconcile GF remainder (Non-Departmental + GF transfers = $696.46M - $555.40M = $141.06M)
+    # Non-Departmental total is $111.51M (all GF/transfers), leaving $29.55M in CMO/City Council GF indirects
+    gf_unallocated = gf_total_biennial - dept_gf_sum
+    non_gf_nodes = []
+
+    for pretty_name, start_pg, end_pg, grand, gf, cat_rows, ftes in raw_depts:
+        non_gf = grand - gf
+        # Deduct Non-Departmental GF share & Table 14 capital projects from EPW so total equals exact $3.40B
+        if pretty_name == "Non-Departmental":
+            deduct = min(non_gf, gf_unallocated)
+            non_gf -= deduct
+            gf_unallocated -= deduct
+        elif pretty_name == "City Manager's Office" and gf_unallocated > 0:
+            deduct = min(non_gf, gf_unallocated)
+            non_gf -= deduct
+            gf_unallocated -= deduct
+        elif pretty_name == "Environment & Public Works":
+            non_gf -= t14_total_biennial
+
+        if non_gf <= 1000:
+            continue
+
+        # Scale expense categories proportionally to non_gf
+        scale = non_gf / grand if grand > 0 else 1.0
+        cat_kids = []
+        for lbl, v27 in cat_rows:
+            scaled = round(v27 * scale)
+            if scaled <= 0:
+                continue
+            cat_type = "Operating"
+            if "Capital" in lbl:
+                cat_type = "Capital"
+            elif "Debt" in lbl:
+                cat_type = "Debt Service"
+            elif "Reserve" in lbl or "Transfer" in lbl:
+                cat_type = "Reserves & Transfers"
+            cat_kids.append(
+                make_node(
+                    lbl,
+                    value=scaled / 2.0,
+                    native_value=scaled,
+                    cycle="2027-2028 Biennial",
+                    category=cat_type,
+                    source=f"City of Tacoma 2027-2028 Budget Book (pp. {start_pg}-{end_pg})",
+                )
+            )
+
+        dept_cat = "Enterprise & Special Funds"
+        extra_note = ""
+        if "Retirement" in pretty_name:
+            dept_cat = "Pension Trust (TERS)"
+            extra_note = "Tacoma Employees' Retirement System (TERS) pension benefit payments and trust administration."
+        elif "Human Resources" in pretty_name:
+            dept_cat = "Internal Service (Health & Benefits)"
+            extra_note = "Primarily the self-insured City employee medical, dental, and benefits trust funds."
+        elif "Environment" in pretty_name:
+            dept_cat = "Utilities & Streets (EPW)"
+            extra_note = "Solid Waste, Wastewater, Stormwater utilities, Streets Initiative, Connect Tacoma, Fleet, and Facilities (net of $18.3M Table 14 capital projects shown separately)."
+        elif "Fire" in pretty_name:
+            dept_cat = "EMS & Special Funds"
+            extra_note = "Non-General-Fund Fire spending (Emergency Medical Services levy fund 1155, grants, and equipment reserves)."
+        elif "Planning" in pretty_name:
+            dept_cat = "Permitting Enterprise"
+            extra_note = "Permit Services Fund (building, site development, and land use fees)."
+        elif "Neighborhood" in pretty_name:
+            dept_cat = "Housing & Human Services Grants"
+            extra_note = "Dedicated affordable housing sales tax (~$23.5M), federal/state human services & homelessness grants."
+        elif "Venues" in pretty_name:
+            dept_cat = "Enterprise (Venues & Events)"
+            extra_note = "Tacoma Dome, Greater Tacoma Convention Center, Cheney Stadium, and Tacoma Creates."
+
+        non_gf_nodes.append(
             make_node(
                 pretty_name,
-                value=grand_27_28 / 2.0,
-                native_value=grand_27_28,
                 cycle="2027-2028 Biennial",
                 category=dept_cat,
                 ftes=ftes,
+                notes=extra_note,
                 source=f"City of Tacoma 2027-2028 Budget Book (pp. {start_pg}-{end_pg})",
-                children=cat_items,
+                children=cat_kids,
             )
         )
 
-    dept_nodes.sort(key=lambda x: -x["value"])
+    non_gf_nodes.sort(key=lambda x: -x["value"])
+    non_gf_group = make_node(
+        "Enterprise, Utility, Pension & Special Funds (Non-GF)",
+        cycle="2027-2028 Biennial",
+        category="Enterprise & Special Funds",
+        source="City of Tacoma 2027-2028 Digital Budget Book",
+        notes="Non-General-Fund municipal spending across EPW (Solid Waste/Wastewater/Stormwater/Streets), TERS Retirement, Employee Health Benefits, EMS, Permitting, Housing Grants, and Venues.",
+        children=non_gf_nodes,
+    )
+
     return make_node(
         "City of Tacoma (Excl. TPU)",
         cycle="2027-2028 Biennial",
         category="Municipal Government",
-        source="City of Tacoma 2027-2028 Proposed/Adopted Biennial Budget Book",
-        notes="18 non-TPU City departments (General Fund, EPW Solid Waste/Wastewater/Stormwater, Streets, Retirement/TERS, HR/Benefits, Capital & Debt). Annualized = Biennial / 2.",
-        children=dept_nodes,
+        source="City of Tacoma 2027-2028 Proposed/Adopted Biennial Budget Book & Balancing Act",
+        notes="Split cleanly into General Fund ($696.5M across 50 official programs), Table 14 Capital Projects ($18.3M across 21 projects), and Non-GF Enterprise/Trust/Special Funds ($2.68B). Annualized = Biennial / 2.",
+        children=[non_gf_group, gf_node, table14_node],
     )
 
 
 # ---------------------------------------------------------------------------
-# 2. TACOMA PUBLIC UTILITIES (TPU 2027-2028 Biennial Budget PDF)
+# 2. TACOMA PUBLIC UTILITIES (TPU 2027-2028 — O&M, Taxes, Bond Series, 177 CapEx Projects)
 # ---------------------------------------------------------------------------
 def parse_tpu_capital_projects(doc, start_page, end_page, section_headers):
-    """Parse individual capital projects from TPU Capital Outlay pages."""
     groups = []
     cur_group = None
     cur_items = []
@@ -308,17 +491,18 @@ def parse_tpu_capital_projects(doc, start_page, end_page, section_headers):
     lines = []
     for p in range(start_page, end_page + 1):
         page_lines = [l.strip() for l in doc[p - 1].get_text("text").splitlines() if l.strip()]
-        # Drop only the trailing page number footer if present
         if page_lines and re.fullmatch(r"\d{1,2}", page_lines[-1]) and page_lines[-1] != "0":
             page_lines = page_lines[:-1]
         lines.extend(page_lines)
 
-    # Find where detailed project listing begins (after "Total Operating Fund Capital Outlay")
     start_idx = 0
     for idx, l in enumerate(lines):
         if "Total Operating Fund Capital Outlay" in l:
             start_idx = idx + 3
             break
+
+    def is_amt_line(s):
+        return bool(re.fullmatch(r"\(?\$?[\d,]+\)?|\$?0|-", s.strip()))
 
     idx = start_idx
     while idx < len(lines):
@@ -334,17 +518,12 @@ def parse_tpu_capital_projects(doc, start_page, end_page, section_headers):
             idx += 1
             continue
         if l.endswith(" Total") or l == "Total" or l.startswith("Total "):
-            # skip section subtotal + 2 amounts
             idx += 1
             cnt = 0
             while idx < len(lines) and cnt < 2 and re.match(r"^[\$\(\d\-]", lines[idx]):
                 idx += 1
                 cnt += 1
             continue
-
-        # Check if next 2 lines are amounts (allow multi-line wrapped project titles)
-        def is_amt_line(s):
-            return bool(re.fullmatch(r"\(?\$?[\d,]+\)?|\$?0|-", s.strip()))
 
         if idx + 2 < len(lines) and is_amt_line(lines[idx + 1]) and is_amt_line(lines[idx + 2]):
             try:
@@ -366,16 +545,51 @@ def parse_tpu_capital_projects(doc, start_page, end_page, section_headers):
 def build_tpu():
     doc = pymupdf.open(RAW / "tpu_proposed_27_28.pdf")
 
-    # --- Tacoma Power ($1,264,539,495 operating-fund + $125,330,000 bond-funded capital = $1,389,869,495) ---
-    power_om = [
+    # --- Tacoma Power ---
+    # Power Administration ($245,116,397) includes $149,801,060 in City/State/Franchise Taxes (p. 19)
+    power_taxes = [
+        ("City of Tacoma Gross Earnings Tax (7.5% base)", 84_799_077),
+        ("WA State Utility & Business Tax (base)", 36_344_243),
+        ("Franchise Administrative Fees", 13_548_585),
+        ("City Gross Earnings Tax (7.5% on rate increase)", 6_117_478),
+        ("County / Schools / Fire Protection Dist. Payments", 5_844_179),
+        ("WA State Utility Tax (on rate increase)", 3_147_498),
+    ]
+    power_admin_net = 245_116_397 - sum(v for _, v in power_taxes)
+    power_admin_node = make_node(
+        "Power Administration & Taxes",
+        cycle="2027-2028 Biennial",
+        category="Operating",
+        source="TPU 2027-2028 Proposed Budget (pp. 18-19)",
+        children=[
+            make_node("Power Administration O&M & Shared Assessments", value=power_admin_net / 2.0, native_value=power_admin_net, cycle="2027-2028 Biennial", category="Operating", source="TPU Budget p. 18"),
+            make_node(
+                "Power Tax Payments (City, State & Franchise)",
+                cycle="2027-2028 Biennial",
+                category="Taxes & Transfers",
+                source="TPU 2027-2028 Proposed Budget (p. 19)",
+                children=[
+                    make_node(n, value=v / 2.0, native_value=v, cycle="2027-2028 Biennial", category="Taxes & Transfers", source="TPU Budget p. 19")
+                    for n, v in power_taxes
+                ],
+            ),
+        ],
+    )
+
+    power_om_other = [
         ("Power Management (Wholesale Power & Scheduling)", 377_017_198),
-        ("Power Administration (incl. Taxes & Assessments)", 245_116_397),
         ("Transmission & Distribution", 187_321_104),
         ("Generation (Cowlitz, Cushman, Nisqually, Wynoochee)", 151_727_372),
         ("Utility Technology Services", 62_511_706),
         ("Power Shared Services", 48_087_582),
         ("Rates, Planning & Analysis", 10_025_899),
     ]
+    power_om_nodes = [
+        make_node(n, value=v / 2.0, native_value=v, cycle="2027-2028 Biennial", category="Operating", source="TPU Budget p. 18")
+        for n, v in power_om_other
+    ] + [power_admin_node]
+    power_om_nodes.sort(key=lambda x: -x["value"])
+
     power_cap_groups = parse_tpu_capital_projects(
         doc, 22, 26,
         {
@@ -388,173 +602,227 @@ def build_tpu():
             "Utility Technology Services  A & R",
         },
     )
-    power_cap_nodes = []
-    for gname, items in power_cap_groups:
-        kids = [
-            make_node(pname, value=amt / 2.0, native_value=amt, cycle="2027-2028 Biennial", category="Capital", source="TPU 2027-2028 Proposed Budget (Power Capital)")
-            for pname, amt in sorted(items, key=lambda x: -x[1])
-        ]
-        power_cap_nodes.append(
-            make_node(clean_label(gname), cycle="2027-2028 Biennial", category="Capital", source="TPU 2027-2028 Proposed Budget", children=kids)
+    power_cap_nodes = [
+        make_node(
+            clean_label(gname),
+            cycle="2027-2028 Biennial",
+            category="Capital",
+            source="TPU 2027-2028 Proposed Budget (pp. 21-26)",
+            children=[
+                make_node(pname, value=amt / 2.0, native_value=amt, cycle="2027-2028 Biennial", category="Capital", source="TPU Budget Power Capital")
+                for pname, amt in sorted(items, key=lambda x: -x[1])
+            ],
         )
-    # Power gross capital projects total = $264,160,000 before -$34,340,000 portfolio completion adjustment = $229,820,000 net
-    # Scale cap_nodes proportionally? No—better to keep exact project numbers and note the portfolio adjustment, OR show net $229,820,000
-    # Actually, let's check sum of power_cap_nodes and set Power Capital total to exact net $229,820,000 if close, or keep exact gross project list!
-    # For pie/treemap consistency, every parent value MUST equal the sum of its children!
+        for gname, items in power_cap_groups
+    ]
+    power_cap_nodes.sort(key=lambda x: -x["value"])
+
+    # Exact Tacoma Power Debt Service by Bond Series (p. 20: $78,242,237 gross before -$8.65M defeasance)
+    power_debt_items = [
+        ("2025 Revenue Bonds — Interest", 13_678_050),
+        ("2021 Bonds — Interest", 9_967_100),
+        ("2024A Revenue Bonds — Interest", 9_530_000),
+        ("2025B Refunding Bonds — Interest", 9_087_500),
+        ("2017 Bonds — Principal", 8_650_000),
+        ("2024B Refunding Bonds — Principal", 7_775_000),
+        ("2027 Anticipated Revenue Bonds ($145M) — Interest", 6_682_287),
+        ("2017 Bonds — Interest", 4_737_350),
+        ("2013A Ref & Rev Bonds — Interest", 4_321_200),
+        ("2024B Refunding Bonds — Interest", 3_813_750),
+    ]
+    power_debt_node = make_node(
+        "Power Debt Service (by Bond Series)",
+        cycle="2027-2028 Biennial",
+        category="Debt Service",
+        source="TPU 2027-2028 Proposed Budget (p. 20)",
+        notes="Gross principal ($16.43M) + interest ($61.82M) = $78.24M before -$8.65M cash defeasance.",
+        children=[
+            make_node(n, value=v / 2.0, native_value=v, cycle="2027-2028 Biennial", category="Debt Service", source="TPU Budget p. 20")
+            for n, v in power_debt_items
+        ],
+    )
+
     power_node = make_node(
         "Tacoma Power",
         cycle="2027-2028 Biennial",
         category="Utility Enterprise",
         source="TPU 2027-2028 Proposed Biennium Budget (pp. 15-26)",
-        notes="Includes O&M ($1.082B), Debt Service ($78.2M), and Gross Capital Program ($264.2M before -$34.3M portfolio completion factor; funded via $104.5M operating + $125.3M bonds).",
+        notes="Includes O&M + Taxes ($1.082B), 101 individual Capital Projects ($264.2M gross), and 10 Bond Debt Service lines ($78.2M gross).",
         children=[
-            make_node(
-                "Power Operations & Maintenance",
-                cycle="2027-2028 Biennial",
-                category="Operating",
-                source="TPU 2027-2028 Proposed Budget (p. 18)",
-                children=[
-                    make_node(n, value=v / 2.0, native_value=v, cycle="2027-2028 Biennial", category="Operating", source="TPU 2027-2028 Proposed Budget (p. 18)")
-                    for n, v in power_om
-                ],
-            ),
-            make_node(
-                "Power Capital Projects (Operating + Bond Funded)",
-                cycle="2027-2028 Biennial",
-                category="Capital",
-                source="TPU 2027-2028 Proposed Budget (pp. 21-26)",
-                notes="Individual capital projects before -$34.34M portfolio completion factor.",
-                children=power_cap_nodes,
-            ),
-            make_node(
-                "Power Debt Service",
-                value=78_242_237 / 2.0,
-                native_value=78_242_237,
-                cycle="2027-2028 Biennial",
-                category="Debt Service",
-                source="TPU 2027-2028 Proposed Budget (p. 9, 20)",
-            ),
+            make_node("Power Operations & Maintenance", cycle="2027-2028 Biennial", category="Operating", source="TPU Budget pp. 18-19", children=power_om_nodes),
+            make_node("Power Capital Projects (101 Projects)", cycle="2027-2028 Biennial", category="Capital", source="TPU Budget pp. 21-26", children=power_cap_nodes),
+            power_debt_node,
         ],
     )
 
-    # --- Tacoma Water ($367,395,389 net; $232.57M O&M + $52.70M Debt + $102.65M gross capital before -$20.53M completion factor) ---
-    water_om = [
-        ("Water Administration (incl. Taxes & Assessments)", 132_775_789),
+    # --- Tacoma Water ---
+    water_taxes = [
+        ("City of Tacoma Gross Earnings Tax (8.0% base)", 24_496_253),
+        ("WA State Utility & Business Taxes", 12_898_012),
+        ("Other Franchise & WA DNR Assessments", 2_977_478),
+        ("City Gross Earnings Tax (8.0% on rate increase)", 1_712_728),
+    ]
+    water_admin_net = 132_775_789 - sum(v for _, v in water_taxes)
+    water_admin_node = make_node(
+        "Water Administration & Taxes",
+        cycle="2027-2028 Biennial",
+        category="Operating",
+        source="TPU 2027-2028 Proposed Budget (pp. 31-32)",
+        children=[
+            make_node("Water Administration O&M & Shared Assessments", value=water_admin_net / 2.0, native_value=water_admin_net, cycle="2027-2028 Biennial", category="Operating", source="TPU Budget p. 31"),
+            make_node(
+                "Water Tax Payments (City, State & Franchise)",
+                cycle="2027-2028 Biennial",
+                category="Taxes & Transfers",
+                source="TPU Budget p. 32",
+                children=[
+                    make_node(n, value=v / 2.0, native_value=v, cycle="2027-2028 Biennial", category="Taxes & Transfers", source="TPU Budget p. 32")
+                    for n, v in water_taxes
+                ],
+            ),
+        ],
+    )
+    water_om_other = [
         ("Maintenance & Construction", 42_949_436),
         ("Source Water & Treatment Operations", 29_242_558),
         ("Planning & Engineering", 17_113_886),
         ("Customer & Financial Services", 10_486_935),
     ]
+    water_om_nodes = [
+        make_node(n, value=v / 2.0, native_value=v, cycle="2027-2028 Biennial", category="Operating", source="TPU Budget p. 31")
+        for n, v in water_om_other
+    ] + [water_admin_node]
+    water_om_nodes.sort(key=lambda x: -x["value"])
+
     water_cap_groups = parse_tpu_capital_projects(
         doc, 34, 36,
         {"General Plant", "Water Source", "Water Treatment", "Water Distribution"},
     )
-    water_cap_nodes = []
-    for gname, items in water_cap_groups:
-        kids = [
-            make_node(pname, value=amt / 2.0, native_value=amt, cycle="2027-2028 Biennial", category="Capital", source="TPU 2027-2028 Proposed Budget (Water Capital)")
-            for pname, amt in sorted(items, key=lambda x: -x[1])
-        ]
-        water_cap_nodes.append(
-            make_node(clean_label(gname), cycle="2027-2028 Biennial", category="Capital", source="TPU 2027-2028 Proposed Budget", children=kids)
+    water_cap_nodes = [
+        make_node(
+            clean_label(gname),
+            cycle="2027-2028 Biennial",
+            category="Capital",
+            source="TPU Budget pp. 34-36",
+            children=[
+                make_node(pname, value=amt / 2.0, native_value=amt, cycle="2027-2028 Biennial", category="Capital", source="TPU Budget Water Capital")
+                for pname, amt in sorted(items, key=lambda x: -x[1])
+            ],
         )
+        for gname, items in water_cap_groups
+    ]
+    water_cap_nodes.sort(key=lambda x: -x["value"])
+
+    water_debt_items = [
+        ("2010 Build America Bonds — Principal", 10_380_000),
+        ("2009 Build America Bonds — Interest", 8_830_661),
+        ("State Drinking Water Fund Loans — Principal", 8_086_609),
+        ("2010 Build America Bonds — Interest", 6_909_352),
+        ("2024 Bonds — Interest", 6_374_875),
+        ("2027 Revenue Bonds ($60M) — Interest", 6_045_529),
+        ("Public Works Trust Fund Loans — Principal", 1_929_917),
+        ("2027 Revenue Bonds — Principal", 1_879_519),
+        ("2024 Bonds — Principal", 1_427_083),
+        ("State Drinking Water Fund Loans — Interest", 813_565),
+        ("Public Works Trust Fund Loans — Interest", 27_217),
+    ]
+    water_debt_node = make_node(
+        "Water Debt Service (by Bond & State Loan Series)",
+        cycle="2027-2028 Biennial",
+        category="Debt Service",
+        source="TPU 2027-2028 Proposed Budget (p. 33)",
+        children=[
+            make_node(n, value=v / 2.0, native_value=v, cycle="2027-2028 Biennial", category="Debt Service", source="TPU Budget p. 33")
+            for n, v in water_debt_items
+        ],
+    )
+
     water_node = make_node(
         "Tacoma Water",
         cycle="2027-2028 Biennial",
         category="Utility Enterprise",
         source="TPU 2027-2028 Proposed Biennium Budget (pp. 29-36)",
-        notes="Includes O&M ($232.6M), Debt Service ($52.7M), and Gross Capital Program ($102.7M before -$20.5M completion factor; funded via reserves, SDCs, and $60M bonds).",
         children=[
-            make_node(
-                "Water Operations & Maintenance",
-                cycle="2027-2028 Biennial",
-                category="Operating",
-                source="TPU 2027-2028 Proposed Budget (p. 31)",
-                children=[
-                    make_node(n, value=v / 2.0, native_value=v, cycle="2027-2028 Biennial", category="Operating", source="TPU 2027-2028 Proposed Budget (p. 31)")
-                    for n, v in water_om
-                ],
-            ),
-            make_node(
-                "Water Capital Projects (Reserve, SDC & Bond Funded)",
-                cycle="2027-2028 Biennial",
-                category="Capital",
-                source="TPU 2027-2028 Proposed Budget (pp. 34-36)",
-                notes="Individual capital projects before -$20.53M capital completion factor.",
-                children=water_cap_nodes,
-            ),
-            make_node(
-                "Water Debt Service",
-                value=52_704_326 / 2.0,
-                native_value=52_704_326,
-                cycle="2027-2028 Biennial",
-                category="Debt Service",
-                source="TPU 2027-2028 Proposed Budget (p. 9, 33)",
-            ),
+            make_node("Water Operations & Maintenance", cycle="2027-2028 Biennial", category="Operating", source="TPU Budget pp. 31-32", children=water_om_nodes),
+            make_node("Water Capital Projects (66 Projects)", cycle="2027-2028 Biennial", category="Capital", source="TPU Budget pp. 34-36", children=water_cap_nodes),
+            water_debt_node,
         ],
     )
 
-    # --- Tacoma Rail ($77.15M O&M + $1.21M Debt + $37.75M total capital incl. $24.1M grants & $1.15M loan) ---
-    rail_om = [
+    # --- Tacoma Rail ---
+    rail_taxes = [
+        ("City of Tacoma Gross Earnings Tax (8.0%)", 6_700_000),
+        ("WA State Utility & Business Tax", 1_210_000),
+        ("Other Taxes", 225),
+    ]
+    rail_admin_net = 25_345_256 - sum(v for _, v in rail_taxes)
+    rail_admin_node = make_node(
+        "Rail Administration & Taxes",
+        cycle="2027-2028 Biennial",
+        category="Operating",
+        source="TPU Budget pp. 41-42",
+        children=[
+            make_node("Rail Administration O&M & Assessments", value=rail_admin_net / 2.0, native_value=rail_admin_net, cycle="2027-2028 Biennial", category="Operating", source="TPU Budget p. 41"),
+            make_node(
+                "Rail Tax Payments (City & State)",
+                cycle="2027-2028 Biennial",
+                category="Taxes & Transfers",
+                source="TPU Budget p. 42",
+                children=[
+                    make_node(n, value=v / 2.0, native_value=v, cycle="2027-2028 Biennial", category="Taxes & Transfers", source="TPU Budget p. 42")
+                    for n, v in rail_taxes if v >= 100
+                ],
+            ),
+        ],
+    )
+    rail_om_other = [
         ("Rail Operations", 30_345_021),
-        ("Rail Administration (incl. Taxes & Assessments)", 25_345_256),
         ("Mechanical", 13_317_793),
         ("Construction & Track Maintenance", 8_137_842),
     ]
+    rail_om_nodes = [
+        make_node(n, value=v / 2.0, native_value=v, cycle="2027-2028 Biennial", category="Operating", source="TPU Budget p. 41")
+        for n, v in rail_om_other
+    ] + [rail_admin_node]
+    rail_om_nodes.sort(key=lambda x: -x["value"])
+
     rail_cap_groups = parse_tpu_capital_projects(
         doc, 44, 46,
         {"Communications", "Facility Upgrades", "Rail Equipment/Vehicles", "Track Improvements"},
     )
-    rail_cap_nodes = []
-    for gname, items in rail_cap_groups:
-        kids = [
-            make_node(pname, value=amt / 2.0, native_value=amt, cycle="2027-2028 Biennial", category="Capital", source="TPU 2027-2028 Proposed Budget (Rail Capital)")
-            for pname, amt in sorted(items, key=lambda x: -x[1])
-        ]
-        rail_cap_nodes.append(
-            make_node(clean_label(gname), cycle="2027-2028 Biennial", category="Capital", source="TPU 2027-2028 Proposed Budget", children=kids)
+    rail_cap_nodes = [
+        make_node(
+            clean_label(gname),
+            cycle="2027-2028 Biennial",
+            category="Capital",
+            source="TPU Budget pp. 44-46",
+            children=[
+                make_node(pname, value=amt / 2.0, native_value=amt, cycle="2027-2028 Biennial", category="Capital", source="TPU Budget Rail Capital")
+                for pname, amt in sorted(items, key=lambda x: -x[1])
+            ],
         )
+        for gname, items in rail_cap_groups
+    ]
+    rail_cap_nodes.sort(key=lambda x: -x["value"])
+
     rail_node = make_node(
         "Tacoma Rail",
         cycle="2027-2028 Biennial",
         category="Utility Enterprise",
         source="TPU 2027-2028 Proposed Biennium Budget (pp. 39-46)",
         children=[
-            make_node(
-                "Rail Operations & Maintenance",
-                cycle="2027-2028 Biennial",
-                category="Operating",
-                source="TPU 2027-2028 Proposed Budget (p. 41)",
-                children=[
-                    make_node(n, value=v / 2.0, native_value=v, cycle="2027-2028 Biennial", category="Operating", source="TPU 2027-2028 Proposed Budget (p. 41)")
-                    for n, v in rail_om
-                ],
-            ),
-            make_node(
-                "Rail Capital Outlay (Operating, Grant & Loan Funded)",
-                cycle="2027-2028 Biennial",
-                category="Capital",
-                source="TPU 2027-2028 Proposed Budget (pp. 44-46)",
-                children=rail_cap_nodes,
-            ),
-            make_node(
-                "Rail Debt Service",
-                value=1_205_580 / 2.0,
-                native_value=1_205_580,
-                cycle="2027-2028 Biennial",
-                category="Debt Service",
-                source="TPU 2027-2028 Proposed Budget (p. 9, 43)",
-            ),
+            make_node("Rail Operations & Maintenance", cycle="2027-2028 Biennial", category="Operating", source="TPU Budget pp. 41-42", children=rail_om_nodes),
+            make_node("Rail Capital Outlay (10 Projects)", cycle="2027-2028 Biennial", category="Capital", source="TPU Budget pp. 44-46", children=rail_cap_nodes),
+            make_node("Rail Bank Loans — Principal", value=1_205_580 / 2.0, native_value=1_205_580, cycle="2027-2028 Biennial", category="Debt Service", source="TPU Budget p. 43"),
         ],
     )
 
-    # --- Other TPU Funds ---
     fleet_node = make_node(
         "TPU Fleet Services Fund",
         cycle="2027-2028 Biennial",
         category="Internal Service",
         ftes=32.0,
-        source="TPU 2027-2028 Proposed Budget (p. 61)",
+        source="TPU Budget p. 61",
         children=[
             make_node("Personnel Costs", value=11_513_257 / 2.0, native_value=11_513_257, cycle="2027-2028 Biennial", category="Operating", source="TPU Budget p. 61"),
             make_node("Capital Outlay", value=993_600 / 2.0, native_value=993_600, cycle="2027-2028 Biennial", category="Capital", source="TPU Budget p. 61"),
@@ -570,13 +838,13 @@ def build_tpu():
         native_value=12_102_408,
         cycle="2027-2028 Biennial",
         category="Assistance",
-        source="TPU 2027-2028 Proposed Budget (p. 69)",
+        source="TPU Budget p. 69",
     )
     self_ins_node = make_node(
         "TPU Self-Insurance Claim Fund",
         cycle="2027-2028 Biennial",
         category="Internal Service",
-        source="TPU 2027-2028 Proposed Budget (p. 65)",
+        source="TPU Budget p. 65",
         children=[
             make_node("Claims & Other Charges", value=2_520_200 / 2.0, native_value=2_520_200, cycle="2027-2028 Biennial", category="Operating", source="TPU Budget p. 65"),
             make_node("Legal & External Services", value=806_500 / 2.0, native_value=806_500, cycle="2027-2028 Biennial", category="Operating", source="TPU Budget p. 65"),
@@ -590,16 +858,15 @@ def build_tpu():
         cycle="2027-2028 Biennial",
         category="Utility Enterprise",
         source="TPU 2027-2028 Proposed Biennium Budget (Oct 14, 2026)",
-        notes="Includes Power, Water, Rail, Fleet, Family Need, and Self-Insurance — including bond- and grant-funded capital projects down to individual project lines. Annualized = Biennial / 2.",
+        notes="Includes Power, Water, Rail, Fleet, Family Need, and Self-Insurance — drilled down to O&M sections, City/State tax payments, individual bond series, and 177 capital projects. Annualized = Biennial / 2.",
         children=[power_node, water_node, rail_node, fleet_node, family_need_node, self_ins_node],
     )
 
 
 # ---------------------------------------------------------------------------
-# 3. TACOMA PUBLIC SCHOOLS (OSPI 2026-2027 F-195 CSVs — Exact to the Dollar!)
+# 3. TACOMA PUBLIC SCHOOLS (OSPI 2026-2027 F-195 CSVs)
 # ---------------------------------------------------------------------------
 def build_tacoma_schools():
-    # General Fund: Program -> Activity -> Object
     gf_tree = defaultdict(lambda: defaultdict(lambda: defaultdict(float)))
     with open(RAW / "26-27_budgetgeneralfundexpenditures.csv", newline="", encoding="utf-8-sig") as f:
         for row in csv.DictReader(f):
@@ -617,7 +884,6 @@ def build_tacoma_schools():
     for prog, acts in gf_tree.items():
         act_nodes = []
         for act, objs in acts.items():
-            # Net out debit/credit transfers carefully: only positive object totals as slices
             obj_nodes = []
             for obj, amt in sorted(objs.items(), key=lambda x: -x[1]):
                 if amt > 0:
@@ -662,7 +928,7 @@ def build_tacoma_schools():
         cycle="2026-2027 Annual",
         category="Operating",
         source="WA OSPI 2026-27 F-195 & TPS Resolution No. 2183",
-        notes="Revenues $624.59M (~72% State, ~16% Local Levy, ~8% Federal). Net General Fund appropriation is $614,741,729 (gross positive object lines shown; internal credit transfers omitted from positive pie slices).",
+        notes="Revenues $624.59M (~72% State, ~16% Local Levy, ~8% Federal). Net General Fund appropriation is $614,741,729 (gross positive object lines shown; internal credit transfers omitted from positive slices).",
         children=prog_nodes,
     )
 
@@ -718,13 +984,10 @@ def build_tacoma_schools():
 # 4. PARKS TACOMA (2027 Annual Budget + Capital Projects + UTGO Debt Service)
 # ---------------------------------------------------------------------------
 def parse_parks_fund_expenses(doc, page_num):
-    """Parse 2027 Budget expense lines from Parks Tacoma Public Hearing #1 slide."""
     lines = [l.strip() for l in doc[page_num - 1].get_text("text").splitlines() if l.strip()]
-    # Find 'Total Revenue' then parse expense lines up to 'Total Expenses'
     start = 0
     for i, l in enumerate(lines):
         if l == "Total Revenue":
-            # skip 5 values after Total Revenue (2025, 2026, 2027, diff, %)
             start = i + 6
             break
     items = []
@@ -733,7 +996,6 @@ def parse_parks_fund_expenses(doc, page_num):
         if lines[i] == "Total Expenses":
             break
         lbl = lines[i]
-        # Expect 3-5 value tokens after label
         vals = []
         j = i + 1
         while j < len(lines) and len(vals) < 5:
@@ -807,22 +1069,21 @@ def build_parks_tacoma():
         ],
     )
 
-    # Exact 2027 Capital Projects Fund table from Slide 29 (parks_p29.png)
     parks_cap_rows = [
-        ("Neighborhood and Community Parks", 6_365_532, 5_535_000, 6_360_686),
-        ("Regional and Waterfront Parks", 506_013, 4_725_000, 3_942_025),
-        ("Operational Facilities", 2_795_749, 3_148_000, 1_550_000),
-        ("Zoological Capital Projects", 300_000, 900_000, 4_625_000),
-        ("Land Acquisition and Sustainability", 0, 3_825_000, 828_000),
-        ("Community Centers and Pools", 599_386, 1_575_000, 382_000),
-        ("Sports Fields and Courts", 0, 225_000, 2_000_000),
-        ("Playgrounds and Spraygrounds", 0, 1_170_000, 0),
-        ("Historic and Cultural Facilities", 0, 252_000, 494_583),
-        ("ADA Accessibility", 0, 675_000, 0),
-        ("Nature Trails and Pathways", 0, 450_000, 0),
+        ("Neighborhood and Community Parks", 6_365_532, 5_535_000, 6_360_686, "Includes Portland Avenue Phase 1, Peck Sports Park Phase 2, South Park Restroom, Ryan's Park."),
+        ("Regional and Waterfront Parks", 506_013, 4_725_000, 3_942_025, "Includes Titlow Hidden Beach Bridge & lagoon upgrades, Point Defiance, waterfront trails."),
+        ("Operational Facilities", 2_795_749, 3_148_000, 1_550_000, "Maintenance yards, fleet facilities, and park operations infrastructure."),
+        ("Zoological Capital Projects", 300_000, 900_000, 4_625_000, "Point Defiance Zoo & Aquarium (elephant barn/yard conversions) & Northwest Trek upgrades."),
+        ("Land Acquisition and Sustainability", 0, 3_825_000, 828_000, "Includes Gault Property acquisition and open-space conservation."),
+        ("Community Centers and Pools", 599_386, 1_575_000, 382_000, "Includes People's Community Center and neighborhood aquatics/center renewals."),
+        ("Sports Fields and Courts", 0, 225_000, 2_000_000, "Athletic fields, lighting, and sports court renovations."),
+        ("Playgrounds and Spraygrounds", 0, 1_170_000, 0, "Includes Wapato Park Playground and neighborhood play area replacements."),
+        ("Historic and Cultural Facilities", 0, 252_000, 494_583, "Historic buildings, Fort Nisqually, and cultural park assets."),
+        ("ADA Accessibility", 0, 675_000, 0, "Districtwide ADA barrier removal and accessible pathways."),
+        ("Nature Trails and Pathways", 0, 450_000, 0, "Trail surfacing, boardwalks, and pedestrian connections."),
     ]
     cap_nodes = []
-    for cname, b14, b26, oth in parks_cap_rows:
+    for cname, b14, b26, oth, note in parks_cap_rows:
         src_kids = []
         if b26 > 0:
             src_kids.append(make_node("2026 Bond ($155M Package)", value=b26, native_value=b26, cycle="2027 Annual", category="Capital", source="Parks Tacoma 2027 Budget Slide 29"))
@@ -831,7 +1092,7 @@ def build_parks_tacoma():
         if b14 > 0:
             src_kids.append(make_node("2014 Bond (Carryover)", value=b14, native_value=b14, cycle="2027 Annual", category="Capital", source="Parks Tacoma 2027 Budget Slide 29"))
         cap_nodes.append(
-            make_node(cname, cycle="2027 Annual", category="Capital", source="Parks Tacoma 2027 Budget Slide 29", children=src_kids)
+            make_node(cname, cycle="2027 Annual", category="Capital", notes=note, source="Parks Tacoma 2027 Budget Slide 29", children=src_kids)
         )
 
     cap_node = make_node(
@@ -860,14 +1121,11 @@ def build_parks_tacoma():
         cycle="2027 Annual",
         category="Metropolitan Park District",
         source="Parks Tacoma 2027 Operating & Capital Budget (Oct 26, 2026)",
-        notes="Operating & Enterprise ($97.2M) + Capital Projects ($53.2M) + UTGO Debt Service ($20.1M). Excludes $7.8M Internal Service Funds (Medical/Property Insurance) to avoid double-counting department charges.",
+        notes="Operating & Enterprise ($96.8M) + Capital Projects ($53.2M) + UTGO Debt Service ($20.1M). Excludes $7.8M Internal Service Funds (Medical/Property Insurance) to avoid double-counting department charges.",
         children=[gf_node, cap_node, ent_node, debt_node],
     )
 
 
-# ---------------------------------------------------------------------------
-# Flatten leaf nodes to CSV for audit & spreadsheet analysis
-# ---------------------------------------------------------------------------
 def flatten_tree(node, path=None, rows=None):
     if path is None:
         path = []
@@ -878,8 +1136,7 @@ def flatten_tree(node, path=None, rows=None):
         for c in node["children"]:
             flatten_tree(c, cur_path, rows)
     else:
-        # Leaf node
-        levels = cur_path[1:]  # drop root
+        levels = cur_path[1:]
         rows.append(
             {
                 "entity": levels[0] if len(levels) > 0 else "",
@@ -911,12 +1168,11 @@ def main():
         children=[city, tpu, tps, parks],
     )
 
-    # Write JSON to both data/ and docs/data/
     out_json = json.dumps(root, indent=2)
     (DATA / "tacoma_budget_tree.json").write_text(out_json)
     (DOCS_DATA / "tacoma_budget_tree.json").write_text(out_json)
+    (DOCS_DATA / "tacoma_budget_tree.js").write_text("window.TACOMA_BUDGET_DATA = " + json.dumps(root) + ";\n")
 
-    # Write flat CSV
     rows = flatten_tree(root)
     csv_path = DATA / "tacoma_budget_flat.csv"
     with open(csv_path, "w", newline="", encoding="utf-8") as f:
@@ -932,9 +1188,10 @@ def main():
     for child in root["children"]:
         pct = child["value"] / root["value"] * 100
         print(f"  {child['name']:35s}  ${child['value']:>14,.0f}/yr  ({pct:5.1f}%)")
+        for sub in child.get("children", []):
+            print(f"     - {sub['name']:52s}  ${sub['value']:>14,.0f}/yr")
     print(f"Total granular leaf rows: {len(rows):,d}")
     print(f"JSON size: {len(out_json)/1024:,.1f} KB")
-    print(f"CSV written: {csv_path}")
 
 
 if __name__ == "__main__":

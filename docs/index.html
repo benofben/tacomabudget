@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tacoma Budget Explorer — All-In FY2027 Public-Sector Spending</title>
   <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script src="data/tacoma_budget_tree.js"></script>
   <style>
     :root {
       --bg: #f6f5f0;
@@ -381,7 +382,7 @@
       </div>
       <div class="header-links">
         <a class="pill-link" href="https://github.com/benofben/tacomabudget" target="_blank" rel="noopener">GitHub Repo</a>
-        <a class="pill-link" href="https://github.com/benofben/tacomabudget/blob/main/data/tacoma_budget_flat.csv" target="_blank" rel="noopener">Download CSV (894 rows)</a>
+        <a class="pill-link" href="https://github.com/benofben/tacomabudget/blob/main/data/tacoma_budget_flat.csv" target="_blank" rel="noopener">Download CSV (989 rows)</a>
       </div>
     </header>
 
@@ -389,7 +390,7 @@
       <div class="breadcrumbs" id="breadcrumbs"></div>
       <div class="right-controls">
         <div class="search-wrap">
-          <input id="searchInput" class="search-input" type="text" placeholder="Search 894 items (e.g., Zoo, Police, Cowlitz, Debt)…" autocomplete="off" />
+          <input id="searchInput" class="search-input" type="text" placeholder="Search 989 items (e.g., Homeless, Sidewalk, Cowlitz, Zoo)…" autocomplete="off" />
           <div id="searchResults" class="search-results"></div>
         </div>
         <div class="seg-control" id="viewToggle">
@@ -552,6 +553,7 @@
           <div class="tooltip-meta">
             ${fmtPct(totPct)} of Tacoma · ${fmtExact(d.value / TACOMA_POP)}/res
             ${d.native_value && Math.abs(d.native_value - d.value) > 1 ? `<br>Native (${d.cycle}): ${fmtExact(d.native_value)}` : ""}
+            ${d.notes ? `<br>${d.notes.slice(0, 140)}${d.notes.length > 140 ? "…" : ""}` : ""}
             ${hasKids ? `<br><em>Click to drill into ${d.children.length} items →</em>` : ""}
           </div>
         `);
@@ -893,6 +895,7 @@
                 <span>${c.name}</span>
                 ${hasKids ? `<span class="drill-badge">▸ ${c.children.length}</span>` : ""}
                 ${c.category ? `<div class="cat-tag">${c.category}${c.ftes ? ` · ${c.ftes} FTE` : ""}</div>` : ""}
+                ${c.notes && !hasKids ? `<div class="cat-tag" style="color:#4a5862">${c.notes.slice(0, 120)}${c.notes.length > 120 ? "…" : ""}</div>` : ""}
               </div>
             </div>
           </td>
@@ -979,19 +982,24 @@
 
     window.addEventListener("resize", () => { if (rootData) render(); });
 
-    // Load data
-    fetch("data/tacoma_budget_tree.json")
-      .then(r => r.json())
-      .then(data => {
-        rootData = data;
-        totalRootValue = data.value;
-        pathStack = [rootData];
-        buildSearchIndex(rootData);
-        render();
-      })
-      .catch(err => {
-        document.getElementById("chartBox").innerHTML = `<p style="color:#b8433e">Failed to load budget data: ${err}</p>`;
-      });
+    // Load data (supports both GitHub Pages and local file:// via tacoma_budget_tree.js)
+    function initApp(data) {
+      rootData = data;
+      totalRootValue = data.value;
+      pathStack = [rootData];
+      buildSearchIndex(rootData);
+      render();
+    }
+    if (window.TACOMA_BUDGET_DATA) {
+      initApp(window.TACOMA_BUDGET_DATA);
+    } else {
+      fetch("data/tacoma_budget_tree.json")
+        .then(r => r.json())
+        .then(initApp)
+        .catch(err => {
+          document.getElementById("chartBox").innerHTML = `<p style="color:#b8433e">Failed to load budget data: ${err}</p>`;
+        });
+    }
   </script>
 </body>
 </html>

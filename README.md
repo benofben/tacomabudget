@@ -12,11 +12,11 @@ Because the City of Tacoma and TPU adopt **biennial** (2-year) budgets while Tac
 
 | Entity | Native Cycle | Annualized All-In (\$/yr) | Share | Granularity Included |
 | :--- | :---: | :---: | :---: | :--- |
-| **City of Tacoma (Excl. TPU)** | 2027–2028 Biennial | **\$1,699.8M** | 45.3% | All 18 non-TPU City departments × expense categories |
-| **Tacoma Public Utilities (TPU)** | 2027–2028 Biennial | **\$979.4M** | 26.1% | Power, Water, Rail, Fleet, Family Need, Self-Insurance — incl. O&M sections, debt & 177 individual capital projects |
-| **Tacoma Public Schools (TPS)** | 2026–2027 Annual | **\$904.1M** | 24.1% | OSPI F-195 General Fund (44 programs × activities × objects) + Capital Projects + Debt Service + ASB |
+| **City of Tacoma (Excl. TPU)** | 2027–2028 Biennial | **\$1,699.5M** | 45.3% | General Fund (7 Goal Areas × **50 official programs** down to \$270/yr) + **21 Table 14 Capital Projects** + 18 Non-GF Enterprise/Trust/Special Depts |
+| **Tacoma Public Utilities (TPU)** | 2027–2028 Biennial | **\$979.4M** | 26.1% | Power, Water, Rail, Fleet, Family Need, Self-Insurance — O&M sections, **13 City/State tax lines**, **21 bond/loan debt series**, & **177 individual capital projects** |
+| **Tacoma Public Schools (TPS)** | 2026–2027 Annual | **\$904.1M** | 24.1% | OSPI F-195 General Fund (**44 programs × activities × objects**) + Capital Projects + Debt Service + ASB |
 | **Parks Tacoma (Metro Parks)** | 2027 Annual | **\$170.1M** | 4.5% | General Fund (3 depts) + Enterprise (Zoo/Trek, Golf, Marina) + 2027 Capital Projects (11 categories × bond/grant source) + UTGO Debt |
-| **Combined All-In Total** | — | **\$3.75B / yr** | **100%** | **894 leaf line items** (down to \$1,000s) |
+| **Combined All-In Total** | — | **\$3.75B / yr** | **100%** | **989 leaf line items** (down to hundreds/thousands of dollars) |
 
 *Notes:*
 - *City General Fund (\$348.0M/yr) + City Non-TPU Other (~\$1,425.3M/yr) + TPU (\$876.7M/yr) = \$2.65B/yr (\$5.3B biennial), matching the City's adopted 2027–2028 Operating and Capital Budget with zero double-counting.*
