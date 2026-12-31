@@ -373,9 +373,10 @@
     }
     th.num, td.num { text-align: right; white-space: nowrap; }
     td { padding: 9px 12px; border-bottom: 1px solid #f0eee7; vertical-align: middle; }
-    tr.data-row { transition: background 0.1s; }
+    tr.data-row { transition: background 0.1s; touch-action: manipulation; }
     tr.data-row.clickable { cursor: pointer; }
     tr.data-row:hover, tr.data-row.highlighted { background: #eef4f9; }
+    .chart-box svg path, .chart-box svg rect, .chart-box svg g { touch-action: manipulation; }
     .name-cell { display: flex; align-items: center; gap: 8px; }
     .swatch { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
     .drill-badge {
@@ -1256,13 +1257,20 @@
     }
 
     function handleNodeClick(childNode) {
+      hideTip();
       if (childNode._jumpTab) {
         switchTab(childNode._jumpTab, childNode._jumpChildIdx !== undefined ? childNode._jumpChildIdx : null);
+        if (window.innerWidth <= 960) {
+          document.getElementById("controlsBar").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
         return;
       }
       if (childNode.children && childNode.children.length) {
         pathStack.push(childNode);
         render();
+        if (window.innerWidth <= 960) {
+          document.getElementById("controlsBar").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
       }
     }
 
@@ -1312,10 +1320,17 @@
     function renderKPIs(node) {
       const tab = getActiveTab();
       if (tab.isOverview) {
-        const localPerRes = (datasets.tacoma.value / 225000) + (datasets.pierce.value / 940000);
-        const statePerRes = datasets.wa.value / 8000000;
-        const fedPerRes = datasets.federal.value / 340000000;
-        document.getElementById("kpi1Label").textContent = "Combined Stacked $/Person";
+        const kids = node.children || [];
+        const fedSeg = kids.find(c => c._jumpTab === "federal");
+        const waSeg = kids.find(c => c._jumpTab === "wa");
+        const localPerRes = kids.filter(c => c._jumpTab === "tacoma" || c._jumpTab === "pierce").reduce((s, c) => s + c.value, 0);
+        const statePerRes = waSeg ? waSeg.value : 0;
+        const fedPerRes = fedSeg ? fedSeg.value : 0;
+        const modeTag = overviewMode === "net_tax"
+          ? "Net Tax-Funded"
+          : (overviewMode === "net_util" ? "Net + Utilities" : "Gross Stacked");
+
+        document.getElementById("kpi1Label").textContent = `${modeTag} $/Person`;
         document.getElementById("kpiTotal").textContent = fmtExact(node.value);
         document.getElementById("kpiCycle").textContent = "Per Tacoma resident / yr (all 4 tiers)";
         document.getElementById("kpi2Label").textContent = "Tacoma + Pierce County";
@@ -1323,10 +1338,10 @@
         document.getElementById("kpiParentShare").textContent = `${fmtPct(localPerRes / node.value * 100)} of combined total`;
         document.getElementById("kpi3Label").textContent = "Washington State";
         document.getElementById("kpiPerCapita").textContent = fmtExact(statePerRes);
-        document.getElementById("kpiPopSub").textContent = `${fmtPct(statePerRes / node.value * 100)} · $96.8B/yr ÷ 8.0M pop`;
+        document.getElementById("kpiPopSub").textContent = `${fmtPct(statePerRes / node.value * 100)} · ${fmtMoney(waSeg ? waSeg._rawTotal : 0)}/yr ÷ 8.0M pop`;
         document.getElementById("kpi4Label").textContent = "U.S. Federal";
         document.getElementById("kpiNative").textContent = fmtExact(fedPerRes);
-        document.getElementById("kpiItems").textContent = `${fmtPct(fedPerRes / node.value * 100)} · $7.77T/yr ÷ 340M pop`;
+        document.getElementById("kpiItems").textContent = `${fmtPct(fedPerRes / node.value * 100)} · ${fmtMoney(fedSeg ? fedSeg._rawTotal : 0)}/yr ÷ 340M pop`;
         return;
       }
 
@@ -1423,13 +1438,18 @@
         .attr("stroke", "#fff")
         .attr("stroke-width", 1.5)
         .style("cursor", d => (d.data.node._jumpTab || (d.data.node.children && d.data.node.children.length)) ? "pointer" : "default")
-        .on("mouseenter", function(evt, d) {
+        .on("pointerenter", function(evt, d) {
+          if (evt.pointerType === "touch") return;
           d3.select(this).transition().duration(120).attr("d", arcHover);
           if (d.data.origIdx >= 0) highlightRow(d.data.origIdx, true);
           showTip(evt, d.data.node, node.value);
         })
-        .on("mousemove", moveTip)
-        .on("mouseleave", function(evt, d) {
+        .on("pointermove", (evt) => {
+          if (evt.pointerType === "touch") return;
+          moveTip(evt);
+        })
+        .on("pointerleave", function(evt, d) {
+          if (evt.pointerType === "touch") return;
           d3.select(this).transition().duration(120).attr("d", arc);
           if (d.data.origIdx >= 0) highlightRow(d.data.origIdx, false);
           hideTip();
@@ -1505,13 +1525,18 @@
         .append("g")
         .attr("transform", d => `translate(${d.x0},${d.y0})`)
         .style("cursor", d => (d.data.ref._jumpTab || (d.data.ref.children && d.data.ref.children.length)) ? "pointer" : "default")
-        .on("mouseenter", function(evt, d) {
+        .on("pointerenter", function(evt, d) {
+          if (evt.pointerType === "touch") return;
           d3.select(this).select("rect").attr("opacity", 0.86);
           highlightRow(d.data.idx, true);
           showTip(evt, d.data.ref, node.value);
         })
-        .on("mousemove", moveTip)
-        .on("mouseleave", function(evt, d) {
+        .on("pointermove", (evt) => {
+          if (evt.pointerType === "touch") return;
+          moveTip(evt);
+        })
+        .on("pointerleave", function(evt, d) {
+          if (evt.pointerType === "touch") return;
           d3.select(this).select("rect").attr("opacity", 1);
           highlightRow(d.data.idx, false);
           hideTip();
@@ -1568,9 +1593,9 @@
         .data(top.map((c, i) => ({ ref: c, idx: i, color: colors[i] })))
         .enter().append("g")
         .style("cursor", d => (d.ref._jumpTab || (d.ref.children && d.ref.children.length)) ? "pointer" : "default")
-        .on("mouseenter", (evt, d) => { highlightRow(d.idx, true); showTip(evt, d.ref, node.value); })
-        .on("mousemove", moveTip)
-        .on("mouseleave", (evt, d) => { highlightRow(d.idx, false); hideTip(); })
+        .on("pointerenter", (evt, d) => { if (evt.pointerType === "touch") return; highlightRow(d.idx, true); showTip(evt, d.ref, node.value); })
+        .on("pointermove", (evt) => { if (evt.pointerType === "touch") return; moveTip(evt); })
+        .on("pointerleave", (evt, d) => { if (evt.pointerType === "touch") return; highlightRow(d.idx, false); hideTip(); })
         .on("click", (evt, d) => { hideTip(); handleNodeClick(d.ref); });
 
       rows.append("text")
