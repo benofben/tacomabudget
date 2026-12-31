@@ -1,21 +1,22 @@
 # Tacoma Budget (`tacomabudget`)
 
-An all-in, apples-to-apples analysis of Tacoma's local public-sector budgets—covering the **City of Tacoma**, **Tacoma Public Utilities (TPU)**, **Tacoma Public Schools (TPS)**, and **Parks Tacoma (Metro Parks)**, including both **Operating (OpEx)** and **Capital (CapEx) / Debt Service**.
+**[Explore the Interactive Budget Graphic (GitHub Pages) →](https://benofben.github.io/tacomabudget/)**
+
+An all-in, apples-to-apples analysis of Tacoma's local public-sector budgets—covering the **City of Tacoma**, **Tacoma Public Utilities (TPU)**, **Tacoma Public Schools (TPS)**, and **Parks Tacoma (Metro Parks)**, including both **Operating (OpEx)** and **Capital (CapEx) / Debt Service**, drilled down to **894 granular line items** from official FY2026–2028 budget books and Washington OSPI F-195 data files.
 
 ---
 
 ## Combined Top-Line Footprint (All-In, FY2027 Annualized)
 
-Because the City of Tacoma and TPU adopt **biennial** (2-year) budgets while Tacoma Public Schools and Parks Tacoma adopt **annual** (1-year) budgets, all figures below are normalized to a **1-year (FY2027 equivalent)** basis. TPU is broken out separately from the City's \$5.3B all-funds total to avoid double-counting.
+Because the City of Tacoma and TPU adopt **biennial** (2-year) budgets while Tacoma Public Schools and Parks Tacoma adopt **annual** (1-year) budgets, all figures below are normalized to a **1-year (FY2027 equivalent)** basis. TPU is broken out separately from the City's all-funds total to avoid double-counting.
 
-| Entity / Fund Group | Native Cycle | Operating / Enterprise (\$/yr) | Capital (\$/yr) | Debt Service (\$/yr) | **All-In Total (\$/yr)** | Share |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **City of Tacoma — General Fund** | 2027–2028 Biennial | \$348.0M | — | — | **\$348.0M** | 9.4% |
-| **City of Tacoma — Non-TPU Other Funds** *(EPW Utilities, Streets, CapEx, Debt, Internal)* | 2027–2028 Biennial | *combined* | *combined* | *combined* | **~\$1,425.3M** | 38.6% |
-| **Tacoma Public Utilities (TPU)** *(Power, Water, Rail — inside City's \$5.3B total)* | 2027–2028 Biennial | *combined* | *combined* | *combined* | **\$876.7M** | 23.7% |
-| **Tacoma Public Schools (TPS)** *(Res. No. 2183)* | 2026–2027 Annual | \$619.9M *(GF \$614.7M + ASB \$5.1M)* | \$197.8M | \$83.4M | **\$901.1M** | 24.4% |
-| **Parks Tacoma (Metro Parks)** *(2027 Budget + \$155M Bond Pace)* | 2027 Annual | \$97.0M | ~\$25.8M *(6-yr bond avg)* | \$20.1M *(\$12.85M prin + \$7.25M int)* | **~\$142.9M** | 3.9% |
-| **Combined All-In Total** | — | — | — | — | **~\$3.69B / yr** | **100%** |
+| Entity | Native Cycle | Annualized All-In (\$/yr) | Share | Granularity Included |
+| :--- | :---: | :---: | :---: | :--- |
+| **City of Tacoma (Excl. TPU)** | 2027–2028 Biennial | **\$1,699.8M** | 45.3% | All 18 non-TPU City departments × expense categories |
+| **Tacoma Public Utilities (TPU)** | 2027–2028 Biennial | **\$979.4M** | 26.1% | Power, Water, Rail, Fleet, Family Need, Self-Insurance — incl. O&M sections, debt & 177 individual capital projects |
+| **Tacoma Public Schools (TPS)** | 2026–2027 Annual | **\$904.1M** | 24.1% | OSPI F-195 General Fund (44 programs × activities × objects) + Capital Projects + Debt Service + ASB |
+| **Parks Tacoma (Metro Parks)** | 2027 Annual | **\$170.1M** | 4.5% | General Fund (3 depts) + Enterprise (Zoo/Trek, Golf, Marina) + 2027 Capital Projects (11 categories × bond/grant source) + UTGO Debt |
+| **Combined All-In Total** | — | **\$3.75B / yr** | **100%** | **894 leaf line items** (down to \$1,000s) |
 
 *Notes:*
 - *City General Fund (\$348.0M/yr) + City Non-TPU Other (~\$1,425.3M/yr) + TPU (\$876.7M/yr) = \$2.65B/yr (\$5.3B biennial), matching the City's adopted 2027–2028 Operating and Capital Budget with zero double-counting.*

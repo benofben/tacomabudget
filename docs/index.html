@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tacoma Budget Explorer — All-In FY2027 Public-Sector Spending</title>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <style>
+    :root {
+      --bg: #f6f5f0;
+      --surface: #ffffff;
+      --surface-alt: #f0eee7;
+      --border: #dfdcd2;
+      --text: #14212b;
+      --muted: #5a6872;
+      --accent: #1d5c8c;
+      --city: #1d5c8c;
+      --tpu: #0f766e;
+      --tps: #c97a16;
+      --parks: #2f7d4a;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(16, 32, 48, 0.06), 0 4px 14px rgba(16, 32, 48, 0.04);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.65rem;
+      letter-spacing: -0.02em;
+      font-weight: 750;
+    }
+    .subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .header-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pill-link {
+      font-size: 0.82rem;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .pill-link:hover {
+      background: var(--surface-alt);
+      border-color: #bbb6a8;
+    }
+
+    /* Controls bar */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .breadcrumbs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+    }
+    .crumb {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      cursor: pointer;
+      color: var(--accent);
+      font-weight: 600;
+      transition: background 0.12s;
+    }
+    .crumb:hover { background: var(--surface-alt); }
+    .crumb.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+      cursor: default;
+    }
+    .crumb-sep { color: var(--muted); font-size: 0.8rem; }
+
+    .right-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .search-wrap {
+      position: relative;
+      width: 280px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      font-size: 0.88rem;
+      color: var(--text);
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .search-results {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(16, 32, 48, 0.15);
+      max-height: 360px;
+      overflow-y: auto;
+      z-index: 50;
+      display: none;
+    }
+    .search-item {
+      padding: 9px 12px;
+      border-bottom: 1px solid #f0eee7;
+      cursor: pointer;
+    }
+    .search-item:last-child { border-bottom: none; }
+    .search-item:hover { background: var(--surface-alt); }
+    .search-item-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    .search-item-path {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .seg-control {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 16px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .kpi-val {
+      font-size: 1.4rem;
+      font-weight: 750;
+      margin-top: 3px;
+      letter-spacing: -0.02em;
+    }
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Main Split */
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(380px, 1.05fr) minmax(360px, 0.95fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .card-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .card-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+    .card-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .chart-box {
+      padding: 16px;
+      min-height: 490px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .note-banner {
+      padding: 10px 18px;
+      background: #faf9f5;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Table */
+    .table-wrap {
+      max-height: 550px;
+      overflow-y: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    th {
+      position: sticky;
+      top: 0;
+      background: #faf9f5;
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      z-index: 2;
+    }
+    th.num, td.num { text-align: right; white-space: nowrap; }
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #f0eee7;
+      vertical-align: middle;
+    }
+    tr.data-row {
+      transition: background 0.1s;
+    }
+    tr.data-row.clickable { cursor: pointer; }
+    tr.data-row:hover, tr.data-row.highlighted {
+      background: #eef4f9;
+    }
+    .name-cell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    .drill-badge {
+      font-size: 0.72rem;
+      color: var(--accent);
+      background: #e8f1f8;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-left: 6px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .cat-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Tooltip */
+    .tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: rgba(20, 33, 43, 0.95);
+      color: #fff;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      max-width: 280px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+      z-index: 100;
+      opacity: 0;
+      transition: opacity 0.1s;
+    }
+    .tooltip-title { font-weight: 700; margin-bottom: 3px; }
+    .tooltip-meta { color: #c7d4df; font-size: 0.75rem; }
+
+    footer {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 960px) {
+      .main-grid { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .search-wrap { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Tacoma Budget Explorer</h1>
+        <p class="subtitle">All-in FY2027 annualized public-sector spending across City of Tacoma, Tacoma Public Utilities, Tacoma Public Schools &amp; Parks Tacoma (Operating + Capital + Debt)</p>
+      </div>
+      <div class="header-links">
+        <a class="pill-link" href="https://github.com/benofben/tacomabudget" target="_blank" rel="noopener">GitHub Repo</a>
+        <a class="pill-link" href="https://github.com/benofben/tacomabudget/blob/main/data/tacoma_budget_flat.csv" target="_blank" rel="noopener">Download CSV (894 rows)</a>
+      </div>
+    </header>
+
+    <div class="controls">
+      <div class="breadcrumbs" id="breadcrumbs"></div>
+      <div class="right-controls">
+        <div class="search-wrap">
+          <input id="searchInput" class="search-input" type="text" placeholder="Search 894 items (e.g., Zoo, Police, Cowlitz, Debt)…" autocomplete="off" />
+          <div id="searchResults" class="search-results"></div>
+        </div>
+        <div class="seg-control" id="viewToggle">
+          <button class="seg-btn active" data-view="donut">Pie / Donut</button>
+          <button class="seg-btn" data-view="treemap">Treemap</button>
+          <button class="seg-btn" data-view="bars">Bars</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Selected Annualized Total</div>
+        <div class="kpi-val" id="kpiTotal">—</div>
+        <div class="kpi-sub" id="kpiCycle">FY2027 Annualized</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Share of All-In Tacoma</div>
+        <div class="kpi-val" id="kpiShare">—</div>
+        <div class="kpi-sub" id="kpiParentShare">of $3.75B/yr combined</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Per Tacoma Resident</div>
+        <div class="kpi-val" id="kpiPerCapita">—</div>
+        <div class="kpi-sub">Based on ~225,000 population</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Native Budget Cycle</div>
+        <div class="kpi-val" id="kpiNative">—</div>
+        <div class="kpi-sub" id="kpiItems">—</div>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title" id="chartTitle">Loading…</div>
+          <div class="card-hint" id="chartHint">Click any slice to drill down</div>
+        </div>
+        <div class="chart-box" id="chartBox"></div>
+        <div class="note-banner" id="noteBanner"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Line-Item Breakdown</div>
+          <div class="card-hint" id="tableCount">—</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th class="num">Annualized / yr</th>
+                <th class="num">% View</th>
+                <th class="num">$/Res</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div>
+        Sources: <a href="https://www.tacoma.gov/budget" target="_blank">City of Tacoma 2027–2028 Budget Book</a> ·
+        <a href="https://www.mytpu.org" target="_blank">TPU 2027–2028 Proposed Biennium Budget</a> ·
+        <a href="https://ospi.k12.wa.us/services-operations/school-apportionment-financial-services/safs-data-files" target="_blank">WA OSPI 2026–27 F-195 (District 27010)</a> ·
+        <a href="https://www.parkstacoma.gov" target="_blank">Parks Tacoma 2027 Operating &amp; Capital Budget</a>
+      </div>
+      <div>Biennial budgets (City &amp; TPU) are divided by 2 for annual comparison.</div>
+    </footer>
+  </div>
+
+  <div class="tooltip" id="tooltip"></div>
+
+  <script>
+    const TACOMA_POP = 225000;
+    const ENTITY_COLORS = {
+      "City of Tacoma (Excl. TPU)": "#1d5c8c",
+      "Tacoma Public Utilities (TPU)": "#0f766e",
+      "Tacoma Public Schools (TPS)": "#c97a16",
+      "Parks Tacoma (Metro Parks)": "#2f7d4a"
+    };
+    const FALLBACK_PALETTE = [
+      "#1d5c8c", "#0f766e", "#c97a16", "#2f7d4a", "#6d4c9c",
+      "#b8433e", "#2b82a8", "#8b6914", "#457b5b", "#7a5195",
+      "#d45087", "#5c768d", "#a05195", "#2f4b7c", "#665191"
+    ];
+
+    let rootData = null;
+    let totalRootValue = 0;
+    let pathStack = []; // array of node objects from root to current
+    let currentView = "donut";
+    let flatIndex = [];
+
+    const fmtMoney = (v) => {
+      if (v >= 1e9) return "$" + (v / 1e9).toFixed(2) + "B";
+      if (v >= 1e6) return "$" + (v / 1e6).toFixed(2) + "M";
+      if (v >= 1e3) return "$" + Math.round(v / 1e3).toLocaleString() + "k";
+      return "$" + Math.round(v).toLocaleString();
+    };
+    const fmtExact = (v) => "$" + Math.round(v).toLocaleString();
+    const fmtPct = (p) => (p < 0.1 && p > 0 ? "<0.1%" : p.toFixed(1) + "%");
+
+    function countLeaves(node) {
+      if (!node.children || !node.children.length) return 1;
+      return node.children.reduce((s, c) => s + countLeaves(c), 0);
+    }
+
+    function buildSearchIndex(node, ancestors = []) {
+      const curPath = [...ancestors, node];
+      if (ancestors.length > 0) {
+        flatIndex.push({
+          node,
+          path: curPath,
+          nameLower: node.name.toLowerCase(),
+          pathStr: ancestors.slice(1).map(n => n.name).join(" › ")
+        });
+      }
+      if (node.children) {
+        node.children.forEach(c => buildSearchIndex(c, curPath));
+      }
+    }
+
+    function getEntityColor(stack) {
+      if (stack.length >= 2 && ENTITY_COLORS[stack[1].name]) {
+        return ENTITY_COLORS[stack[1].name];
+      }
+      return null;
+    }
+
+    function getChildColors(node, stack) {
+      const kids = node.children || [];
+      if (stack.length === 1) {
+        return kids.map((c, i) => ENTITY_COLORS[c.name] || FALLBACK_PALETTE[i % FALLBACK_PALETTE.length]);
+      }
+      const base = getEntityColor(stack);
+      if (!base) return kids.map((_, i) => FALLBACK_PALETTE[i % FALLBACK_PALETTE.length]);
+      const baseHsl = d3.hsl(base);
+      return kids.map((_, i) => {
+        const t = kids.length <= 1 ? 0 : i / Math.min(kids.length - 1, 12);
+        const h = (baseHsl.h + (i % 5) * 14 - 16 + 360) % 360;
+        const s = Math.max(0.28, Math.min(0.75, baseHsl.s - t * 0.12));
+        const l = Math.max(0.26, Math.min(0.72, 0.30 + (i % 10) * 0.042));
+        return d3.hsl(h, s, l).formatHex();
+      });
+    }
+
+    const tooltip = d3.select("#tooltip");
+    function showTip(evt, d, parentVal) {
+      const pct = parentVal ? (d.value / parentVal * 100) : 0;
+      const totPct = totalRootValue ? (d.value / totalRootValue * 100) : 0;
+      const hasKids = d.children && d.children.length > 0;
+      tooltip.style("opacity", 1)
+        .html(`
+          <div class="tooltip-title">${d.name}</div>
+          <div><strong>${fmtExact(d.value)}</strong> / yr (${fmtPct(pct)} of view)</div>
+          <div class="tooltip-meta">
+            ${fmtPct(totPct)} of Tacoma · ${fmtExact(d.value / TACOMA_POP)}/res
+            ${d.native_value && Math.abs(d.native_value - d.value) > 1 ? `<br>Native (${d.cycle}): ${fmtExact(d.native_value)}` : ""}
+            ${hasKids ? `<br><em>Click to drill into ${d.children.length} items →</em>` : ""}
+          </div>
+        `);
+      moveTip(evt);
+    }
+    function moveTip(evt) {
+      const pad = 14;
+      let x = evt.clientX + pad;
+      let y = evt.clientY + pad;
+      if (x + 290 > window.innerWidth) x = evt.clientX - 290;
+      if (y + 120 > window.innerHeight) y = evt.clientY - 120;
+      tooltip.style("left", x + "px").style("top", y + "px");
+    }
+    function hideTip() { tooltip.style("opacity", 0); }
+
+    function highlightRow(idx, on) {
+      const row = document.querySelector(`tr[data-idx="${idx}"]`);
+      if (row) row.classList.toggle("highlighted", on);
+    }
+
+    function drillInto(childNode) {
+      if (!childNode.children || !childNode.children.length) return;
+      pathStack.push(childNode);
+      render();
+    }
+
+    function jumpToStack(newStack) {
+      pathStack = newStack;
+      render();
+    }
+
+    function renderBreadcrumbs() {
+      const el = document.getElementById("breadcrumbs");
+      el.innerHTML = "";
+      pathStack.forEach((node, idx) => {
+        if (idx > 0) {
+          const sep = document.createElement("span");
+          sep.className = "crumb-sep";
+          sep.textContent = "›";
+          el.appendChild(sep);
+        }
+        const btn = document.createElement("button");
+        btn.className = "crumb" + (idx === pathStack.length - 1 ? " active" : "");
+        btn.textContent = idx === 0 ? "Tacoma All-In" : node.name;
+        if (idx < pathStack.length - 1) {
+          btn.onclick = () => {
+            pathStack = pathStack.slice(0, idx + 1);
+            render();
+          };
+        }
+        el.appendChild(btn);
+      });
+    }
+
+    function renderKPIs(node) {
+      document.getElementById("kpiTotal").textContent = fmtMoney(node.value);
+      document.getElementById("kpiCycle").textContent = fmtExact(node.value) + " / yr";
+      document.getElementById("kpiShare").textContent = fmtPct(node.value / totalRootValue * 100);
+      if (pathStack.length > 1) {
+        const parent = pathStack[pathStack.length - 2];
+        document.getElementById("kpiParentShare").textContent = `${fmtPct(node.value / parent.value * 100)} of ${parent.name}`;
+      } else {
+        document.getElementById("kpiParentShare").textContent = "Combined 4 Tacoma agencies";
+      }
+      document.getElementById("kpiPerCapita").textContent = fmtExact(node.value / TACOMA_POP);
+      document.getElementById("kpiNative").textContent = fmtMoney(node.native_value || node.value);
+      const leaves = countLeaves(node);
+      const cycleText = node.cycle || "Annualized";
+      document.getElementById("kpiItems").textContent = `${cycleText} · ${leaves.toLocaleString()} leaf line items`;
+    }
+
+    function renderChart(node, colors) {
+      const box = document.getElementById("chartBox");
+      box.innerHTML = "";
+      const kids = node.children || [];
+      document.getElementById("chartTitle").textContent = node.name;
+      document.getElementById("chartHint").textContent = kids.some(c => c.children && c.children.length)
+        ? "Click any slice/block to drill down"
+        : "Base level (leaf line items)";
+
+      const noteEl = document.getElementById("noteBanner");
+      const bits = [];
+      if (node.notes) bits.push(node.notes);
+      if (node.ftes) bits.push(`Budgeted FTEs: ${node.ftes.toLocaleString()}`);
+      if (node.source) bits.push(`Source: ${node.source}`);
+      noteEl.textContent = bits.join(" · ");
+      noteEl.style.display = bits.length ? "block" : "none";
+
+      if (currentView === "donut") renderDonut(box, node, kids, colors);
+      else if (currentView === "treemap") renderTreemap(box, node, kids, colors);
+      else renderBars(box, node, kids, colors);
+    }
+
+    function renderDonut(box, node, kids, colors) {
+      const size = Math.min(box.clientWidth - 20, 460);
+      const r = size / 2;
+      const innerR = r * 0.54;
+
+      // Group tiny slices (< 1.2%) into "Other (N items)" ONLY for pie visual readability if > 14 slices
+      let plotItems = kids.map((c, i) => ({ node: c, value: c.value, color: colors[i], origIdx: i }));
+      if (plotItems.length > 14) {
+        const major = [];
+        const minor = [];
+        plotItems.forEach(item => {
+          if (item.value / node.value >= 0.012 || major.length < 11) major.push(item);
+          else minor.push(item);
+        });
+        if (minor.length > 1) {
+          major.push({
+            node: {
+              name: `Other (${minor.length} smaller items — see table →)`,
+              value: minor.reduce((s, m) => s + m.value, 0),
+              children: []
+            },
+            value: minor.reduce((s, m) => s + m.value, 0),
+            color: "#b8bec4",
+            origIdx: -1
+          });
+          plotItems = major;
+        }
+      }
+
+      const svg = d3.select(box).append("svg")
+        .attr("width", size).attr("height", size)
+        .append("g")
+        .attr("transform", `translate(${r},${r})`);
+
+      const pie = d3.pie().value(d => d.value).sort(null).padAngle(0.008);
+      const arc = d3.arc().innerRadius(innerR).outerRadius(r - 8).cornerRadius(4);
+      const arcHover = d3.arc().innerRadius(innerR).outerRadius(r - 2).cornerRadius(4);
+
+      const slices = svg.selectAll("path")
+        .data(pie(plotItems))
+        .enter()
+        .append("path")
+        .attr("d", arc)
+        .attr("fill", d => d.data.color)
+        .attr("stroke", "#fff")
+        .attr("stroke-width", 1.5)
+        .style("cursor", d => (d.data.node.children && d.data.node.children.length) ? "pointer" : "default")
+        .on("mouseenter", function(evt, d) {
+          d3.select(this).transition().duration(120).attr("d", arcHover);
+          if (d.data.origIdx >= 0) highlightRow(d.data.origIdx, true);
+          showTip(evt, d.data.node, node.value);
+        })
+        .on("mousemove", moveTip)
+        .on("mouseleave", function(evt, d) {
+          d3.select(this).transition().duration(120).attr("d", arc);
+          if (d.data.origIdx >= 0) highlightRow(d.data.origIdx, false);
+          hideTip();
+        })
+        .on("click", (evt, d) => {
+          hideTip();
+          if (d.data.node.children && d.data.node.children.length) drillInto(d.data.node);
+        });
+
+      // Labels on large slices
+      svg.selectAll("text.slice-lbl")
+        .data(pie(plotItems))
+        .enter()
+        .filter(d => (d.endAngle - d.startAngle) > 0.28)
+        .append("text")
+        .attr("transform", d => `translate(${arc.centroid(d)})`)
+        .attr("text-anchor", "middle")
+        .attr("dy", "0.35em")
+        .style("fill", "#fff")
+        .style("font-size", "11px")
+        .style("font-weight", "700")
+        .style("pointer-events", "none")
+        .text(d => fmtPct(d.data.value / node.value * 100));
+
+      // Center circle for back navigation
+      const centerG = svg.append("g")
+        .style("cursor", pathStack.length > 1 ? "pointer" : "default")
+        .on("click", () => {
+          if (pathStack.length > 1) {
+            pathStack.pop();
+            render();
+          }
+        });
+      centerG.append("circle").attr("r", innerR - 4).attr("fill", "#fff");
+      centerG.append("text")
+        .attr("text-anchor", "middle")
+        .attr("y", -14)
+        .style("font-size", "22px")
+        .style("font-weight", "800")
+        .style("fill", "#14212b")
+        .text(fmtMoney(node.value));
+      centerG.append("text")
+        .attr("text-anchor", "middle")
+        .attr("y", 8)
+        .style("font-size", "12px")
+        .style("fill", "#5a6872")
+        .text("per year (FY2027)");
+      if (pathStack.length > 1) {
+        centerG.append("text")
+          .attr("text-anchor", "middle")
+          .attr("y", 34)
+          .style("font-size", "12px")
+          .style("font-weight", "700")
+          .style("fill", "#1d5c8c")
+          .text("← Back up");
+      }
+    }
+
+    function renderTreemap(box, node, kids, colors) {
+      const w = Math.max(340, box.clientWidth - 20);
+      const h = 470;
+      const root = d3.hierarchy({ name: node.name, children: kids.map((c, i) => ({ ...c, _color: colors[i], _idx: i })) })
+        .sum(d => d.children ? 0 : d.value);
+      // Only layout immediate children
+      const flatRoot = d3.hierarchy({
+        name: node.name,
+        children: kids.map((c, i) => ({ ref: c, value: c.value, color: colors[i], idx: i }))
+      }).sum(d => d.value || 0);
+
+      d3.treemap().size([w, h]).padding(3).round(true)(flatRoot);
+
+      const svg = d3.select(box).append("svg").attr("width", w).attr("height", h);
+      const g = svg.selectAll("g")
+        .data(flatRoot.leaves())
+        .enter()
+        .append("g")
+        .attr("transform", d => `translate(${d.x0},${d.y0})`)
+        .style("cursor", d => (d.data.ref.children && d.data.ref.children.length) ? "pointer" : "default")
+        .on("mouseenter", function(evt, d) {
+          d3.select(this).select("rect").attr("opacity", 0.86);
+          highlightRow(d.data.idx, true);
+          showTip(evt, d.data.ref, node.value);
+        })
+        .on("mousemove", moveTip)
+        .on("mouseleave", function(evt, d) {
+          d3.select(this).select("rect").attr("opacity", 1);
+          highlightRow(d.data.idx, false);
+          hideTip();
+        })
+        .on("click", (evt, d) => {
+          hideTip();
+          if (d.data.ref.children && d.data.ref.children.length) drillInto(d.data.ref);
+        });
+
+      g.append("rect")
+        .attr("width", d => Math.max(0, d.x1 - d.x0))
+        .attr("height", d => Math.max(0, d.y1 - d.y0))
+        .attr("rx", 5)
+        .attr("fill", d => d.data.color);
+
+      g.filter(d => (d.x1 - d.x0) > 68 && (d.y1 - d.y0) > 36)
+        .append("text")
+        .attr("x", 7).attr("y", 18)
+        .style("fill", "#fff")
+        .style("font-size", "11.5px")
+        .style("font-weight", "700")
+        .style("pointer-events", "none")
+        .text(d => {
+          const maxChars = Math.floor((d.x1 - d.x0 - 12) / 6.5);
+          const nm = d.data.ref.name;
+          return nm.length > maxChars ? nm.slice(0, Math.max(4, maxChars - 1)) + "…" : nm;
+        });
+
+      g.filter(d => (d.x1 - d.x0) > 68 && (d.y1 - d.y0) > 52)
+        .append("text")
+        .attr("x", 7).attr("y", 34)
+        .style("fill", "rgba(255,255,255,0.88)")
+        .style("font-size", "11px")
+        .style("pointer-events", "none")
+        .text(d => `${fmtMoney(d.data.value)} (${fmtPct(d.data.value / node.value * 100)})`);
+    }
+
+    function renderBars(box, node, kids, colors) {
+      const top = kids.slice(0, 18);
+      const w = Math.max(340, box.clientWidth - 24);
+      const rowH = 26;
+      const h = Math.max(220, top.length * rowH + 24);
+      const margin = { top: 6, right: 86, bottom: 10, left: 195 };
+      const innerW = Math.max(100, w - margin.left - margin.right);
+
+      const svg = d3.select(box).append("svg").attr("width", w).attr("height", h);
+      const g = svg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
+
+      const x = d3.scaleLinear().domain([0, d3.max(top, d => d.value) || 1]).range([0, innerW]);
+      const y = d3.scaleBand().domain(top.map((_, i) => i)).range([0, top.length * rowH]).padding(0.22);
+
+      const rows = g.selectAll("g.bar-row")
+        .data(top.map((c, i) => ({ ref: c, idx: i, color: colors[i] })))
+        .enter().append("g")
+        .style("cursor", d => (d.ref.children && d.ref.children.length) ? "pointer" : "default")
+        .on("mouseenter", (evt, d) => { highlightRow(d.idx, true); showTip(evt, d.ref, node.value); })
+        .on("mousemove", moveTip)
+        .on("mouseleave", (evt, d) => { highlightRow(d.idx, false); hideTip(); })
+        .on("click", (evt, d) => { hideTip(); if (d.ref.children && d.ref.children.length) drillInto(d.ref); });
+
+      rows.append("text")
+        .attr("x", -8)
+        .attr("y", d => y(d.idx) + y.bandwidth() / 2)
+        .attr("dy", "0.35em")
+        .attr("text-anchor", "end")
+        .style("font-size", "11.5px")
+        .style("fill", "#14212b")
+        .text(d => d.ref.name.length > 28 ? d.ref.name.slice(0, 27) + "…" : d.ref.name);
+
+      rows.append("rect")
+        .attr("x", 0)
+        .attr("y", d => y(d.idx))
+        .attr("width", d => Math.max(2, x(d.ref.value)))
+        .attr("height", y.bandwidth())
+        .attr("rx", 4)
+        .attr("fill", d => d.color);
+
+      rows.append("text")
+        .attr("x", d => x(d.ref.value) + 6)
+        .attr("y", d => y(d.idx) + y.bandwidth() / 2)
+        .attr("dy", "0.35em")
+        .style("font-size", "11.5px")
+        .style("font-weight", "600")
+        .style("fill", "#14212b")
+        .text(d => fmtMoney(d.ref.value));
+    }
+
+    function renderTable(node, colors) {
+      const tbody = document.getElementById("tableBody");
+      tbody.innerHTML = "";
+      const kids = node.children || [];
+      document.getElementById("tableCount").textContent = `${kids.length} items`;
+
+      kids.forEach((c, idx) => {
+        const hasKids = c.children && c.children.length > 0;
+        const tr = document.createElement("tr");
+        tr.className = "data-row" + (hasKids ? " clickable" : "");
+        tr.dataset.idx = idx;
+        if (hasKids) {
+          tr.onclick = () => drillInto(c);
+        }
+        tr.innerHTML = `
+          <td>
+            <div class="name-cell">
+              <span class="swatch" style="background:${colors[idx]}"></span>
+              <div>
+                <span>${c.name}</span>
+                ${hasKids ? `<span class="drill-badge">▸ ${c.children.length}</span>` : ""}
+                ${c.category ? `<div class="cat-tag">${c.category}${c.ftes ? ` · ${c.ftes} FTE` : ""}</div>` : ""}
+              </div>
+            </div>
+          </td>
+          <td class="num"><strong>${fmtExact(c.value)}</strong></td>
+          <td class="num">${fmtPct(c.value / node.value * 100)}</td>
+          <td class="num">${fmtExact(c.value / TACOMA_POP)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function render() {
+      const current = pathStack[pathStack.length - 1];
+      const colors = getChildColors(current, pathStack);
+      renderBreadcrumbs();
+      renderKPIs(current);
+      renderChart(current, colors);
+      renderTable(current, colors);
+    }
+
+    // View toggle
+    document.querySelectorAll("#viewToggle .seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#viewToggle .seg-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentView = btn.dataset.view;
+        render();
+      });
+    });
+
+    // Global Search
+    const searchInput = document.getElementById("searchInput");
+    const searchResults = document.getElementById("searchResults");
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value.trim().toLowerCase();
+      if (q.length < 2) {
+        searchResults.style.display = "none";
+        return;
+      }
+      const matches = flatIndex
+        .filter(item => item.nameLower.includes(q) || item.pathStr.toLowerCase().includes(q))
+        .sort((a, b) => b.node.value - a.node.value)
+        .slice(0, 25);
+
+      if (!matches.length) {
+        searchResults.innerHTML = `<div class="search-item"><div class="search-item-path">No matching budget items</div></div>`;
+      } else {
+        searchResults.innerHTML = "";
+        matches.forEach(m => {
+          const div = document.createElement("div");
+          div.className = "search-item";
+          div.innerHTML = `
+            <div class="search-item-top">
+              <span>${m.node.name}</span>
+              <span>${fmtMoney(m.node.value)}/yr</span>
+            </div>
+            <div class="search-item-path">${m.pathStr || "Top Level"}</div>
+          `;
+          div.onclick = () => {
+            searchResults.style.display = "none";
+            searchInput.value = "";
+            // If node has children, drill into it; if leaf, drill into its parent
+            if (m.node.children && m.node.children.length) {
+              jumpToStack(m.path);
+            } else {
+              jumpToStack(m.path.slice(0, -1));
+              const parent = m.path[m.path.length - 2];
+              const leafIdx = (parent.children || []).indexOf(m.node);
+              if (leafIdx >= 0) {
+                highlightRow(leafIdx, true);
+                const row = document.querySelector(`tr[data-idx="${leafIdx}"]`);
+                if (row) row.scrollIntoView({ behavior: "smooth", block: "center" });
+              }
+            }
+          };
+          searchResults.appendChild(div);
+        });
+      }
+      searchResults.style.display = "block";
+    });
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".search-wrap")) searchResults.style.display = "none";
+    });
+
+    window.addEventListener("resize", () => { if (rootData) render(); });
+
+    // Load data
+    fetch("data/tacoma_budget_tree.json")
+      .then(r => r.json())
+      .then(data => {
+        rootData = data;
+        totalRootValue = data.value;
+        pathStack = [rootData];
+        buildSearchIndex(rootData);
+        render();
+      })
+      .catch(err => {
+        document.getElementById("chartBox").innerHTML = `<p style="color:#b8433e">Failed to load budget data: ${err}</p>`;
+      });
+  </script>
+</body>
+</html>
