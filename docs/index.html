@@ -3,9 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tacoma Budget Explorer — All-In FY2027 Public-Sector Spending</title>
+  <title>Tacoma Budget Explorer — Local, County, State &amp; Federal Spending</title>
   <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
   <script src="data/tacoma_budget_tree.js"></script>
+  <script src="data/pierce_county_budget_tree.js"></script>
+  <script src="data/washington_state_budget_tree.js"></script>
+  <script src="data/federal_budget_tree.js"></script>
   <style>
     :root {
       --bg: #f6f5f0;
@@ -15,10 +18,6 @@
       --text: #14212b;
       --muted: #5a6872;
       --accent: #1d5c8c;
-      --city: #1d5c8c;
-      --tpu: #0f766e;
-      --tps: #c97a16;
-      --parks: #2f7d4a;
       --radius: 12px;
       --shadow: 0 1px 3px rgba(16, 32, 48, 0.06), 0 4px 14px rgba(16, 32, 48, 0.04);
     }
@@ -31,38 +30,36 @@
       line-height: 1.45;
     }
     .container {
-      max-width: 1320px;
+      max-width: 1340px;
       margin: 0 auto;
-      padding: 20px 24px 48px;
+      padding: 18px 24px 48px;
     }
     header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-end;
-      gap: 16px;
-      margin-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 16px;
+      gap: 14px;
+      margin-bottom: 14px;
     }
     h1 {
       margin: 0;
-      font-size: 1.65rem;
+      font-size: 1.6rem;
       letter-spacing: -0.02em;
       font-weight: 750;
     }
     .subtitle {
       margin: 4px 0 0;
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
     .header-links {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
     .pill-link {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--text);
       background: var(--surface);
       border: 1px solid var(--border);
@@ -70,12 +67,52 @@
       padding: 6px 12px;
       text-decoration: none;
       font-weight: 500;
-      transition: background 0.15s, border-color 0.15s;
+      transition: background 0.15s;
     }
-    .pill-link:hover {
+    .pill-link:hover { background: var(--surface-alt); }
+
+    /* Top-level Tabs */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 9px 15px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 10px;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.14s;
+      min-width: 150px;
+    }
+    .tab-btn:hover {
       background: var(--surface-alt);
-      border-color: #bbb6a8;
+      border-color: #bfb9aa;
     }
+    .tab-btn.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+      box-shadow: 0 3px 10px rgba(20, 33, 43, 0.18);
+    }
+    .tab-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .tab-meta {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .tab-btn.active .tab-meta { color: #b9c9d6; }
 
     /* Controls bar */
     .controls {
@@ -91,7 +128,7 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 6px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
     .crumb {
       background: var(--surface);
@@ -101,7 +138,6 @@
       cursor: pointer;
       color: var(--accent);
       font-weight: 600;
-      transition: background 0.12s;
     }
     .crumb:hover { background: var(--surface-alt); }
     .crumb.active {
@@ -110,6 +146,17 @@
       border-color: var(--text);
       cursor: default;
     }
+    .crumb.search-pill {
+      background: #1d5c8c;
+      color: #fff;
+      border-color: #1d5c8c;
+    }
+    .crumb.clear-btn {
+      background: #fff;
+      color: #b8433e;
+      border-color: #e3c2c0;
+    }
+    .crumb.clear-btn:hover { background: #fdf2f2; }
     .crumb-sep { color: var(--muted); font-size: 0.8rem; }
 
     .right-controls {
@@ -120,7 +167,7 @@
     }
     .search-wrap {
       position: relative;
-      width: 280px;
+      width: 300px;
     }
     .search-input {
       width: 100%;
@@ -128,7 +175,7 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       background: var(--surface);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--text);
       outline: none;
     }
@@ -159,10 +206,10 @@
       justify-content: space-between;
       gap: 8px;
       font-weight: 600;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
     .search-item-path {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       color: var(--muted);
       margin-top: 2px;
     }
@@ -171,22 +218,7 @@
       border-bottom: 2px solid #c6dcf0;
       color: var(--accent);
     }
-    .search-chart-all:hover {
-      background: #dfeef9;
-    }
-    .crumb.search-pill {
-      background: #1d5c8c;
-      color: #fff;
-      border-color: #1d5c8c;
-    }
-    .crumb.clear-btn {
-      background: #fff;
-      color: #b8433e;
-      border-color: #e3c2c0;
-    }
-    .crumb.clear-btn:hover {
-      background: #fdf2f2;
-    }
+    .search-chart-all:hover { background: #dfeef9; }
 
     .seg-control {
       display: inline-flex;
@@ -204,7 +236,6 @@
       font-weight: 600;
       color: var(--muted);
       cursor: pointer;
-      transition: all 0.12s;
     }
     .seg-btn.active {
       background: var(--surface);
@@ -227,20 +258,20 @@
       box-shadow: var(--shadow);
     }
     .kpi-label {
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--muted);
       font-weight: 600;
     }
     .kpi-val {
-      font-size: 1.4rem;
+      font-size: 1.42rem;
       font-weight: 750;
       margin-top: 3px;
       letter-spacing: -0.02em;
     }
     .kpi-sub {
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       color: var(--muted);
       margin-top: 2px;
     }
@@ -267,14 +298,8 @@
       align-items: center;
       gap: 10px;
     }
-    .card-title {
-      font-weight: 700;
-      font-size: 0.98rem;
-    }
-    .card-hint {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
+    .card-title { font-weight: 700; font-size: 0.96rem; }
+    .card-hint { font-size: 0.78rem; color: var(--muted); }
     .chart-box {
       padding: 16px;
       min-height: 490px;
@@ -284,7 +309,7 @@
       position: relative;
     }
     .note-banner {
-      padding: 10px 18px;
+      padding: 11px 18px;
       background: #faf9f5;
       border-top: 1px solid var(--border);
       font-size: 0.8rem;
@@ -292,22 +317,15 @@
     }
 
     /* Table */
-    .table-wrap {
-      max-height: 550px;
-      overflow-y: auto;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.84rem;
-    }
+    .table-wrap { max-height: 550px; overflow-y: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
     th {
       position: sticky;
       top: 0;
       background: #faf9f5;
       text-align: left;
       padding: 10px 12px;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--muted);
@@ -315,31 +333,14 @@
       z-index: 2;
     }
     th.num, td.num { text-align: right; white-space: nowrap; }
-    td {
-      padding: 9px 12px;
-      border-bottom: 1px solid #f0eee7;
-      vertical-align: middle;
-    }
-    tr.data-row {
-      transition: background 0.1s;
-    }
+    td { padding: 9px 12px; border-bottom: 1px solid #f0eee7; vertical-align: middle; }
+    tr.data-row { transition: background 0.1s; }
     tr.data-row.clickable { cursor: pointer; }
-    tr.data-row:hover, tr.data-row.highlighted {
-      background: #eef4f9;
-    }
-    .name-cell {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .swatch {
-      width: 10px;
-      height: 10px;
-      border-radius: 3px;
-      flex-shrink: 0;
-    }
+    tr.data-row:hover, tr.data-row.highlighted { background: #eef4f9; }
+    .name-cell { display: flex; align-items: center; gap: 8px; }
+    .swatch { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
     .drill-badge {
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       color: var(--accent);
       background: #e8f1f8;
       padding: 1px 6px;
@@ -348,12 +349,7 @@
       font-weight: 600;
       white-space: nowrap;
     }
-    .cat-tag {
-      display: inline-block;
-      font-size: 0.7rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .cat-tag { display: block; font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
 
     /* Tooltip */
     .tooltip {
@@ -364,7 +360,7 @@
       padding: 9px 12px;
       border-radius: 8px;
       font-size: 0.8rem;
-      max-width: 280px;
+      max-width: 300px;
       box-shadow: 0 8px 24px rgba(0,0,0,0.22);
       z-index: 100;
       opacity: 0;
@@ -377,7 +373,7 @@
       margin-top: 24px;
       padding-top: 14px;
       border-top: 1px solid var(--border);
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: var(--muted);
       display: flex;
       flex-wrap: wrap;
@@ -391,6 +387,7 @@
       .main-grid { grid-template-columns: 1fr; }
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
       .search-wrap { width: 100%; }
+      .tab-btn { min-width: 130px; flex: 1; }
     }
   </style>
 </head>
@@ -398,8 +395,8 @@
   <div class="container">
     <header>
       <div>
-        <h1>Tacoma Budget Explorer</h1>
-        <p class="subtitle">All-in FY2027 annualized public-sector spending across City of Tacoma, Tacoma Public Utilities, Tacoma Public Schools &amp; Parks Tacoma (Operating + Capital + Debt)</p>
+        <h1>Tacoma to Federal Budget Explorer</h1>
+        <p class="subtitle">Public-sector spending per Tacoma resident across City of Tacoma, Pierce County, Washington State &amp; U.S. Federal Government</p>
       </div>
       <div class="header-links">
         <a class="pill-link" href="https://github.com/benofben/tacomabudget" target="_blank" rel="noopener">GitHub Repo</a>
@@ -407,11 +404,13 @@
       </div>
     </header>
 
-    <div class="controls">
+    <nav class="tab-bar" id="tabBar"></nav>
+
+    <div class="controls" id="controlsBar">
       <div class="breadcrumbs" id="breadcrumbs"></div>
       <div class="right-controls">
-        <div class="search-wrap">
-          <input id="searchInput" class="search-input" type="text" placeholder="Search &amp; press Enter to chart (e.g., homeless, police, zoo)…" autocomplete="off" />
+        <div class="search-wrap" id="searchWrap">
+          <input id="searchInput" class="search-input" type="text" placeholder="Search &amp; press Enter to chart…" autocomplete="off" />
           <div id="searchResults" class="search-results"></div>
         </div>
         <div class="seg-control" id="viewToggle">
@@ -424,22 +423,22 @@
 
     <div class="kpi-grid">
       <div class="kpi-card">
-        <div class="kpi-label">Selected Annualized Total</div>
+        <div class="kpi-label" id="kpi1Label">Selected Annualized Total</div>
         <div class="kpi-val" id="kpiTotal">—</div>
-        <div class="kpi-sub" id="kpiCycle">FY2027 Annualized</div>
+        <div class="kpi-sub" id="kpiCycle">—</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Share of All-In Tacoma</div>
+        <div class="kpi-label" id="kpi2Label">Share of Scope</div>
         <div class="kpi-val" id="kpiShare">—</div>
-        <div class="kpi-sub" id="kpiParentShare">of $3.75B/yr combined</div>
+        <div class="kpi-sub" id="kpiParentShare">—</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Per Tacoma Resident</div>
+        <div class="kpi-label" id="kpi3Label">Per Resident / yr</div>
         <div class="kpi-val" id="kpiPerCapita">—</div>
-        <div class="kpi-sub">Based on ~225,000 population</div>
+        <div class="kpi-sub" id="kpiPopSub">—</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Native Budget Cycle</div>
+        <div class="kpi-label" id="kpi4Label">Native Budget Cycle</div>
         <div class="kpi-val" id="kpiNative">—</div>
         <div class="kpi-sub" id="kpiItems">—</div>
       </div>
@@ -457,7 +456,7 @@
 
       <div class="card">
         <div class="card-header">
-          <div class="card-title">Line-Item Breakdown</div>
+          <div class="card-title" id="tableTitle">Line-Item Breakdown</div>
           <div class="card-hint" id="tableCount">—</div>
         </div>
         <div class="table-wrap">
@@ -465,9 +464,9 @@
             <thead>
               <tr>
                 <th>Item</th>
-                <th class="num">Annualized / yr</th>
-                <th class="num">% View</th>
-                <th class="num">$/Res</th>
+                <th class="num" id="col1Hdr">Annualized / yr</th>
+                <th class="num" id="col2Hdr">% View</th>
+                <th class="num" id="col3Hdr">$/Res</th>
               </tr>
             </thead>
             <tbody id="tableBody"></tbody>
@@ -478,24 +477,85 @@
 
     <footer>
       <div>
-        Sources: <a href="https://www.tacoma.gov/budget" target="_blank">City of Tacoma 2027–2028 Budget Book</a> ·
-        <a href="https://www.mytpu.org" target="_blank">TPU 2027–2028 Proposed Biennium Budget</a> ·
-        <a href="https://ospi.k12.wa.us/services-operations/school-apportionment-financial-services/safs-data-files" target="_blank">WA OSPI 2026–27 F-195 (District 27010)</a> ·
-        <a href="https://www.parkstacoma.gov" target="_blank">Parks Tacoma 2027 Operating &amp; Capital Budget</a>
+        Sources: <a href="https://www.tacoma.gov/budget" target="_blank">City of Tacoma Ord. 29140</a> ·
+        <a href="https://www.mytpu.org" target="_blank">TPU 2027–28</a> ·
+        <a href="https://ospi.k12.wa.us/services-operations/school-apportionment-financial-services/safs-data-files" target="_blank">WA OSPI F-195</a> ·
+        <a href="https://www.parkstacoma.gov" target="_blank">Parks Tacoma 2027</a> ·
+        <a href="https://online.co.pierce.wa.us/cfapps/council/iview/proposal.cfm?proposal_num=O2025-562s3" target="_blank">Pierce County O2025-562s3</a> ·
+        <a href="https://fiscal.wa.gov" target="_blank">WA State 2026 LBN</a> ·
+        <a href="https://fiscaldata.treasury.gov" target="_blank">U.S. Treasury MTS FY2026</a>
       </div>
-      <div>Biennial budgets (City &amp; TPU) are divided by 2 for annual comparison.</div>
+      <div>Biennial budgets divided by 2 for annual comparison.</div>
     </footer>
   </div>
 
   <div class="tooltip" id="tooltip"></div>
 
   <script>
-    const TACOMA_POP = 225000;
+    const TABS = [
+      {
+        id: "overview",
+        label: "Overview ($/Person)",
+        shortName: "All 4 Tiers",
+        pop: 1,
+        popLabel: "Per Tacoma Resident",
+        isOverview: true,
+        csvUrl: "https://github.com/benofben/tacomabudget/tree/main/data"
+      },
+      {
+        id: "tacoma",
+        label: "Tacoma Local",
+        shortName: "Tacoma All-In",
+        pop: 225000,
+        popLabel: "~225,000 Tacoma residents",
+        dataVar: "TACOMA_BUDGET_DATA",
+        jsonUrl: "data/tacoma_budget_tree.json",
+        csvUrl: "https://github.com/benofben/tacomabudget/blob/main/data/tacoma_budget_flat.csv",
+        accent: "#1d5c8c"
+      },
+      {
+        id: "pierce",
+        label: "Pierce County",
+        shortName: "Pierce County",
+        pop: 940000,
+        popLabel: "~940,000 Pierce County residents",
+        dataVar: "PIERCE_COUNTY_BUDGET_DATA",
+        jsonUrl: "data/pierce_county_budget_tree.json",
+        csvUrl: "https://github.com/benofben/tacomabudget/blob/main/data/pierce_county_budget_flat.csv",
+        accent: "#6d4c9c"
+      },
+      {
+        id: "wa",
+        label: "Washington State",
+        shortName: "WA State",
+        pop: 8000000,
+        popLabel: "~8,000,000 WA residents",
+        dataVar: "WASHINGTON_STATE_BUDGET_DATA",
+        jsonUrl: "data/washington_state_budget_tree.json",
+        csvUrl: "https://github.com/benofben/tacomabudget/blob/main/data/washington_state_budget_flat.csv",
+        accent: "#2f7d4a"
+      },
+      {
+        id: "federal",
+        label: "U.S. Federal",
+        shortName: "U.S. Federal",
+        pop: 340000000,
+        popLabel: "~340,000,000 U.S. residents",
+        dataVar: "FEDERAL_BUDGET_DATA",
+        jsonUrl: "data/federal_budget_tree.json",
+        csvUrl: "https://github.com/benofben/tacomabudget/blob/main/data/federal_budget_flat.csv",
+        accent: "#b8433e"
+      }
+    ];
+
     const ENTITY_COLORS = {
       "City of Tacoma (Excl. TPU)": "#1d5c8c",
       "Tacoma Public Utilities (TPU)": "#0f766e",
       "Tacoma Public Schools (TPS)": "#c97a16",
-      "Parks Tacoma (Metro Parks)": "#2f7d4a"
+      "Parks Tacoma (Metro Parks)": "#2f7d4a",
+      "Pierce County": "#6d4c9c",
+      "Washington State": "#2b7a57",
+      "U.S. Federal Government": "#b8433e"
     };
     const FALLBACK_PALETTE = [
       "#1d5c8c", "#0f766e", "#c97a16", "#2f7d4a", "#6d4c9c",
@@ -503,15 +563,18 @@
       "#d45087", "#5c768d", "#a05195", "#2f4b7c", "#665191"
     ];
 
+    const datasets = {};
+    let activeTabId = "overview";
     let rootData = null;
     let totalRootValue = 0;
-    let pathStack = []; // array of node objects from root to current
+    let pathStack = [];
     let currentView = "donut";
     let flatIndex = [];
     let leafIndex = [];
     let activeSearchQuery = null;
 
     const fmtMoney = (v) => {
+      if (v >= 1e12) return "$" + (v / 1e12).toFixed(2) + "T";
       if (v >= 1e9) return "$" + (v / 1e9).toFixed(2) + "B";
       if (v >= 1e6) return "$" + (v / 1e6).toFixed(2) + "M";
       if (v >= 1e3) return "$" + Math.round(v / 1e3).toLocaleString() + "k";
@@ -520,8 +583,12 @@
     const fmtExact = (v) => "$" + Math.round(v).toLocaleString();
     const fmtPct = (p) => (p < 0.1 && p > 0 ? "<0.1%" : p.toFixed(1) + "%");
 
+    function getActiveTab() {
+      return TABS.find(t => t.id === activeTabId);
+    }
+
     function countLeaves(node) {
-      if (!node.children || !node.children.length) return 1;
+      if (!node || !node.children || !node.children.length) return 1;
       return node.children.reduce((s, c) => s + countLeaves(c), 0);
     }
 
@@ -549,6 +616,172 @@
       }
     }
 
+    function buildOverviewData() {
+      const tac = datasets.tacoma;
+      const pc = datasets.pierce;
+      const wa = datasets.wa;
+      const fed = datasets.federal;
+
+      // Build per-person spending breakdown across all 7 major segments!
+      const segments = [
+        {
+          name: "U.S. Federal Government",
+          value: fed.value / 340000000,
+          native_value: fed.value,
+          cycle: "FY2026 Actual · 340M pop",
+          category: "Federal Tier",
+          notes: "Total gross agency outlays $7.77T ($7.40T net of offsetting receipts). Click to explore 412 federal accounts.",
+          _jumpTab: "federal",
+          _color: "#b8433e",
+          _rawTotal: fed.value,
+          _pop: 340000000
+        },
+        {
+          name: "Washington State",
+          value: wa.value / 8000000,
+          native_value: wa.value,
+          cycle: "2025–27 Enacted ÷ 2 · 8.0M pop",
+          category: "State Tier",
+          notes: "Total budgeted funds $96.81B/yr ($193.6B biennial) across Operating, Capital & Transportation. Includes federal pass-throughs and K-12 aid.",
+          _jumpTab: "wa",
+          _color: "#2b7a57",
+          _rawTotal: wa.value,
+          _pop: 8000000
+        },
+        {
+          name: "City of Tacoma (Excl. TPU)",
+          value: tac.children[0].value / 225000,
+          native_value: tac.children[0].value,
+          cycle: "2027–28 Ord. 29140 ÷ 2 · 225k pop",
+          category: "Tacoma Local Tier",
+          notes: "All 52 adopted non-TPU City funds ($1.70B/yr): General Fund, Sewer, Solid Waste, Stormwater, Streets, EMS, TERS Pension & Health Trusts.",
+          _jumpTab: "tacoma",
+          _jumpChildIdx: 0,
+          _color: "#1d5c8c",
+          _rawTotal: tac.children[0].value,
+          _pop: 225000
+        },
+        {
+          name: "Tacoma Public Utilities (TPU)",
+          value: tac.children[1].value / 225000,
+          native_value: tac.children[1].value,
+          cycle: "2027–28 Biennial ÷ 2 · 225k city pop*",
+          category: "Tacoma Local Tier (Ratepayer)",
+          notes: "Power, Water & Rail ($979.4M/yr). *Note: TPU serves regional electric & water customers beyond Tacoma city limits, so city-population $/res is an upper bound.",
+          _jumpTab: "tacoma",
+          _jumpChildIdx: 1,
+          _color: "#0f766e",
+          _rawTotal: tac.children[1].value,
+          _pop: 225000
+        },
+        {
+          name: "Tacoma Public Schools (TPS)",
+          value: tac.children[2].value / 225000,
+          native_value: tac.children[2].value,
+          cycle: "2026–27 OSPI F-195 · 225k pop",
+          category: "Tacoma Local Tier",
+          notes: "K-12 Operating, Capital Projects, Debt Service & ASB ($904.1M/yr; ~72% of Operating is state-funded).",
+          _jumpTab: "tacoma",
+          _jumpChildIdx: 2,
+          _color: "#c97a16",
+          _rawTotal: tac.children[2].value,
+          _pop: 225000
+        },
+        {
+          name: "Pierce County",
+          value: pc.value / 940000,
+          native_value: pc.value,
+          cycle: "2026–27 O2025-562s3 ÷ 2 · 940k pop",
+          category: "County Tier",
+          notes: "Adopted countywide budget $1.73B/yr ($3.47B biennial): Sheriff/Jail, Courts, Human Services, Roads, Sewer, Parks & Capital.",
+          _jumpTab: "pierce",
+          _color: "#6d4c9c",
+          _rawTotal: pc.value,
+          _pop: 940000
+        },
+        {
+          name: "Parks Tacoma (Metro Parks)",
+          value: tac.children[3].value / 225000,
+          native_value: tac.children[3].value,
+          cycle: "2027 Annual · 225k pop",
+          category: "Tacoma Local Tier",
+          notes: "Operating & Enterprise ($96.8M), 2027 Capital Projects ($53.2M incl. 2026 Bond), and UTGO Debt ($20.1M) = $170.1M/yr.",
+          _jumpTab: "tacoma",
+          _jumpChildIdx: 3,
+          _color: "#2f7d4a",
+          _rawTotal: tac.children[3].value,
+          _pop: 225000
+        }
+      ];
+      segments.sort((a, b) => b.value - a.value);
+      const sumPerPerson = segments.reduce((s, x) => s + x.value, 0);
+      return {
+        name: "Annual Public-Sector Spending per Tacoma Resident",
+        value: sumPerPerson,
+        native_value: sumPerPerson,
+        cycle: "Annualized Per Person ($/Resident/Yr)",
+        notes: "Gross stacked agency budgets per resident across all 4 tiers of government. Note: intergovernmental grants flow between tiers (e.g., federal Medicaid/highway funds pass through WA State; WA State K-12 aid funds ~72% of Tacoma Public Schools), and TPU serves ratepayers beyond Tacoma city limits. Click any slice or row to explore that budget in detail.",
+        _isOverview: true,
+        children: segments
+      };
+    }
+
+    function renderTabs() {
+      const bar = document.getElementById("tabBar");
+      bar.innerHTML = "";
+      TABS.forEach(t => {
+        const btn = document.createElement("button");
+        btn.className = "tab-btn" + (t.id === activeTabId ? " active" : "");
+        let meta = "";
+        if (t.isOverview && datasets.tacoma) {
+          const ov = buildOverviewData();
+          meta = `${fmtExact(ov.value)}/person/yr`;
+        } else if (datasets[t.id]) {
+          const d = datasets[t.id];
+          meta = `${fmtMoney(d.value)}/yr · ${fmtExact(d.value / t.pop)}/res`;
+        }
+        btn.innerHTML = `<span class="tab-name">${t.label}</span><span class="tab-meta">${meta}</span>`;
+        btn.onclick = () => switchTab(t.id);
+        bar.appendChild(btn);
+      });
+    }
+
+    function switchTab(tabId, childIdx = null) {
+      activeTabId = tabId;
+      activeSearchQuery = null;
+      const tab = getActiveTab();
+      searchInput.value = "";
+      searchResults.style.display = "none";
+
+      if (tab.isOverview) {
+        rootData = buildOverviewData();
+        totalRootValue = rootData.value;
+        pathStack = [rootData];
+        flatIndex = [];
+        leafIndex = [];
+        document.getElementById("searchWrap").style.display = "none";
+        document.getElementById("csvLink").textContent = "Browse All CSVs";
+        document.getElementById("csvLink").href = tab.csvUrl;
+      } else {
+        rootData = datasets[tabId];
+        totalRootValue = rootData.value;
+        pathStack = [rootData];
+        if (childIdx !== null && rootData.children && rootData.children[childIdx]) {
+          pathStack.push(rootData.children[childIdx]);
+        }
+        flatIndex = [];
+        leafIndex = [];
+        buildSearchIndex(rootData);
+        const totalLeaves = countLeaves(rootData).toLocaleString();
+        document.getElementById("searchWrap").style.display = "block";
+        document.getElementById("searchInput").placeholder = `Search ${totalLeaves} items & press Enter to chart…`;
+        document.getElementById("csvLink").textContent = `Download CSV (${totalLeaves} rows)`;
+        document.getElementById("csvLink").href = tab.csvUrl;
+      }
+      renderTabs();
+      render();
+    }
+
     function findMatchingLeaves(query) {
       const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
       if (!terms.length) return [];
@@ -562,7 +795,7 @@
 
     function openSearchChart(query) {
       const q = query.trim();
-      if (!q) return;
+      if (!q || getActiveTab().isOverview) return;
       const matches = findMatchingLeaves(q);
       if (!matches.length) return;
       activeSearchQuery = q;
@@ -573,7 +806,7 @@
         _entityName: m.entityName,
         _sourcePath: m.path,
         _pathStr: m.pathStr,
-        children: [] // leaf items in search view; clicking table row jumps to real parent in tree
+        children: []
       }));
       const virtualNode = {
         name: `Search: "${q}"`,
@@ -581,7 +814,7 @@
         native_value: totalNative,
         cycle: "Search Results (Annualized)",
         category: `${matches.length} matching leaf items`,
-        notes: `All ${matches.length} non-overlapping leaf line items matching "${q}" across City of Tacoma, TPU, Tacoma Public Schools, and Parks Tacoma. Click any row in the table to jump to its place in the budget.`,
+        notes: `All ${matches.length} non-overlapping leaf line items matching "${q}" inside ${getActiveTab().label}. Click any row in the table to jump to its place in the budget.`,
         _isSearch: true,
         children: virtualChildren
       };
@@ -591,18 +824,20 @@
     }
 
     function getEntityColor(stack) {
-      if (stack.length >= 2 && ENTITY_COLORS[stack[1].name]) {
-        return ENTITY_COLORS[stack[1].name];
-      }
-      return null;
+      if (stack.length >= 2 && ENTITY_COLORS[stack[1].name]) return ENTITY_COLORS[stack[1].name];
+      const tab = getActiveTab();
+      return tab && tab.accent ? tab.accent : null;
     }
 
     function getChildColors(node, stack) {
       const kids = node.children || [];
+      if (node._isOverview) {
+        return kids.map((c, i) => c._color || FALLBACK_PALETTE[i % FALLBACK_PALETTE.length]);
+      }
       if (node._isSearch) {
         const entityCounts = {};
         return kids.map((c, i) => {
-          const base = ENTITY_COLORS[c._entityName] || FALLBACK_PALETTE[i % FALLBACK_PALETTE.length];
+          const base = ENTITY_COLORS[c._entityName] || getActiveTab().accent || FALLBACK_PALETTE[i % FALLBACK_PALETTE.length];
           const k = c._entityName || "other";
           const idx = entityCounts[k] || 0;
           entityCounts[k] = idx + 1;
@@ -612,8 +847,11 @@
           return d3.hsl(h, Math.max(0.32, baseHsl.s), l).formatHex();
         });
       }
-      if (stack.length === 1) {
+      if (stack.length === 1 && activeTabId === "tacoma") {
         return kids.map((c, i) => ENTITY_COLORS[c.name] || FALLBACK_PALETTE[i % FALLBACK_PALETTE.length]);
+      }
+      if (stack.length === 1) {
+        return kids.map((_, i) => FALLBACK_PALETTE[i % FALLBACK_PALETTE.length]);
       }
       const base = getEntityColor(stack);
       if (!base) return kids.map((_, i) => FALLBACK_PALETTE[i % FALLBACK_PALETTE.length]);
@@ -629,28 +867,40 @@
 
     const tooltip = d3.select("#tooltip");
     function showTip(evt, d, parentVal) {
+      const tab = getActiveTab();
       const pct = parentVal ? (d.value / parentVal * 100) : 0;
       const totPct = totalRootValue ? (d.value / totalRootValue * 100) : 0;
-      const hasKids = d.children && d.children.length > 0;
-      tooltip.style("opacity", 1)
-        .html(`
+      if (tab.isOverview) {
+        tooltip.style("opacity", 1).html(`
+          <div class="tooltip-title">${d.name}</div>
+          <div><strong>${fmtExact(d.value)}</strong> / resident / yr (${fmtPct(pct)} of stacked total)</div>
+          <div class="tooltip-meta">
+            Agency Total: ${fmtMoney(d._rawTotal)}/yr<br>
+            ${d.notes ? d.notes.slice(0, 140) + (d.notes.length > 140 ? "…" : "") + "<br>" : ""}
+            <em>Click to open ${d.name} tab →</em>
+          </div>
+        `);
+      } else {
+        const hasKids = d.children && d.children.length > 0;
+        tooltip.style("opacity", 1).html(`
           <div class="tooltip-title">${d.name}</div>
           <div><strong>${fmtExact(d.value)}</strong> / yr (${fmtPct(pct)} of view)</div>
           <div class="tooltip-meta">
-            ${fmtPct(totPct)} of Tacoma · ${fmtExact(d.value / TACOMA_POP)}/res
+            ${fmtPct(totPct)} of ${tab.shortName} · ${fmtExact(d.value / tab.pop)}/res
             ${d.native_value && Math.abs(d.native_value - d.value) > 1 ? `<br>Native (${d.cycle}): ${fmtExact(d.native_value)}` : ""}
             ${d.notes ? `<br>${d.notes.slice(0, 140)}${d.notes.length > 140 ? "…" : ""}` : ""}
             ${hasKids ? `<br><em>Click to drill into ${d.children.length} items →</em>` : ""}
           </div>
         `);
+      }
       moveTip(evt);
     }
     function moveTip(evt) {
       const pad = 14;
       let x = evt.clientX + pad;
       let y = evt.clientY + pad;
-      if (x + 290 > window.innerWidth) x = evt.clientX - 290;
-      if (y + 120 > window.innerHeight) y = evt.clientY - 120;
+      if (x + 305 > window.innerWidth) x = evt.clientX - 305;
+      if (y + 135 > window.innerHeight) y = evt.clientY - 135;
       tooltip.style("left", x + "px").style("top", y + "px");
     }
     function hideTip() { tooltip.style("opacity", 0); }
@@ -660,10 +910,15 @@
       if (row) row.classList.toggle("highlighted", on);
     }
 
-    function drillInto(childNode) {
-      if (!childNode.children || !childNode.children.length) return;
-      pathStack.push(childNode);
-      render();
+    function handleNodeClick(childNode) {
+      if (childNode._jumpTab) {
+        switchTab(childNode._jumpTab, childNode._jumpChildIdx !== undefined ? childNode._jumpChildIdx : null);
+        return;
+      }
+      if (childNode.children && childNode.children.length) {
+        pathStack.push(childNode);
+        render();
+      }
     }
 
     function jumpToStack(newStack) {
@@ -674,6 +929,7 @@
     function renderBreadcrumbs() {
       const el = document.getElementById("breadcrumbs");
       el.innerHTML = "";
+      const tab = getActiveTab();
       pathStack.forEach((node, idx) => {
         if (idx > 0) {
           const sep = document.createElement("span");
@@ -684,7 +940,7 @@
         const btn = document.createElement("button");
         const isLast = idx === pathStack.length - 1;
         btn.className = "crumb" + (node._isSearch ? " search-pill" : (isLast ? " active" : ""));
-        btn.textContent = idx === 0 ? "Tacoma All-In" : node.name;
+        btn.textContent = idx === 0 ? tab.shortName : node.name;
         if (!isLast) {
           btn.onclick = () => {
             activeSearchQuery = null;
@@ -709,20 +965,44 @@
     }
 
     function renderKPIs(node) {
+      const tab = getActiveTab();
+      if (tab.isOverview) {
+        const localPerRes = (datasets.tacoma.value / 225000) + (datasets.pierce.value / 940000);
+        const statePerRes = datasets.wa.value / 8000000;
+        const fedPerRes = datasets.federal.value / 340000000;
+        document.getElementById("kpi1Label").textContent = "Combined Stacked $/Person";
+        document.getElementById("kpiTotal").textContent = fmtExact(node.value);
+        document.getElementById("kpiCycle").textContent = "Per Tacoma resident / yr (all 4 tiers)";
+        document.getElementById("kpi2Label").textContent = "Tacoma + Pierce County";
+        document.getElementById("kpiShare").textContent = fmtExact(localPerRes);
+        document.getElementById("kpiParentShare").textContent = `${fmtPct(localPerRes / node.value * 100)} of combined total`;
+        document.getElementById("kpi3Label").textContent = "Washington State";
+        document.getElementById("kpiPerCapita").textContent = fmtExact(statePerRes);
+        document.getElementById("kpiPopSub").textContent = `${fmtPct(statePerRes / node.value * 100)} · $96.8B/yr ÷ 8.0M pop`;
+        document.getElementById("kpi4Label").textContent = "U.S. Federal";
+        document.getElementById("kpiNative").textContent = fmtExact(fedPerRes);
+        document.getElementById("kpiItems").textContent = `${fmtPct(fedPerRes / node.value * 100)} · $7.77T/yr ÷ 340M pop`;
+        return;
+      }
+
+      document.getElementById("kpi1Label").textContent = "Selected Annualized Total";
       document.getElementById("kpiTotal").textContent = fmtMoney(node.value);
       document.getElementById("kpiCycle").textContent = fmtExact(node.value) + " / yr";
+      document.getElementById("kpi2Label").textContent = `Share of ${tab.shortName}`;
       document.getElementById("kpiShare").textContent = fmtPct(node.value / totalRootValue * 100);
       if (pathStack.length > 1) {
         const parent = pathStack[pathStack.length - 2];
         document.getElementById("kpiParentShare").textContent = `${fmtPct(node.value / parent.value * 100)} of ${parent.name}`;
       } else {
-        document.getElementById("kpiParentShare").textContent = "Combined 4 Tacoma agencies";
+        document.getElementById("kpiParentShare").textContent = tab.label;
       }
-      document.getElementById("kpiPerCapita").textContent = fmtExact(node.value / TACOMA_POP);
+      document.getElementById("kpi3Label").textContent = "Per Resident / yr";
+      document.getElementById("kpiPerCapita").textContent = fmtExact(node.value / tab.pop);
+      document.getElementById("kpiPopSub").textContent = `Based on ${tab.popLabel}`;
+      document.getElementById("kpi4Label").textContent = "Native Budget Cycle";
       document.getElementById("kpiNative").textContent = fmtMoney(node.native_value || node.value);
       const leaves = countLeaves(node);
-      const cycleText = node.cycle || "Annualized";
-      document.getElementById("kpiItems").textContent = `${cycleText} · ${leaves.toLocaleString()} leaf line items`;
+      document.getElementById("kpiItems").textContent = `${node.cycle || "Annualized"} · ${leaves.toLocaleString()} leaf items`;
     }
 
     function renderChart(node, colors) {
@@ -730,9 +1010,13 @@
       box.innerHTML = "";
       const kids = node.children || [];
       document.getElementById("chartTitle").textContent = node.name;
-      document.getElementById("chartHint").textContent = kids.some(c => c.children && c.children.length)
-        ? "Click any slice/block to drill down"
-        : "Base level (leaf line items)";
+      if (node._isOverview) {
+        document.getElementById("chartHint").textContent = "Click any tier to jump into its budget";
+      } else {
+        document.getElementById("chartHint").textContent = kids.some(c => c.children && c.children.length)
+          ? "Click any slice/block to drill down"
+          : "Base level (leaf line items)";
+      }
 
       const noteEl = document.getElementById("noteBanner");
       const bits = [];
@@ -751,8 +1035,8 @@
       const size = Math.min(box.clientWidth - 20, 460);
       const r = size / 2;
       const innerR = r * 0.54;
+      const isOv = Boolean(node._isOverview);
 
-      // Group tiny slices (< 1.2%) into "Other (N items)" ONLY for pie visual readability if > 14 slices
       let plotItems = kids.map((c, i) => ({ node: c, value: c.value, color: colors[i], origIdx: i }));
       if (plotItems.length > 14) {
         const major = [];
@@ -785,7 +1069,7 @@
       const arc = d3.arc().innerRadius(innerR).outerRadius(r - 8).cornerRadius(4);
       const arcHover = d3.arc().innerRadius(innerR).outerRadius(r - 2).cornerRadius(4);
 
-      const slices = svg.selectAll("path")
+      svg.selectAll("path")
         .data(pie(plotItems))
         .enter()
         .append("path")
@@ -793,7 +1077,7 @@
         .attr("fill", d => d.data.color)
         .attr("stroke", "#fff")
         .attr("stroke-width", 1.5)
-        .style("cursor", d => (d.data.node.children && d.data.node.children.length) ? "pointer" : "default")
+        .style("cursor", d => (d.data.node._jumpTab || (d.data.node.children && d.data.node.children.length)) ? "pointer" : "default")
         .on("mouseenter", function(evt, d) {
           d3.select(this).transition().duration(120).attr("d", arcHover);
           if (d.data.origIdx >= 0) highlightRow(d.data.origIdx, true);
@@ -807,14 +1091,13 @@
         })
         .on("click", (evt, d) => {
           hideTip();
-          if (d.data.node.children && d.data.node.children.length) drillInto(d.data.node);
+          handleNodeClick(d.data.node);
         });
 
-      // Labels on large slices
       svg.selectAll("text.slice-lbl")
         .data(pie(plotItems))
         .enter()
-        .filter(d => (d.endAngle - d.startAngle) > 0.28)
+        .filter(d => (d.endAngle - d.startAngle) > 0.25)
         .append("text")
         .attr("transform", d => `translate(${arc.centroid(d)})`)
         .attr("text-anchor", "middle")
@@ -825,11 +1108,11 @@
         .style("pointer-events", "none")
         .text(d => fmtPct(d.data.value / node.value * 100));
 
-      // Center circle for back navigation
       const centerG = svg.append("g")
         .style("cursor", pathStack.length > 1 ? "pointer" : "default")
         .on("click", () => {
           if (pathStack.length > 1) {
+            activeSearchQuery = null;
             pathStack.pop();
             render();
           }
@@ -841,13 +1124,13 @@
         .style("font-size", "22px")
         .style("font-weight", "800")
         .style("fill", "#14212b")
-        .text(fmtMoney(node.value));
+        .text(isOv ? fmtExact(node.value) : fmtMoney(node.value));
       centerG.append("text")
         .attr("text-anchor", "middle")
         .attr("y", 8)
         .style("font-size", "12px")
         .style("fill", "#5a6872")
-        .text("per year (FY2027)");
+        .text(isOv ? "per Tacoma resident / yr" : "per year (annualized)");
       if (pathStack.length > 1) {
         centerG.append("text")
           .attr("text-anchor", "middle")
@@ -862,9 +1145,7 @@
     function renderTreemap(box, node, kids, colors) {
       const w = Math.max(340, box.clientWidth - 20);
       const h = 470;
-      const root = d3.hierarchy({ name: node.name, children: kids.map((c, i) => ({ ...c, _color: colors[i], _idx: i })) })
-        .sum(d => d.children ? 0 : d.value);
-      // Only layout immediate children
+      const isOv = Boolean(node._isOverview);
       const flatRoot = d3.hierarchy({
         name: node.name,
         children: kids.map((c, i) => ({ ref: c, value: c.value, color: colors[i], idx: i }))
@@ -878,7 +1159,7 @@
         .enter()
         .append("g")
         .attr("transform", d => `translate(${d.x0},${d.y0})`)
-        .style("cursor", d => (d.data.ref.children && d.data.ref.children.length) ? "pointer" : "default")
+        .style("cursor", d => (d.data.ref._jumpTab || (d.data.ref.children && d.data.ref.children.length)) ? "pointer" : "default")
         .on("mouseenter", function(evt, d) {
           d3.select(this).select("rect").attr("opacity", 0.86);
           highlightRow(d.data.idx, true);
@@ -892,7 +1173,7 @@
         })
         .on("click", (evt, d) => {
           hideTip();
-          if (d.data.ref.children && d.data.ref.children.length) drillInto(d.data.ref);
+          handleNodeClick(d.data.ref);
         });
 
       g.append("rect")
@@ -920,31 +1201,32 @@
         .style("fill", "rgba(255,255,255,0.88)")
         .style("font-size", "11px")
         .style("pointer-events", "none")
-        .text(d => `${fmtMoney(d.data.value)} (${fmtPct(d.data.value / node.value * 100)})`);
+        .text(d => `${isOv ? fmtExact(d.data.value) + "/res" : fmtMoney(d.data.value)} (${fmtPct(d.data.value / node.value * 100)})`);
     }
 
     function renderBars(box, node, kids, colors) {
       const top = kids.slice(0, 18);
+      const isOv = Boolean(node._isOverview);
       const w = Math.max(340, box.clientWidth - 24);
-      const rowH = 26;
-      const h = Math.max(220, top.length * rowH + 24);
-      const margin = { top: 6, right: 86, bottom: 10, left: 195 };
+      const rowH = isOv ? 42 : 26;
+      const h = Math.max(240, top.length * rowH + 24);
+      const margin = { top: 6, right: 92, bottom: 10, left: 195 };
       const innerW = Math.max(100, w - margin.left - margin.right);
 
       const svg = d3.select(box).append("svg").attr("width", w).attr("height", h);
       const g = svg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
 
       const x = d3.scaleLinear().domain([0, d3.max(top, d => d.value) || 1]).range([0, innerW]);
-      const y = d3.scaleBand().domain(top.map((_, i) => i)).range([0, top.length * rowH]).padding(0.22);
+      const y = d3.scaleBand().domain(top.map((_, i) => i)).range([0, top.length * rowH]).padding(0.24);
 
       const rows = g.selectAll("g.bar-row")
         .data(top.map((c, i) => ({ ref: c, idx: i, color: colors[i] })))
         .enter().append("g")
-        .style("cursor", d => (d.ref.children && d.ref.children.length) ? "pointer" : "default")
+        .style("cursor", d => (d.ref._jumpTab || (d.ref.children && d.ref.children.length)) ? "pointer" : "default")
         .on("mouseenter", (evt, d) => { highlightRow(d.idx, true); showTip(evt, d.ref, node.value); })
         .on("mousemove", moveTip)
         .on("mouseleave", (evt, d) => { highlightRow(d.idx, false); hideTip(); })
-        .on("click", (evt, d) => { hideTip(); if (d.ref.children && d.ref.children.length) drillInto(d.ref); });
+        .on("click", (evt, d) => { hideTip(); handleNodeClick(d.ref); });
 
       rows.append("text")
         .attr("x", -8)
@@ -970,24 +1252,42 @@
         .style("font-size", "11.5px")
         .style("font-weight", "600")
         .style("fill", "#14212b")
-        .text(d => fmtMoney(d.ref.value));
+        .text(d => isOv ? fmtExact(d.ref.value) + "/res" : fmtMoney(d.ref.value));
     }
 
     function renderTable(node, colors) {
+      const tab = getActiveTab();
       const tbody = document.getElementById("tableBody");
       tbody.innerHTML = "";
       const kids = node.children || [];
-      document.getElementById("tableCount").textContent = `${kids.length} items`;
+
+      if (tab.isOverview) {
+        document.getElementById("tableTitle").textContent = "Per-Person Breakdown Across All 4 Tiers";
+        document.getElementById("tableCount").textContent = `${kids.length} segments`;
+        document.getElementById("col1Hdr").textContent = "$ / Person / yr";
+        document.getElementById("col2Hdr").textContent = "% Stacked";
+        document.getElementById("col3Hdr").textContent = "Agency Total/yr";
+      } else {
+        document.getElementById("tableTitle").textContent = "Line-Item Breakdown";
+        document.getElementById("tableCount").textContent = `${kids.length} items`;
+        document.getElementById("col1Hdr").textContent = "Annualized / yr";
+        document.getElementById("col2Hdr").textContent = "% View";
+        document.getElementById("col3Hdr").textContent = "$ / Res";
+      }
 
       kids.forEach((c, idx) => {
         const hasKids = c.children && c.children.length > 0;
-        const canJump = Boolean(node._isSearch && c._sourcePath);
+        const canJumpSearch = Boolean(node._isSearch && c._sourcePath);
+        const canJumpOverview = Boolean(c._jumpTab);
         const tr = document.createElement("tr");
-        tr.className = "data-row" + ((hasKids || canJump) ? " clickable" : "");
+        tr.className = "data-row" + ((hasKids || canJumpSearch || canJumpOverview) ? " clickable" : "");
         tr.dataset.idx = idx;
-        if (hasKids) {
-          tr.onclick = () => drillInto(c);
-        } else if (canJump) {
+
+        if (canJumpOverview) {
+          tr.onclick = () => handleNodeClick(c);
+        } else if (hasKids) {
+          tr.onclick = () => handleNodeClick(c);
+        } else if (canJumpSearch) {
           tr.onclick = () => {
             activeSearchQuery = null;
             const parentPath = c._sourcePath.slice(0, -1);
@@ -1001,23 +1301,42 @@
             }
           };
         }
-        tr.innerHTML = `
-          <td>
-            <div class="name-cell">
-              <span class="swatch" style="background:${colors[idx]}"></span>
-              <div>
-                <span>${c.name}</span>
-                ${hasKids ? `<span class="drill-badge">▸ ${c.children.length}</span>` : ""}
-                ${canJump ? `<span class="drill-badge">View in tree →</span>` : ""}
-                ${c._pathStr ? `<div class="cat-tag">${c._pathStr}</div>` : (c.category ? `<div class="cat-tag">${c.category}${c.ftes ? ` · ${c.ftes} FTE` : ""}</div>` : "")}
-                ${c.notes && !hasKids ? `<div class="cat-tag" style="color:#4a5862">${c.notes.slice(0, 120)}${c.notes.length > 120 ? "…" : ""}</div>` : ""}
+
+        if (tab.isOverview) {
+          tr.innerHTML = `
+            <td>
+              <div class="name-cell">
+                <span class="swatch" style="background:${colors[idx]}"></span>
+                <div>
+                  <span><strong>${c.name}</strong></span>
+                  <span class="drill-badge">Explore →</span>
+                  <div class="cat-tag">${c.category} · ${c.cycle}</div>
+                </div>
               </div>
-            </div>
-          </td>
-          <td class="num"><strong>${fmtExact(c.value)}</strong></td>
-          <td class="num">${fmtPct(c.value / node.value * 100)}</td>
-          <td class="num">${fmtExact(c.value / TACOMA_POP)}</td>
-        `;
+            </td>
+            <td class="num"><strong>${fmtExact(c.value)}</strong></td>
+            <td class="num">${fmtPct(c.value / node.value * 100)}</td>
+            <td class="num">${fmtMoney(c._rawTotal)}</td>
+          `;
+        } else {
+          tr.innerHTML = `
+            <td>
+              <div class="name-cell">
+                <span class="swatch" style="background:${colors[idx]}"></span>
+                <div>
+                  <span>${c.name}</span>
+                  ${hasKids ? `<span class="drill-badge">▸ ${c.children.length}</span>` : ""}
+                  ${canJumpSearch ? `<span class="drill-badge">View in tree →</span>` : ""}
+                  ${c._pathStr ? `<div class="cat-tag">${c._pathStr}</div>` : (c.category ? `<div class="cat-tag">${c.category}${c.ftes ? ` · ${c.ftes} FTE` : ""}</div>` : "")}
+                  ${c.notes && !hasKids ? `<div class="cat-tag" style="color:#4a5862">${c.notes.slice(0, 120)}${c.notes.length > 120 ? "…" : ""}</div>` : ""}
+                </div>
+              </div>
+            </td>
+            <td class="num"><strong>${fmtExact(c.value)}</strong></td>
+            <td class="num">${fmtPct(c.value / node.value * 100)}</td>
+            <td class="num">${fmtExact(c.value / tab.pop)}</td>
+          `;
+        }
         tbody.appendChild(tr);
       });
     }
@@ -1031,7 +1350,6 @@
       renderTable(current, colors);
     }
 
-    // View toggle
     document.querySelectorAll("#viewToggle .seg-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#viewToggle .seg-btn").forEach(b => b.classList.remove("active"));
@@ -1041,7 +1359,6 @@
       });
     });
 
-    // Global Search + Search-to-Pie-Chart
     const searchInput = document.getElementById("searchInput");
     const searchResults = document.getElementById("searchResults");
     searchInput.addEventListener("keydown", (e) => {
@@ -1055,7 +1372,7 @@
     searchInput.addEventListener("input", () => {
       const qRaw = searchInput.value.trim();
       const q = qRaw.toLowerCase();
-      if (q.length < 2) {
+      if (q.length < 2 || getActiveTab().isOverview) {
         searchResults.style.display = "none";
         return;
       }
@@ -1125,29 +1442,22 @@
 
     window.addEventListener("resize", () => { if (rootData) render(); });
 
-    // Load data (supports both GitHub Pages and local file:// via tacoma_budget_tree.js)
-    function initApp(data) {
-      rootData = data;
-      totalRootValue = data.value;
-      pathStack = [rootData];
-      buildSearchIndex(rootData);
-      const totalLeaves = countLeaves(rootData).toLocaleString();
-      const csvLink = document.getElementById("csvLink");
-      if (csvLink) csvLink.textContent = `Download CSV (${totalLeaves} rows)`;
-      const si = document.getElementById("searchInput");
-      if (si) si.placeholder = `Search ${totalLeaves} items (e.g., Homeless, Sidewalk, Cowlitz, Zoo)…`;
-      render();
+    async function loadAll() {
+      const loaders = TABS.filter(t => !t.isOverview).map(async t => {
+        if (window[t.dataVar]) {
+          datasets[t.id] = window[t.dataVar];
+        } else {
+          const res = await fetch(t.jsonUrl);
+          datasets[t.id] = await res.json();
+        }
+      });
+      await Promise.all(loaders);
+      switchTab("overview");
     }
-    if (window.TACOMA_BUDGET_DATA) {
-      initApp(window.TACOMA_BUDGET_DATA);
-    } else {
-      fetch("data/tacoma_budget_tree.json")
-        .then(r => r.json())
-        .then(initApp)
-        .catch(err => {
-          document.getElementById("chartBox").innerHTML = `<p style="color:#b8433e">Failed to load budget data: ${err}</p>`;
-        });
-    }
+
+    loadAll().catch(err => {
+      document.getElementById("chartBox").innerHTML = `<p style="color:#b8433e">Failed to load budget datasets: ${err}</p>`;
+    });
   </script>
 </body>
 </html>

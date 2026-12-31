@@ -1,0 +1,4177 @@
+{
+  "name": "U.S. Federal Government (FY2026 Actual Outlays)",
+  "children": [
+    {
+      "name": "Department of Health and Human Services",
+      "children": [
+        {
+          "name": "Centers for Medicare and Medicaid Services",
+          "children": [
+            {
+              "name": "Grants to States for Medicaid",
+              "value": 652297883868.98,
+              "native_value": 652297883868.98,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Benefit Payments",
+              "value": 552413219050.66,
+              "native_value": 552413219050.66,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Benefit Payments",
+              "value": 419490553057.7,
+              "native_value": 419490553057.7,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Benefit Payments",
+              "value": 179065227078.97,
+              "native_value": 179065227078.97,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Children's Health Insurance Fund",
+              "value": 22592080912.38,
+              "native_value": 22592080912.38,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 10155489423.59,
+              "native_value": 10155489423.59,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Administrative Expenses",
+              "value": 5331531234.25,
+              "native_value": 5331531234.25,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Administrative Expenses",
+              "value": 3007214621.85,
+              "native_value": 3007214621.85,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Health Care Fraud and Abuse Control",
+              "value": 2253206511.3,
+              "native_value": 2253206511.3,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "State Grants and Demonstrations",
+              "value": 547094158.06,
+              "native_value": 547094158.06,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 1847153499917.74,
+          "native_value": 1847153499917.74,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Administration for Children and Families",
+          "children": [
+            {
+              "name": "Temporary Assistance for Needy Families",
+              "value": 15806432647.33,
+              "native_value": 15806432647.33,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Children and Families Services Programs",
+              "value": 12965016498.15,
+              "native_value": 12965016498.15,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Payments to States for Foster Care and Adoption Assistance",
+              "value": 9644615375.67,
+              "native_value": 9644615375.67,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Payments to States for the Child Care and Development Block Grant",
+              "value": 8723188215.22,
+              "native_value": 8723188215.22,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Payments to States for Child Support Enforcement and Family Support Programs",
+              "value": 4529822656.55,
+              "native_value": 4529822656.55,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Low Income Home Energy Assistance",
+              "value": 3683059746.17,
+              "native_value": 3683059746.17,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Refugee and Entrant Assistance",
+              "value": 3656585163.41,
+              "native_value": 3656585163.41,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Child Care Entitlement to States",
+              "value": 3298880383.73,
+              "native_value": 3298880383.73,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Social Services Block Grant",
+              "value": 1507539495.75,
+              "native_value": 1507539495.75,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Contingency Fund",
+              "value": 525413296.73,
+              "native_value": 525413296.73,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 521436228.03,
+              "native_value": 521436228.03,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 64861989706.74,
+          "native_value": 64861989706.74,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "National Institutes of Health",
+          "value": 41169111854.27,
+          "native_value": 41169111854.27,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Health Resources and Services Administration",
+          "value": 13241057200.17,
+          "native_value": 13241057200.17,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Indian Health Service",
+          "value": 9101508840.85,
+          "native_value": 9101508840.85,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Centers for Disease Control and Prevention",
+          "value": 8943331504.31,
+          "native_value": 8943331504.31,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Substance Abuse and Mental Health Services Administration",
+          "value": 6950854260.3,
+          "native_value": 6950854260.3,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Departmental Management",
+          "value": 4757150427.58,
+          "native_value": 4757150427.58,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Other",
+          "value": 3004977100.22,
+          "native_value": 3004977100.22,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Food and Drug Administration",
+          "value": 2290101660.28,
+          "native_value": 2290101660.28,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Administration for Community Living",
+          "value": 2083120558.56,
+          "native_value": 2083120558.56,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Agency for Healthcare Research and Quality",
+          "value": 256707574.7,
+          "native_value": 256707574.7,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        }
+      ],
+      "value": 2003813410605.72,
+      "native_value": 2003813410605.72,
+      "cycle": "FY2026 Actual",
+      "category": "Entitlements & Health",
+      "source": "US Treasury MTS Table 5 (Sept 2026 Final)"
+    },
+    {
+      "name": "Social Security Administration",
+      "children": [
+        {
+          "name": "Federal Old-Age and Survivors Insurance Trust Fund (Off-Budget)",
+          "children": [
+            {
+              "name": "Benefit Payments",
+              "value": 1443230247289.7,
+              "native_value": 1443230247289.7,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Payment to Railroad Retirement Account",
+              "value": 6107120295.98,
+              "native_value": 6107120295.98,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Administrative Expenses",
+              "value": 3606866152.98,
+              "native_value": 3606866152.98,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 1452944233738.66,
+          "native_value": 1452944233738.66,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Federal Disability Insurance Trust Fund (Off-Budget)",
+          "children": [
+            {
+              "name": "Benefit Payments",
+              "value": 154411335495.29,
+              "native_value": 154411335495.29,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Administrative Expenses",
+              "value": 2839999849.39,
+              "native_value": 2839999849.39,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Payment to Railroad Retirement Account",
+              "value": 5723445.68,
+              "native_value": 5723445.68,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 157257058790.36,
+          "native_value": 157257058790.36,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Supplemental Security Income Program",
+          "value": 68036811411.02,
+          "native_value": 68036811411.02,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Payments to Social Security Trust Funds",
+          "value": 55421161812.62,
+          "native_value": 55421161812.62,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Other",
+          "value": 193924235.51,
+          "native_value": 193924235.51,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        }
+      ],
+      "value": 1733853189988.17,
+      "native_value": 1733853189988.17,
+      "cycle": "FY2026 Actual",
+      "category": "Entitlements & Health",
+      "source": "US Treasury MTS Table 5 (Sept 2026 Final)"
+    },
+    {
+      "name": "Department of the Treasury",
+      "children": [
+        {
+          "name": "Interest on the Public Debt",
+          "children": [
+            {
+              "name": "Public Issues (Accrual Basis)",
+              "value": 998496305127.29,
+              "native_value": 998496305127.29,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Special Issues (Cash Basis)",
+              "value": 272400944112.92,
+              "native_value": 272400944112.92,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 1270897249240.21,
+          "native_value": 1270897249240.21,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Internal Revenue Service",
+          "children": [
+            {
+              "name": "Refundable Premium Tax Credits and Cost Sharing Reductions, HHS",
+              "value": 139389693890.0,
+              "native_value": 139389693890.0,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Payment Where Earned Income Credit Exceeds Liability for Tax",
+              "value": 64006466931.28,
+              "native_value": 64006466931.28,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 27169314115.29,
+              "native_value": 27169314115.29,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Payment Where Child Tax Credit Exceeds Liability for Tax",
+              "value": 26736176320.84,
+              "native_value": 26736176320.84,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Refunding Internal Revenue Collections, Interest",
+              "value": 9550685970.55,
+              "native_value": 9550685970.55,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Enforcement",
+              "value": 4976576424.38,
+              "native_value": 4976576424.38,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Operations Support",
+              "value": 4862170092.92,
+              "native_value": 4862170092.92,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Taxpayer Services",
+              "value": 3548791339.84,
+              "native_value": 3548791339.84,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Payment Where American Opportunity Tax Credit Exceeds Liability for Tax",
+              "value": 2633344448.21,
+              "native_value": 2633344448.21,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Build America Bond Payments, Recovery Act",
+              "value": 1317528638.33,
+              "native_value": 1317528638.33,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 284190748171.64,
+          "native_value": 284190748171.64,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Bureau of the Fiscal Service",
+          "children": [
+            {
+              "name": "Interest Paid to Credit Financing Accounts",
+              "value": 9805106347.61,
+              "native_value": 9805106347.61,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Claims, Judgements, and Relief Acts",
+              "value": 6177248462.55,
+              "native_value": 6177248462.55,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 2124532629.47,
+              "native_value": 2124532629.47,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Financial Agent Services",
+              "value": 1643801026.68,
+              "native_value": 1643801026.68,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 19750688466.31,
+          "native_value": 19750688466.31,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Departmental Offices",
+          "children": [
+            {
+              "name": "Other",
+              "value": 2855754449.31,
+              "native_value": 2855754449.31,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Coronavirus Relief Fund",
+              "value": 2475348051.76,
+              "native_value": 2475348051.76,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "ESF - Economic Stabilization Program",
+              "value": 29845162.42,
+              "native_value": 29845162.42,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Emergency Capital Investment Program",
+              "value": 27462214.85,
+              "native_value": 27462214.85,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Housing and Economic Recovery Programs",
+              "value": 7896379.88,
+              "native_value": 7896379.88,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 5396306258.22,
+          "native_value": 5396306258.22,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Alcohol and Tobacco Tax and Trade Bureau",
+          "children": [
+            {
+              "name": "Internal Revenue Collections for Puerto Rico",
+              "value": 379407162.95,
+              "native_value": 379407162.95,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Salaries and Expenses",
+              "value": 137923933.72,
+              "native_value": 137923933.72,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 517331096.67,
+          "native_value": 517331096.67,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Other",
+          "value": 122643721.35,
+          "native_value": 122643721.35,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Bureau of Engraving and Printing",
+          "value": 88597442.38,
+          "native_value": 88597442.38,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        }
+      ],
+      "value": 1580963564396.78,
+      "native_value": 1580963564396.78,
+      "cycle": "FY2026 Actual",
+      "category": "Treasury & Debt Interest",
+      "source": "US Treasury MTS Table 5 (Sept 2026 Final)"
+    },
+    {
+      "name": "Department of Defense--Military Programs",
+      "children": [
+        {
+          "name": "Operation and Maintenance",
+          "children": [
+            {
+              "name": "Defense Agencies",
+              "value": 94656971296.96,
+              "native_value": 94656971296.96,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Department of the Navy",
+              "value": 88411060771.44,
+              "native_value": 88411060771.44,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Department of the Air Force",
+              "value": 80601003602.12,
+              "native_value": 80601003602.12,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Department of the Army",
+              "value": 71424104327.68,
+              "native_value": 71424104327.68,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 335093139998.2,
+          "native_value": 335093139998.2,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Military Personnel",
+          "children": [
+            {
+              "name": "Department of the Army",
+              "value": 76831339084.91,
+              "native_value": 76831339084.91,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Department of the Navy",
+              "value": 67006900738.42,
+              "native_value": 67006900738.42,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Department of the Air Force",
+              "value": 52312352603.34,
+              "native_value": 52312352603.34,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Defense Agencies",
+              "value": 26467170952.68,
+              "native_value": 26467170952.68,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 222617763379.35,
+          "native_value": 222617763379.35,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Procurement",
+          "children": [
+            {
+              "name": "Department of the Navy",
+              "value": 74890057824.77,
+              "native_value": 74890057824.77,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Department of the Air Force",
+              "value": 59132236832.51,
+              "native_value": 59132236832.51,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Department of the Army",
+              "value": 29984974458.43,
+              "native_value": 29984974458.43,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Defense Agencies",
+              "value": 12166370555.08,
+              "native_value": 12166370555.08,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 176173639670.79,
+          "native_value": 176173639670.79,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Research, Development, Test, and Evaluation",
+          "children": [
+            {
+              "name": "Department of the Air Force",
+              "value": 65783993068.01,
+              "native_value": 65783993068.01,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Defense Agencies",
+              "value": 50473984204.82,
+              "native_value": 50473984204.82,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Department of the Navy",
+              "value": 27717637801.48,
+              "native_value": 27717637801.48,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Department of the Army",
+              "value": 16661906243.33,
+              "native_value": 16661906243.33,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 160637521317.64,
+          "native_value": 160637521317.64,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Military Construction",
+          "children": [
+            {
+              "name": "Department of the Navy",
+              "value": 4442999128.26,
+              "native_value": 4442999128.26,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Defense Agencies",
+              "value": 3759508287.4,
+              "native_value": 3759508287.4,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Department of the Air Force",
+              "value": 3618861575.77,
+              "native_value": 3618861575.77,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Department of the Army",
+              "value": 2369566494.71,
+              "native_value": 2369566494.71,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 14190935486.14,
+          "native_value": 14190935486.14,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Revolving and Management Funds",
+          "children": [
+            {
+              "name": "Working Capital Fund",
+              "value": 5441199033.13,
+              "native_value": 5441199033.13,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 269076968.18,
+              "native_value": 269076968.18,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Department of the Navy",
+              "value": 3737239.02,
+              "native_value": 3737239.02,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 5714013240.33,
+          "native_value": 5714013240.33,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Family Housing",
+          "children": [
+            {
+              "name": "Department of the Navy",
+              "value": 639396536.51,
+              "native_value": 639396536.51,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Department of the Army",
+              "value": 591336738.99,
+              "native_value": 591336738.99,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Department of the Air Force",
+              "value": 387603633.46,
+              "native_value": 387603633.46,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Defense Agencies",
+              "value": 133088577.33,
+              "native_value": 133088577.33,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 1751425486.29,
+          "native_value": 1751425486.29,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Trust Funds",
+          "children": [
+            {
+              "name": "Defense Agencies",
+              "value": 580348062.15,
+              "native_value": 580348062.15,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Department of the Army",
+              "value": 40289726.57,
+              "native_value": 40289726.57,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Department of the Navy",
+              "value": 31314907.09,
+              "native_value": 31314907.09,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Department of the Air Force",
+              "value": 6059888.42,
+              "native_value": 6059888.42,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 658012584.23,
+          "native_value": 658012584.23,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        }
+      ],
+      "value": 916836451162.97,
+      "native_value": 916836451162.97,
+      "cycle": "FY2026 Actual",
+      "category": "National Defense",
+      "source": "US Treasury MTS Table 5 (Sept 2026 Final)"
+    },
+    {
+      "name": "Department of Veterans Affairs",
+      "children": [
+        {
+          "name": "Benefits Programs",
+          "children": [
+            {
+              "name": "Compensation and Pensions",
+              "value": 219974852121.88,
+              "native_value": 219974852121.88,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Readjustment Benefits",
+              "value": 18005012054.22,
+              "native_value": 18005012054.22,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Veterans Housing Benefit Program Fund",
+              "value": 3651197674.76,
+              "native_value": 3651197674.76,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 557148729.92,
+              "native_value": 557148729.92,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "National Service Life",
+              "value": 133856404.48,
+              "native_value": 133856404.48,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Veterans Special Life",
+              "value": 100183223.43,
+              "native_value": 100183223.43,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 242422250208.69,
+          "native_value": 242422250208.69,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Veterans Health Administration",
+          "children": [
+            {
+              "name": "Medical Services",
+              "value": 91372899166.32,
+              "native_value": 91372899166.32,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Medical Support and Compliance",
+              "value": 10261240401.98,
+              "native_value": 10261240401.98,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Medical Facilities",
+              "value": 9194552952.55,
+              "native_value": 9194552952.55,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 994458492.04,
+              "native_value": 994458492.04,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 111823151012.89,
+          "native_value": 111823151012.89,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Departmental Administration",
+          "children": [
+            {
+              "name": "Other",
+              "value": 52531814831.04,
+              "native_value": 52531814831.04,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Information Technology Systems",
+              "value": 5982066210.46,
+              "native_value": 5982066210.46,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Construction",
+              "value": 2073139810.45,
+              "native_value": 2073139810.45,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 60587020851.95,
+          "native_value": 60587020851.95,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Joint DOD-VA Medical Facility Demonstration Fund",
+          "value": 742355699.47,
+          "native_value": 742355699.47,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        }
+      ],
+      "value": 415574777773.0,
+      "native_value": 415574777773.0,
+      "cycle": "FY2026 Actual",
+      "category": "Entitlements & Health",
+      "source": "US Treasury MTS Table 5 (Sept 2026 Final)"
+    },
+    {
+      "name": "Department of Agriculture",
+      "children": [
+        {
+          "name": "Food and Nutrition Service",
+          "children": [
+            {
+              "name": "Supplemental Nutrition Assistance Program",
+              "value": 93827729077.12,
+              "native_value": 93827729077.12,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Child Nutrition Programs",
+              "value": 32797389128.79,
+              "native_value": 32797389128.79,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Special Supplemental Nutrition Program for Women, Infants, and Children (WIC)",
+              "value": 7571424060.37,
+              "native_value": 7571424060.37,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 595793404.51,
+              "native_value": 595793404.51,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 134792335670.79,
+          "native_value": 134792335670.79,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Other",
+          "value": 22790040586.9,
+          "native_value": 22790040586.9,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Risk Management Agency",
+          "children": [
+            {
+              "name": "Federal Crop Insurance Corporation Fund",
+              "value": 15210868489.25,
+              "native_value": 15210868489.25,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Administrative and Operating Expenses",
+              "value": 63171071.69,
+              "native_value": 63171071.69,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 15274039560.94,
+          "native_value": 15274039560.94,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Forest Service",
+          "children": [
+            {
+              "name": "Wildland Fire Management",
+              "value": 6463685434.85,
+              "native_value": 6463685434.85,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 2610297111.02,
+              "native_value": 2610297111.02,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "National Forest System",
+              "value": 2318712805.74,
+              "native_value": 2318712805.74,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Forest Service Permanent Appropriations",
+              "value": 704772688.76,
+              "native_value": 704772688.76,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Capital Improvement and Maintenance",
+              "value": 507892993.71,
+              "native_value": 507892993.71,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 12605361034.08,
+          "native_value": 12605361034.08,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Farm Service Agency",
+          "children": [
+            {
+              "name": "Commodity Credit Corporation",
+              "value": 6274617665.52,
+              "native_value": 6274617665.52,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Salaries and Expenses",
+              "value": 1138420989.12,
+              "native_value": 1138420989.12,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 1015258589.84,
+              "native_value": 1015258589.84,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Agricultural Credit Insurance Fund",
+              "value": 880873551.8,
+              "native_value": 880873551.8,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Tobacco Trust Fund",
+              "value": 3946519.84,
+              "native_value": 3946519.84,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "USDA Supplemental Assistance",
+              "value": 3164762.52,
+              "native_value": 3164762.52,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 9316282078.64,
+          "native_value": 9316282078.64,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Natural Resources Conservation Service",
+          "children": [
+            {
+              "name": "Farm Security and Rural Investment Programs",
+              "value": 3771350175.51,
+              "native_value": 3771350175.51,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Conservation Operations",
+              "value": 1272118972.85,
+              "native_value": 1272118972.85,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 561346276.79,
+              "native_value": 561346276.79,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 5604815425.15,
+          "native_value": 5604815425.15,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Rural Housing Service",
+          "children": [
+            {
+              "name": "Rental Assistance Program",
+              "value": 1885050449.69,
+              "native_value": 1885050449.69,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Rural Housing Insurance Fund",
+              "value": 1188600892.07,
+              "native_value": 1188600892.07,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 652108791.68,
+              "native_value": 652108791.68,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 3725760133.44,
+          "native_value": 3725760133.44,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Animal and Plant Health Inspection Service",
+          "value": 2317203218.75,
+          "native_value": 2317203218.75,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Rural Utilities Service",
+          "children": [
+            {
+              "name": "Other",
+              "value": 1400660903.63,
+              "native_value": 1400660903.63,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Rural Electrification and Telecommunications Fund",
+              "value": 594566222.48,
+              "native_value": 594566222.48,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 1995227126.11,
+          "native_value": 1995227126.11,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "National Institute of Food and Agriculture",
+          "children": [
+            {
+              "name": "Research and Education Activities",
+              "value": 1073691111.15,
+              "native_value": 1073691111.15,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Extension Activities",
+              "value": 606737731.14,
+              "native_value": 606737731.14,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 166451610.85,
+              "native_value": 166451610.85,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 1846880453.14,
+          "native_value": 1846880453.14,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Agricultural Marketing Service",
+          "value": 1744457026.66,
+          "native_value": 1744457026.66,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Agricultural Research Service",
+          "value": 1732139282.91,
+          "native_value": 1732139282.91,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Foreign Agricultural Service",
+          "value": 1554279190.38,
+          "native_value": 1554279190.38,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Food Safety and Inspection Service",
+          "value": 1136080213.37,
+          "native_value": 1136080213.37,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Rural Development",
+          "value": 234663388.13,
+          "native_value": 234663388.13,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        }
+      ],
+      "value": 216669564389.39,
+      "native_value": 216669564389.39,
+      "cycle": "FY2026 Actual",
+      "category": "Federal Department",
+      "source": "US Treasury MTS Table 5 (Sept 2026 Final)"
+    },
+    {
+      "name": "Office of Personnel Management",
+      "children": [
+        {
+          "name": "Civil Service Retirement and Disability Fund",
+          "value": 83823110307.9,
+          "native_value": 83823110307.9,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Payment to Civil Service Retirement and Disability Fund",
+          "value": 34922843966.94,
+          "native_value": 34922843966.94,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Government Payment for Annuitants, Employees Health and Life Insurance Benefits",
+          "value": 13328894090.98,
+          "native_value": 13328894090.98,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Postal Service Retiree Health Benefits Fund",
+          "value": 3602917678.5,
+          "native_value": 3602917678.5,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Other",
+          "value": 131097164.7,
+          "native_value": 131097164.7,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        }
+      ],
+      "value": 135808863209.02,
+      "native_value": 135808863209.02,
+      "cycle": "FY2026 Actual",
+      "category": "Federal Department",
+      "source": "US Treasury MTS Table 5 (Sept 2026 Final)"
+    },
+    {
+      "name": "Department of Transportation",
+      "children": [
+        {
+          "name": "Federal Highway Administration",
+          "children": [
+            {
+              "name": "Federal-Aid Highways",
+              "value": 55590013728.22,
+              "native_value": 55590013728.22,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other Programs",
+              "value": 9531060933.8,
+              "native_value": 9531060933.8,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 2347430.41,
+              "native_value": 2347430.41,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 65123422092.43,
+          "native_value": 65123422092.43,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Federal Aviation Administration",
+          "children": [
+            {
+              "name": "Trust Fund Share of FAA Operations",
+              "value": 12877037557.25,
+              "native_value": 12877037557.25,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 5106844050.94,
+              "native_value": 5106844050.94,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Grants-In-Aid for Airports",
+              "value": 3635674441.55,
+              "native_value": 3635674441.55,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Facilities and Equipment",
+              "value": 3182099910.76,
+              "native_value": 3182099910.76,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Operations",
+              "value": 314059140.75,
+              "native_value": 314059140.75,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Research, Engineering, and Development",
+              "value": 179364172.11,
+              "native_value": 179364172.11,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 25295079273.36,
+          "native_value": 25295079273.36,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Federal Transit Administration",
+          "children": [
+            {
+              "name": "Transit Formula Grants",
+              "value": 15855322547.0,
+              "native_value": 15855322547.0,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 2706236381.91,
+              "native_value": 2706236381.91,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Capital Investment Grants",
+              "value": 2242624324.75,
+              "native_value": 2242624324.75,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 20804183253.66,
+          "native_value": 20804183253.66,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Federal Railroad Administration: Other",
+          "value": 6999752579.22,
+          "native_value": 6999752579.22,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Office of the Secretary",
+          "value": 3064048423.54,
+          "native_value": 3064048423.54,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "National Highway Traffic Safety Administration",
+          "value": 1472452049.27,
+          "native_value": 1472452049.27,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Federal Motor Carrier Safety Administration",
+          "value": 943300160.16,
+          "native_value": 943300160.16,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Other",
+          "value": 565288706.82,
+          "native_value": 565288706.82,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Intrabudgetary Transactions: Other",
+          "value": 3104695.14,
+          "native_value": 3104695.14,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        }
+      ],
+      "value": 124270631233.6,
+      "native_value": 124270631233.6,
+      "cycle": "FY2026 Actual",
+      "category": "Federal Department",
+      "source": "US Treasury MTS Table 5 (Sept 2026 Final)"
+    },
+    {
+      "name": "Department of Homeland Security",
+      "children": [
+        {
+          "name": "Federal Emergency Management Agency",
+          "children": [
+            {
+              "name": "Disaster Relief",
+              "value": 27144570429.75,
+              "native_value": 27144570429.75,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 2022977677.11,
+              "native_value": 2022977677.11,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 29167548106.86,
+          "native_value": 29167548106.86,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "U.S. Customs and Border Protection",
+          "value": 24706397932.41,
+          "native_value": 24706397932.41,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Immigration and Customs Enforcement",
+          "value": 19157070555.19,
+          "native_value": 19157070555.19,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "United States Coast Guard",
+          "value": 11785332607.82,
+          "native_value": 11785332607.82,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Departmental Management and Operations",
+          "value": 6764441383.09,
+          "native_value": 6764441383.09,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Transportation Security Administration",
+          "value": 6749694102.99,
+          "native_value": 6749694102.99,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Citizenship and Immigration Services",
+          "value": 4911279840.06,
+          "native_value": 4911279840.06,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "United States Secret Service",
+          "value": 3262357039.77,
+          "native_value": 3262357039.77,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "National Protection and Programs Directorate",
+          "value": 1712508356.02,
+          "native_value": 1712508356.02,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Other",
+          "value": 620404012.23,
+          "native_value": 620404012.23,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Science and Technology",
+          "value": 530150380.3,
+          "native_value": 530150380.3,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Domestic Nuclear Detection Office",
+          "value": 161263847.63,
+          "native_value": 161263847.63,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        }
+      ],
+      "value": 109528448164.37,
+      "native_value": 109528448164.37,
+      "cycle": "FY2026 Actual",
+      "category": "Federal Department",
+      "source": "US Treasury MTS Table 5 (Sept 2026 Final)"
+    },
+    {
+      "name": "Department of Education",
+      "children": [
+        {
+          "name": "Office of Federal Student Aid",
+          "children": [
+            {
+              "name": "Federal Direct Student Loans",
+              "value": 20963045838.8,
+              "native_value": 20963045838.8,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Student Financial Assistance",
+              "value": 20467575553.33,
+              "native_value": 20467575553.33,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Federal Family Education Loans",
+              "value": 3826723034.55,
+              "native_value": 3826723034.55,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Student Aid Administration",
+              "value": 816889839.32,
+              "native_value": 816889839.32,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 37108386.8,
+              "native_value": 37108386.8,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Federal Student Loan Reserve Fund",
+              "value": 21500489.7,
+              "native_value": 21500489.7,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 46132843142.5,
+          "native_value": 46132843142.5,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Office of Elementary and Secondary Education",
+          "children": [
+            {
+              "name": "Accelerating Achievement and Ensuring Equity",
+              "value": 9497299706.64,
+              "native_value": 9497299706.64,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Education Improvement Programs",
+              "value": 3097347938.37,
+              "native_value": 3097347938.37,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 1144020321.06,
+              "native_value": 1144020321.06,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Impact Aid",
+              "value": 806861933.25,
+              "native_value": 806861933.25,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 14545529899.32,
+          "native_value": 14545529899.32,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Office of Special Education and Rehabilitative Services",
+          "children": [
+            {
+              "name": "Special Education",
+              "value": 7459519489.86,
+              "native_value": 7459519489.86,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Rehabilitation Services and Disability Research",
+              "value": 2160716816.74,
+              "native_value": 2160716816.74,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Special Institutions for Persons with Disabilities",
+              "value": 145567798.9,
+              "native_value": 145567798.9,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 9765804105.5,
+          "native_value": 9765804105.5,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Office of Postsecondary Education",
+          "children": [
+            {
+              "name": "Higher Education",
+              "value": 1844280561.97,
+              "native_value": 1844280561.97,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 176117161.98,
+              "native_value": 176117161.98,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 2020397723.95,
+          "native_value": 2020397723.95,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Office of Vocational and Adult Education",
+          "value": 1156953518.96,
+          "native_value": 1156953518.96,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Office of Innovation and Improvement",
+          "value": 614308761.33,
+          "native_value": 614308761.33,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Office of English Language Acquisition",
+          "value": 438931737.46,
+          "native_value": 438931737.46,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Departmental Management",
+          "value": 283333914.01,
+          "native_value": 283333914.01,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Institute of Education Sciences",
+          "value": 255631335.63,
+          "native_value": 255631335.63,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Other",
+          "value": 12739711.56,
+          "native_value": 12739711.56,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        }
+      ],
+      "value": 75226473850.22,
+      "native_value": 75226473850.22,
+      "cycle": "FY2026 Actual",
+      "category": "Federal Department",
+      "source": "US Treasury MTS Table 5 (Sept 2026 Final)"
+    },
+    {
+      "name": "Department of Housing and Urban Development",
+      "children": [
+        {
+          "name": "Public and Indian Housing Programs",
+          "children": [
+            {
+              "name": "Tenant Based Rental Assistance",
+              "value": 29027916329.74,
+              "native_value": 29027916329.74,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Public Housing Operating Fund",
+              "value": 5895405658.02,
+              "native_value": 5895405658.02,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Native American Housing Block Grant",
+              "value": 919909269.81,
+              "native_value": 919909269.81,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 321902179.46,
+              "native_value": 321902179.46,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Public Housing Capital Fund",
+              "value": 93994843.78,
+              "native_value": 93994843.78,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Housing Certificate Fund",
+              "value": 2649186.11,
+              "native_value": 2649186.11,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Revitalization of Severely Distressed Public Housing (Hope VI)",
+              "value": 2130750.26,
+              "native_value": 2130750.26,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 36263908217.18,
+          "native_value": 36263908217.18,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Housing Programs",
+          "children": [
+            {
+              "name": "HUD Project-Based Rental Assistance",
+              "value": 13670028889.13,
+              "native_value": 13670028889.13,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "FHA-Mutual Mortgage Insurance Fund, Program Account",
+              "value": 2795402921.77,
+              "native_value": 2795402921.77,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "FHA-General and Special Risk Fund, Program Account",
+              "value": 935454738.91,
+              "native_value": 935454738.91,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Housing for the Elderly",
+              "value": 814378317.45,
+              "native_value": 814378317.45,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Housing for Persons with Disabilities",
+              "value": 219471961.07,
+              "native_value": 219471961.07,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other Assisted Housing Programs",
+              "value": 27885672.29,
+              "native_value": 27885672.29,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 18778922.0,
+              "native_value": 18778922.0,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Home Ownership Preservation Equity Fund",
+              "value": 5057920.53,
+              "native_value": 5057920.53,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 18486459343.15,
+          "native_value": 18486459343.15,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Community Planning and Development",
+          "children": [
+            {
+              "name": "Community Development Fund",
+              "value": 7082128895.29,
+              "native_value": 7082128895.29,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Homeless Assistance Grants",
+              "value": 2637822795.23,
+              "native_value": 2637822795.23,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Home Investment Partnership Program",
+              "value": 1319266459.08,
+              "native_value": 1319266459.08,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 384138686.93,
+              "native_value": 384138686.93,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Housing Opportunities for Persons with AIDS",
+              "value": 324144903.63,
+              "native_value": 324144903.63,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Neighborhood Stabilization Program",
+              "value": 1368011.89,
+              "native_value": 1368011.89,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 11748869752.05,
+          "native_value": 11748869752.05,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Management and Administration",
+          "value": 1425723476.65,
+          "native_value": 1425723476.65,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Other",
+          "value": 338413014.69,
+          "native_value": 338413014.69,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        }
+      ],
+      "value": 68263373803.72,
+      "native_value": 68263373803.72,
+      "cycle": "FY2026 Actual",
+      "category": "Federal Department",
+      "source": "US Treasury MTS Table 5 (Sept 2026 Final)"
+    },
+    {
+      "name": "Other Defense Civil Programs",
+      "children": [
+        {
+          "name": "Military Retirement",
+          "children": [
+            {
+              "name": "Payment to Military Retirement Fund",
+              "value": 38156254713.91,
+              "native_value": 38156254713.91,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Military Retirement Fund",
+              "value": 19608579436.65,
+              "native_value": 19608579436.65,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 57764834150.56,
+          "native_value": 57764834150.56,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Retiree Health Care",
+          "children": [
+            {
+              "name": "Payment to Department of Defense Medicare-Eligible Retiree Health Care Fund",
+              "value": 4385961167.7,
+              "native_value": 4385961167.7,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Department of Defense Medicare-Eligible Retiree Health Care Fund",
+              "value": 3189214880.82,
+              "native_value": 3189214880.82,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 7575176048.52,
+          "native_value": 7575176048.52,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Other",
+          "value": 107503341.6,
+          "native_value": 107503341.6,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Educational Benefits",
+          "value": 36948018.81,
+          "native_value": 36948018.81,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        }
+      ],
+      "value": 65484461559.49,
+      "native_value": 65484461559.49,
+      "cycle": "FY2026 Actual",
+      "category": "National Defense",
+      "source": "US Treasury MTS Table 5 (Sept 2026 Final)"
+    },
+    {
+      "name": "Department of Labor",
+      "children": [
+        {
+          "name": "Employment and Training Administration",
+          "children": [
+            {
+              "name": "State Unemployment Benefits",
+              "value": 35154222423.67,
+              "native_value": 35154222423.67,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "State Administrative Expenses",
+              "value": 4660972244.58,
+              "native_value": 4660972244.58,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Training and Employment Services",
+              "value": 2458328786.36,
+              "native_value": 2458328786.36,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Office of Job Corps",
+              "value": 1671794039.89,
+              "native_value": 1671794039.89,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Federal Additional Unemployment Compensation Program-Recovery Act",
+              "value": 836585361.25,
+              "native_value": 836585361.25,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Federal Administrative Expenses",
+              "value": 399924356.44,
+              "native_value": 399924356.44,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 342770351.28,
+              "native_value": 342770351.28,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Community Service Employment for Older Americans",
+              "value": 335644819.01,
+              "native_value": 335644819.01,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 317907212.78,
+              "native_value": 317907212.78,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Program Administration",
+              "value": 93577536.01,
+              "native_value": 93577536.01,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Federal Unemployment Benefits and Allowances",
+              "value": 13327259.06,
+              "native_value": 13327259.06,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 46285054390.33,
+          "native_value": 46285054390.33,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Office of Workers' Compensation Programs",
+          "children": [
+            {
+              "name": "Energy Employees Occupational Illness Compensation Fund",
+              "value": 3213602159.66,
+              "native_value": 3213602159.66,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Special Benefits",
+              "value": 1111297077.45,
+              "native_value": 1111297077.45,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Black Lung Disability Trust Fund",
+              "value": 469117882.53,
+              "native_value": 469117882.53,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 318555579.69,
+              "native_value": 318555579.69,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Special Benefits for Disabled Coal Miners",
+              "value": 30277647.09,
+              "native_value": 30277647.09,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 5142850346.42,
+          "native_value": 5142850346.42,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Pension Benefit Guaranty Corporation",
+          "value": 1357946587.68,
+          "native_value": 1357946587.68,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Occupational Safety and Health Administration",
+          "value": 583088062.87,
+          "native_value": 583088062.87,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Bureau of Labor Statistics",
+          "value": 507885354.42,
+          "native_value": 507885354.42,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Mine Safety and Health Administration",
+          "value": 357896749.82,
+          "native_value": 357896749.82,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Other",
+          "value": 335224688.53,
+          "native_value": 335224688.53,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Departmental Management",
+          "value": 327044022.09,
+          "native_value": 327044022.09,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Wage and Hour Division",
+          "value": 286842013.5,
+          "native_value": 286842013.5,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        }
+      ],
+      "value": 55183832215.66,
+      "native_value": 55183832215.66,
+      "cycle": "FY2026 Actual",
+      "category": "Federal Department",
+      "source": "US Treasury MTS Table 5 (Sept 2026 Final)"
+    },
+    {
+      "name": "Department of Energy",
+      "children": [
+        {
+          "name": "National Nuclear Security Administration",
+          "children": [
+            {
+              "name": "Weapons Activities",
+              "value": 19857220241.86,
+              "native_value": 19857220241.86,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Defense Nuclear Nonproliferation",
+              "value": 2295383004.47,
+              "native_value": 2295383004.47,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Naval Reactors",
+              "value": 1970740667.16,
+              "native_value": 1970740667.16,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 475947234.73,
+              "native_value": 475947234.73,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 24599291148.22,
+          "native_value": 24599291148.22,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Energy Programs",
+          "children": [
+            {
+              "name": "Science",
+              "value": 7918614919.51,
+              "native_value": 7918614919.51,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Energy Efficiency and Renewable Energy",
+              "value": 3379651752.98,
+              "native_value": 3379651752.98,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Energy Supply",
+              "value": 2976176121.07,
+              "native_value": 2976176121.07,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 2423926101.65,
+              "native_value": 2423926101.65,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Uranium Enrichment Decontamination and Decommissioning Fund",
+              "value": 776885416.02,
+              "native_value": 776885416.02,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Fossil Energy Research and Development",
+              "value": 659063597.33,
+              "native_value": 659063597.33,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Advanced Technology Vehicles Manufacturing Loan Program",
+              "value": 455079565.29,
+              "native_value": 455079565.29,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Title 17 Innovative Technology Loan Guarantee Program",
+              "value": 213881325.37,
+              "native_value": 213881325.37,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 18803278799.22,
+          "native_value": 18803278799.22,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Environmental and Other Defense Activities",
+          "children": [
+            {
+              "name": "Defense Environmental Cleanup",
+              "value": 6940640498.15,
+              "native_value": 6940640498.15,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other Defense Activities",
+              "value": 904944262.83,
+              "native_value": 904944262.83,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Defense Nuclear Waste Disposal",
+              "value": 108879.47,
+              "native_value": 108879.47,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 7845693640.45,
+          "native_value": 7845693640.45,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Power Marketing Administration",
+          "value": 514861016.59,
+          "native_value": 514861016.59,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Departmental Administration",
+          "value": 237901023.99,
+          "native_value": 237901023.99,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        }
+      ],
+      "value": 52001025628.47,
+      "native_value": 52001025628.47,
+      "cycle": "FY2026 Actual",
+      "category": "Federal Department",
+      "source": "US Treasury MTS Table 5 (Sept 2026 Final)"
+    },
+    {
+      "name": "Department of Justice",
+      "children": [
+        {
+          "name": "Legal Activities and U.S. Marshals",
+          "children": [
+            {
+              "name": "General Legal Activities",
+              "value": 5584739612.5,
+              "native_value": 5584739612.5,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "United States Attorneys",
+              "value": 2316712027.65,
+              "native_value": 2316712027.65,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Assets Forfeiture Fund",
+              "value": 2293400223.18,
+              "native_value": 2293400223.18,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 2279960412.74,
+              "native_value": 2279960412.74,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "United States Marshals Service",
+              "value": 1600448434.09,
+              "native_value": 1600448434.09,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 14075260710.16,
+          "native_value": 14075260710.16,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Federal Bureau of Investigation",
+          "value": 9831281317.04,
+          "native_value": 9831281317.04,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Federal Prison System",
+          "value": 8015217614.68,
+          "native_value": 8015217614.68,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Office of Justice Programs",
+          "children": [
+            {
+              "name": "Crime Victims Fund",
+              "value": 1561009699.15,
+              "native_value": 1561009699.15,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "State and Local Law Enforcement Assistance",
+              "value": 1355247791.83,
+              "native_value": 1355247791.83,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 1217544956.45,
+              "native_value": 1217544956.45,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Community Oriented Policing Services",
+              "value": 454498526.06,
+              "native_value": 454498526.06,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 4588300973.49,
+          "native_value": 4588300973.49,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Other",
+          "value": 3553972575.82,
+          "native_value": 3553972575.82,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Drug Enforcement Administration",
+          "value": 2931429226.83,
+          "native_value": 2931429226.83,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Bureau of Alcohol, Tobacco, Firearms, and Explosives",
+          "value": 1483497086.84,
+          "native_value": 1483497086.84,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "General Administration",
+          "value": 857517553.41,
+          "native_value": 857517553.41,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        }
+      ],
+      "value": 45336477058.27,
+      "native_value": 45336477058.27,
+      "cycle": "FY2026 Actual",
+      "category": "Federal Department",
+      "source": "US Treasury MTS Table 5 (Sept 2026 Final)"
+    },
+    {
+      "name": "Department of State",
+      "children": [
+        {
+          "name": "Administration of Foreign Affairs",
+          "children": [
+            {
+              "name": "Diplomatic and Consular Programs",
+              "value": 7860554553.55,
+              "native_value": 7860554553.55,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 4658777454.59,
+              "native_value": 4658777454.59,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Embassy Security, Construction, and Maintenance",
+              "value": 1819171833.88,
+              "native_value": 1819171833.88,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Foreign Service Retirement and Disability Fund",
+              "value": 1229494133.6,
+              "native_value": 1229494133.6,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Educational and Cultural Exchange Programs",
+              "value": 521750199.14,
+              "native_value": 521750199.14,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Payment to Foreign Service Retirement and Disability Fund",
+              "value": 484953899.42,
+              "native_value": 484953899.42,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 16574702074.18,
+          "native_value": 16574702074.18,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Global Health and Child Survival",
+          "value": 5081319296.44,
+          "native_value": 5081319296.44,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Other",
+          "value": 2475595548.71,
+          "native_value": 2475595548.71,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Migration and Refugee Assistance",
+          "value": 1876497465.3,
+          "native_value": 1876497465.3,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "International Organizations and Conferences",
+          "value": 1865329496.96,
+          "native_value": 1865329496.96,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "International Narcotics Control and Law Enforcement",
+          "value": 955034098.83,
+          "native_value": 955034098.83,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        }
+      ],
+      "value": 28828477980.42,
+      "native_value": 28828477980.42,
+      "cycle": "FY2026 Actual",
+      "category": "Federal Department",
+      "source": "US Treasury MTS Table 5 (Sept 2026 Final)"
+    },
+    {
+      "name": "National Aeronautics and Space Administration",
+      "children": [
+        {
+          "name": "Exploration",
+          "value": 7926148763.58,
+          "native_value": 7926148763.58,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Science",
+          "value": 6459457008.35,
+          "native_value": 6459457008.35,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Space Operations",
+          "value": 3959595423.1,
+          "native_value": 3959595423.1,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Cross Agency Support",
+          "value": 2647654936.73,
+          "native_value": 2647654936.73,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Other",
+          "value": 1568656329.36,
+          "native_value": 1568656329.36,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Aeronautics",
+          "value": 795729742.42,
+          "native_value": 795729742.42,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        }
+      ],
+      "value": 23357242203.54,
+      "native_value": 23357242203.54,
+      "cycle": "FY2026 Actual",
+      "category": "Federal Department",
+      "source": "US Treasury MTS Table 5 (Sept 2026 Final)"
+    },
+    {
+      "name": "International Assistance Programs",
+      "children": [
+        {
+          "name": "Military Sales Program: Foreign Military Sales Trust Fund",
+          "value": 14874248270.57,
+          "native_value": 14874248270.57,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "International Security Assistance",
+          "children": [
+            {
+              "name": "Foreign Military Financing Program",
+              "value": 2124200998.86,
+              "native_value": 2124200998.86,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Economic Support Fund",
+              "value": 484066221.82,
+              "native_value": 484066221.82,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 288511539.97,
+              "native_value": 288511539.97,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 2896778760.65,
+          "native_value": 2896778760.65,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Agency for International Development",
+          "children": [
+            {
+              "name": "International Disaster Assistance",
+              "value": 1298591135.68,
+              "native_value": 1298591135.68,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 377902064.99,
+              "native_value": 377902064.99,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Operating Expenses",
+              "value": 106850057.82,
+              "native_value": 106850057.82,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Assistance for Europe, Eurasia and Central Asia",
+              "value": 79840971.17,
+              "native_value": 79840971.17,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Development Assistance Program",
+              "value": 63161321.07,
+              "native_value": 63161321.07,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 1926345550.73,
+          "native_value": 1926345550.73,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Multilateral Assistance",
+          "children": [
+            {
+              "name": "Contribution to the International Development Association",
+              "value": 266186642.71,
+              "native_value": 266186642.71,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 119957320.64,
+              "native_value": 119957320.64,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 386143963.35,
+          "native_value": 386143963.35,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Millennium Challenge Corporation",
+          "value": 141311845.33,
+          "native_value": 141311845.33,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Peace Corps",
+          "value": 104207917.39,
+          "native_value": 104207917.39,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Other",
+          "value": 58922387.96,
+          "native_value": 58922387.96,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Overseas Private Investment Corporation: Overseas Private Investment Corporation Accounts",
+          "value": 89919.39,
+          "native_value": 89919.39,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        }
+      ],
+      "value": 20388048615.37,
+      "native_value": 20388048615.37,
+      "cycle": "FY2026 Actual",
+      "category": "Federal Department",
+      "source": "US Treasury MTS Table 5 (Sept 2026 Final)"
+    },
+    {
+      "name": "Environmental Protection Agency",
+      "children": [
+        {
+          "name": "State and Tribal Assistance Grants",
+          "value": 10483428113.49,
+          "native_value": 10483428113.49,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Environmental Programs and Management",
+          "value": 2983218323.39,
+          "native_value": 2983218323.39,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Hazardous Substance Superfund",
+          "value": 2144095603.62,
+          "native_value": 2144095603.62,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Other",
+          "value": 1192714744.89,
+          "native_value": 1192714744.89,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Science and Technology",
+          "value": 561711577.84,
+          "native_value": 561711577.84,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        }
+      ],
+      "value": 17365168363.23,
+      "native_value": 17365168363.23,
+      "cycle": "FY2026 Actual",
+      "category": "Federal Department",
+      "source": "US Treasury MTS Table 5 (Sept 2026 Final)"
+    },
+    {
+      "name": "Department of the Interior",
+      "children": [
+        {
+          "name": "Departmental Offices",
+          "children": [
+            {
+              "name": "Mineral Leasing and Associated Payments",
+              "value": 2815180166.84,
+              "native_value": 2815180166.84,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Department-Wide Programs",
+              "value": 1969295852.8,
+              "native_value": 1969295852.8,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Insular Affairs",
+              "value": 449848684.33,
+              "native_value": 449848684.33,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 326375633.12,
+              "native_value": 326375633.12,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Office of the Special Trustee for American Indians",
+              "value": 127248432.11,
+              "native_value": 127248432.11,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 5687948769.2,
+          "native_value": 5687948769.2,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Fish and Wildlife and Parks",
+          "children": [
+            {
+              "name": "National Park Service",
+              "value": 2264838970.19,
+              "native_value": 2264838970.19,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "United States Fish and Wildlife Service",
+              "value": 1549432615.99,
+              "native_value": 1549432615.99,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 3814271586.18,
+          "native_value": 3814271586.18,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Water and Science",
+          "children": [
+            {
+              "name": "Water and Related Resources",
+              "value": 1264756609.51,
+              "native_value": 1264756609.51,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "United States Geological Survey",
+              "value": 657701076.44,
+              "native_value": 657701076.44,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 266260033.85,
+              "native_value": 266260033.85,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Central Utah Project",
+              "value": 13966778.65,
+              "native_value": 13966778.65,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 2202684498.45,
+          "native_value": 2202684498.45,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Land and Minerals Management",
+          "children": [
+            {
+              "name": "Office of Surface Mining Reclamation and Enforcement",
+              "value": 906620671.74,
+              "native_value": 906620671.74,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Management of Lands and Resources",
+              "value": 561509787.9,
+              "native_value": 561509787.9,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 176632413.13,
+              "native_value": 176632413.13,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Bureau of Ocean Energy Management",
+              "value": 73967613.8,
+              "native_value": 73967613.8,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 1718730486.57,
+          "native_value": 1718730486.57,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Indian Affairs: Bureau of Indian Affairs and Bureau of Indian Education",
+          "value": 1349705760.5,
+          "native_value": 1349705760.5,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Other",
+          "value": 793467960.95,
+          "native_value": 793467960.95,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        }
+      ],
+      "value": 15566809061.85,
+      "native_value": 15566809061.85,
+      "cycle": "FY2026 Actual",
+      "category": "Federal Department",
+      "source": "US Treasury MTS Table 5 (Sept 2026 Final)"
+    },
+    {
+      "name": "Department of Commerce",
+      "children": [
+        {
+          "name": "National Oceanic and Atmospheric Administration",
+          "value": 7139832778.78,
+          "native_value": 7139832778.78,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "National Institute of Standards and Technology",
+          "value": 3912768713.54,
+          "native_value": 3912768713.54,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Bureau of the Census",
+          "value": 1302804762.21,
+          "native_value": 1302804762.21,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Economic Development Administration",
+          "value": 1260286338.98,
+          "native_value": 1260286338.98,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "National Telecommunications and Information Administration",
+          "value": 720213162.21,
+          "native_value": 720213162.21,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "International Trade Administration",
+          "value": 501394536.55,
+          "native_value": 501394536.55,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        }
+      ],
+      "value": 14837300292.27,
+      "native_value": 14837300292.27,
+      "cycle": "FY2026 Actual",
+      "category": "Federal Department",
+      "source": "US Treasury MTS Table 5 (Sept 2026 Final)"
+    },
+    {
+      "name": "Small Business Administration",
+      "children": [
+        {
+          "name": "Disaster Loans Program",
+          "value": 10047597261.17,
+          "native_value": 10047597261.17,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Business Loans Program",
+          "value": 1109268607.07,
+          "native_value": 1109268607.07,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Salaries and Expenses",
+          "value": 484443234.91,
+          "native_value": 484443234.91,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Other",
+          "value": 185484673.07,
+          "native_value": 185484673.07,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        }
+      ],
+      "value": 11826793776.22,
+      "native_value": 11826793776.22,
+      "cycle": "FY2026 Actual",
+      "category": "Federal Department",
+      "source": "US Treasury MTS Table 5 (Sept 2026 Final)"
+    },
+    {
+      "name": "Corps of Engineers",
+      "children": [
+        {
+          "name": "Operation and Maintenance",
+          "value": 3263082703.59,
+          "native_value": 3263082703.59,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Construction",
+          "value": 2533709757.1,
+          "native_value": 2533709757.1,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Harbor Maintenance Trust Fund",
+          "value": 2458173834.7,
+          "native_value": 2458173834.7,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Other",
+          "value": 1524026385.87,
+          "native_value": 1524026385.87,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Rivers and Harbors Contributed Funds",
+          "value": 523745340.73,
+          "native_value": 523745340.73,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Flood Control and Coastal Emergencies",
+          "value": 481091781.76,
+          "native_value": 481091781.76,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        }
+      ],
+      "value": 10783829803.75,
+      "native_value": 10783829803.75,
+      "cycle": "FY2026 Actual",
+      "category": "Federal Department",
+      "source": "US Treasury MTS Table 5 (Sept 2026 Final)"
+    },
+    {
+      "name": "Judicial Branch",
+      "children": [
+        {
+          "name": "Courts of Appeals, District Courts, and Other Judicial Services",
+          "value": 9131854871.35,
+          "native_value": 9131854871.35,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Other",
+          "value": 692483989.24,
+          "native_value": 692483989.24,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Supreme Court of the United States",
+          "value": 160933947.41,
+          "native_value": 160933947.41,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        }
+      ],
+      "value": 9985272808.0,
+      "native_value": 9985272808.0,
+      "cycle": "FY2026 Actual",
+      "category": "Federal Department",
+      "source": "US Treasury MTS Table 5 (Sept 2026 Final)"
+    },
+    {
+      "name": "National Science Foundation",
+      "children": [
+        {
+          "name": "Research and Related Activities",
+          "value": 7056322005.07,
+          "native_value": 7056322005.07,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Education and Human Resources",
+          "value": 1095116607.98,
+          "native_value": 1095116607.98,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Other",
+          "value": 725373074.47,
+          "native_value": 725373074.47,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        }
+      ],
+      "value": 8876811687.52,
+      "native_value": 8876811687.52,
+      "cycle": "FY2026 Actual",
+      "category": "Federal Department",
+      "source": "US Treasury MTS Table 5 (Sept 2026 Final)"
+    },
+    {
+      "name": "Legislative Branch",
+      "children": [
+        {
+          "name": "House of Representatives",
+          "value": 1991208807.21,
+          "native_value": 1991208807.21,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Senate",
+          "value": 1328550310.11,
+          "native_value": 1328550310.11,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Architect of the Capitol",
+          "value": 889404944.53,
+          "native_value": 889404944.53,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Library of Congress",
+          "value": 887737270.94,
+          "native_value": 887737270.94,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Capitol Police",
+          "value": 846415289.83,
+          "native_value": 846415289.83,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Government Accountability Office",
+          "value": 828066320.56,
+          "native_value": 828066320.56,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Other Legislative Branch Agencies",
+          "value": 73268106.87,
+          "native_value": 73268106.87,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "United States Tax Court",
+          "value": 73065448.47,
+          "native_value": 73065448.47,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Congressional Budget Office",
+          "value": 71650725.16,
+          "native_value": 71650725.16,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Government Publishing Office",
+          "value": 35633153.82,
+          "native_value": 35633153.82,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Joint Items",
+          "value": 23846249.42,
+          "native_value": 23846249.42,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        }
+      ],
+      "value": 7048846626.92,
+      "native_value": 7048846626.92,
+      "cycle": "FY2026 Actual",
+      "category": "Federal Department",
+      "source": "US Treasury MTS Table 5 (Sept 2026 Final)"
+    },
+    {
+      "name": "Independent Agencies",
+      "children": [
+        {
+          "name": "Railroad Retirement Board",
+          "children": [
+            {
+              "name": "Benefit Payments",
+              "value": 669421113.27,
+              "native_value": 669421113.27,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Benefit Payments",
+              "value": 437794539.59,
+              "native_value": 437794539.59,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Transfers to the Railroad Retirement Trust Funds from the National Railroad Retirement Investment Trust",
+              "value": 101527853.92,
+              "native_value": 101527853.92,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Federal Payments to the Railroad Retirement Accounts",
+              "value": 60146444.95,
+              "native_value": 60146444.95,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Benefit Payments",
+              "value": 7730826.41,
+              "native_value": 7730826.41,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Transfer to Administrative Funds",
+              "value": 7291098.92,
+              "native_value": 7291098.92,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Administrative Expenses",
+              "value": 4674280.8,
+              "native_value": 4674280.8,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Transfer To Administrative Funds",
+              "value": 1701993.7,
+              "native_value": 1701993.7,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Transfer To Administrative Funds",
+              "value": 1525222.89,
+              "native_value": 1525222.89,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Federal Windfall Subsidy",
+              "value": 297366.06,
+              "native_value": 297366.06,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 180515.86,
+              "native_value": 180515.86,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 101730.96,
+              "native_value": 101730.96,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Advances from FOASDI Fund",
+              "value": 990.21,
+              "native_value": 990.21,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 1292393977.54,
+          "native_value": 1292393977.54,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Federal Communications Commission",
+          "children": [
+            {
+              "name": "Universal Service Fund",
+              "value": 642739405.87,
+              "native_value": 642739405.87,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 144060465.15,
+              "native_value": 144060465.15,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Spectrum Auction Program Account",
+              "value": 19662.74,
+              "native_value": 19662.74,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 786819533.76,
+          "native_value": 786819533.76,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Other",
+          "value": 255649924.05,
+          "native_value": 255649924.05,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Postal Service",
+          "children": [
+            {
+              "name": "Public Enterprise Funds",
+              "value": 82043192.6,
+              "native_value": 82043192.6,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 17375819.17,
+              "native_value": 17375819.17,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Other",
+              "value": 5226334.64,
+              "native_value": 5226334.64,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 104645346.41,
+          "native_value": 104645346.41,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Smithsonian Institution",
+          "value": 94966790.28,
+          "native_value": 94966790.28,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Corporation for National and Community Service",
+          "value": 75965691.81,
+          "native_value": 75965691.81,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "District of Columbia",
+          "children": [
+            {
+              "name": "General and Special Payments",
+              "value": 49826583.47,
+              "native_value": 49826583.47,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            },
+            {
+              "name": "Courts",
+              "value": 25478563.5,
+              "native_value": 25478563.5,
+              "cycle": "FY2026 Actual",
+              "category": "Federal Account",
+              "source": "US Treasury MTS Table 5 (FY2026)"
+            }
+          ],
+          "value": 75305146.97,
+          "native_value": 75305146.97,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Bureau",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "United States Agency for Global Media",
+          "value": 42518311.78,
+          "native_value": 42518311.78,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Bureau of Consumer Financial Protection",
+          "value": 40675061.04,
+          "native_value": 40675061.04,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Legal Services Corporation",
+          "value": 40282910.45,
+          "native_value": 40282910.45,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Intelligence Community Management Account",
+          "value": 39534879.88,
+          "native_value": 39534879.88,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "National Archives and Records Administration",
+          "value": 31699355.72,
+          "native_value": 31699355.72,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Equal Employment Opportunity Commission",
+          "value": 30677298.36,
+          "native_value": 30677298.36,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Federal Drug Control Programs",
+          "value": 28043148.66,
+          "native_value": 28043148.66,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "National Labor Relations Board",
+          "value": 21021211.16,
+          "native_value": 21021211.16,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Federal Housing Finance Agency",
+          "value": 20609996.21,
+          "native_value": 20609996.21,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Institute of Museum and Library Services",
+          "value": 18357404.15,
+          "native_value": 18357404.15,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "National Endowment for the Arts",
+          "value": 11346637.66,
+          "native_value": 11346637.66,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Nuclear Regulatory Commission",
+          "value": 8087761.34,
+          "native_value": 8087761.34,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "National Endowment for the Humanities",
+          "value": 5458885.69,
+          "native_value": 5458885.69,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Federal Deposit Insurance Corporation: Office of Inspector General",
+          "value": 3498645.37,
+          "native_value": 3498645.37,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        },
+        {
+          "name": "Corporation for Public Broadcasting",
+          "value": 598444.4,
+          "native_value": 598444.4,
+          "cycle": "FY2026 Actual",
+          "category": "Federal Account",
+          "source": "US Treasury MTS Table 5 (FY2026)"
+        }
+      ],
+      "value": 3028156362.69,
+      "native_value": 3028156362.69,
+      "cycle": "FY2026 Actual",
+      "category": "Federal Department",
+      "source": "US Treasury MTS Table 5 (Sept 2026 Final)"
+    }
+  ],
+  "value": 7770707302620.63,
+  "native_value": 7770707302620.63,
+  "cycle": "FY2026 Annual (Actual)",
+  "category": "Federal Government",
+  "source": "U.S. Treasury Monthly Treasury Statement, Table 5 (FY2026 Final, Sept 30, 2026)",
+  "notes": "Gross positive federal agency outlays across all Treasury accounts (net official FY2026 outlays = $7.40T after -$372.7B undistributed offsetting receipts and intragovernmental offsets). Per-capita based on ~340M U.S. population."
+}

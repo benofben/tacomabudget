@@ -1,0 +1,495 @@
+{
+  "name": "Pierce County (2026-2027 Adopted \u00b7 Annualized)",
+  "children": [
+    {
+      "name": "Special Revenue & Debt Service Funds ($1.24B Biennial)",
+      "children": [
+        {
+          "name": "Other Special Revenue & Debt Service Funds (Behavioral Health/BHTC Tax, South Sound 911 Sales Tax, Parks Sales Tax, Criminal Justice, Mental Health, Tourism & LTGO Debt)",
+          "value": 297314965.0,
+          "native_value": 594629930.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Special Revenue",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "Includes Behavioral Health & Therapeutic Courts (BHTC) 0.1% sales tax, Emergency Communications / SS911 sales tax, Parks & Recreation Sales Tax, Criminal Justice Fund, Mental Health Fund, Affordable Housing Document Recording Fee, Tourism Promotion Area, and Limited G.O. Bond Debt Service."
+        },
+        {
+          "name": "County Road Fund",
+          "value": 101961135.0,
+          "native_value": 203922270.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Special Revenue",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "County Engineer, road maintenance, traffic operations, and rural/unincorporated road upkeep."
+        },
+        {
+          "name": "Human Services Fund",
+          "value": 85800000.0,
+          "native_value": 171600000.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Special Revenue",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "Aging & disability resources, developmental disabilities, early learning, veterans, and homelessness programs."
+        },
+        {
+          "name": "Surface Water Management (SWM) Fund",
+          "value": 42445710.0,
+          "native_value": 84891420.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Special Revenue",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "Stormwater operations, flood warning, watershed planning, and river levee maintenance."
+        },
+        {
+          "name": "Building and Development Fund",
+          "value": 25599840.0,
+          "native_value": 51199680.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Special Revenue",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "Unincorporated Pierce County building permits, inspections, and land use review."
+        },
+        {
+          "name": "Housing and Related Services Fund (Maureen Howard Sales Tax)",
+          "value": 25200000.0,
+          "native_value": 50400000.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Special Revenue",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "0.1% affordable housing sales tax funding supportive housing, shelter, and behavioral health residential facilities."
+        },
+        {
+          "name": "COVID-19 American Rescue Plan (ARPA) Fund",
+          "value": 15041495.0,
+          "native_value": 30082990.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Special Revenue",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "Final federal ARPA expenditure deadline (Dec 31, 2026) across community recovery projects."
+        },
+        {
+          "name": "Community Action Fund",
+          "value": 12419800.0,
+          "native_value": 24839600.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Special Revenue",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "Low-income energy assistance, weatherization, and anti-poverty programs."
+        },
+        {
+          "name": "Community Development Fund (CDBG/HOME)",
+          "value": 6755540.0,
+          "native_value": 13511080.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Special Revenue",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "Federal housing and community development block grants."
+        },
+        {
+          "name": "Conservation Futures Fund",
+          "value": 5916490.0,
+          "native_value": 11832980.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Special Revenue",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "Property tax levy for open space, parks, and farmland preservation."
+        },
+        {
+          "name": "Blighted Property Maintenance Fund",
+          "value": 3598255.0,
+          "native_value": 7196510.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Special Revenue",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "Code enforcement abatement and blighted property cleanup."
+        },
+        {
+          "name": "Behavioral Health Partnership Fund",
+          "value": 215000.0,
+          "native_value": 430000.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Special Revenue",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "Behavioral health partnership initiatives."
+        }
+      ],
+      "value": 622268230.0,
+      "native_value": 1244536460.0,
+      "cycle": "2026-2027 Biennial",
+      "category": "Special Revenue",
+      "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)"
+    },
+    {
+      "name": "General Fund ($967.4M Biennial)",
+      "children": [
+        {
+          "name": "Sheriff \u2014 Law Enforcement",
+          "value": 121100000.0,
+          "native_value": 242200000.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Operating",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "Patrol, investigations, contract cities, and countywide law enforcement."
+        },
+        {
+          "name": "Sheriff \u2014 Corrections Bureau (Pierce County Jail)",
+          "value": 82150000.0,
+          "native_value": 164300000.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Operating",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "County jail operations, inmate healthcare, and detention services."
+        },
+        {
+          "name": "Prosecuting Attorney",
+          "value": 47050000.0,
+          "native_value": 94100000.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Operating",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "Criminal prosecution, civil legal counsel, and family support."
+        },
+        {
+          "name": "Juvenile Court",
+          "value": 27450000.0,
+          "native_value": 54900000.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Operating",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "Juvenile justice, detention, probation, and diversion programs."
+        },
+        {
+          "name": "Superior Court",
+          "value": 25850000.0,
+          "native_value": 51700000.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Operating",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "Felony trials, civil litigation, family law, and probate courts."
+        },
+        {
+          "name": "Department of Assigned Counsel (Public Defense)",
+          "value": 25150000.0,
+          "native_value": 50300000.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Operating",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "Indigent criminal and juvenile defense."
+        },
+        {
+          "name": "Other General Fund Departments (District Court, Clerk, Assessor, Auditor, Medical Examiner, Finance, Council, Executive & Parks GF)",
+          "value": 154950000.0,
+          "native_value": 309900000.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Operating",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "Includes District Court, Superior Court Clerk, Assessor-Treasurer, Auditor/Elections, Medical Examiner, Emergency Management, Planning/Parks GF, County Council, County Executive, Finance & Miscellaneous Current Expense."
+        }
+      ],
+      "value": 483700000.0,
+      "native_value": 967400000.0,
+      "cycle": "2026-2027 Biennial",
+      "category": "Operating",
+      "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+      "notes": "Over 76% dedicated to law, justice, and public safety. Remaining $309.9M covers District Court, Superior Court Clerk, Assessor-Treasurer, Auditor, Medical Examiner, Emergency Mgmt, Parks GF, Executive, Council & Finance."
+    },
+    {
+      "name": "Enterprise Funds (11 Funds \u00b7 Sewer, Chambers Bay, Ferry, Airport)",
+      "children": [
+        {
+          "name": "Sewer Utility Fund",
+          "value": 105144175.0,
+          "native_value": 210288350.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Enterprise",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "Regional sanitary sewer collection and Chambers Creek treatment operations."
+        },
+        {
+          "name": "Sewer Utility Construction Fund",
+          "value": 50910270.0,
+          "native_value": 101820540.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Enterprise",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "Sewer capital expansion, trunk mains, and treatment plant upgrades."
+        },
+        {
+          "name": "Sewer Capital Preservation Reserve Fund",
+          "value": 24522820.0,
+          "native_value": 49045640.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Enterprise",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "Capital preservation reserves for aging sewer infrastructure."
+        },
+        {
+          "name": "Sewer Facilities Restricted Reserve Fund",
+          "value": 24353350.0,
+          "native_value": 48706700.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Enterprise",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "Restricted reserve fund for regional sewer capacity and facilities."
+        },
+        {
+          "name": "Sewer Revenue Bonds Fund",
+          "value": 21397390.0,
+          "native_value": 42794780.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Enterprise",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "Debt service on Pierce County sewer revenue bonds."
+        },
+        {
+          "name": "Chambers Creek Regional Park Fund",
+          "value": 17658320.0,
+          "native_value": 35316640.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Enterprise",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "Chambers Bay Golf Course, Environmental Services Building, and regional park operations."
+        },
+        {
+          "name": "Ferry Services Fund",
+          "value": 15299520.0,
+          "native_value": 30599040.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Enterprise",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "Pierce County Ferry operations serving Anderson and Ketron Islands."
+        },
+        {
+          "name": "Solid Waste Management Fund",
+          "value": 9843065.0,
+          "native_value": 19686130.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Enterprise",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "Countywide solid waste planning, recycling, and landfill oversight."
+        },
+        {
+          "name": "Airport Fund (Thun Field & Tacoma Narrows)",
+          "value": 8366840.0,
+          "native_value": 16733680.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Enterprise",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "Operations and capital improvements at Tacoma Narrows Airport and Thun Field."
+        },
+        {
+          "name": "Golf Courses Fund (Lake Spanaway & Fort Steilacoom)",
+          "value": 2219945.0,
+          "native_value": 4439890.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Enterprise",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "County municipal golf course operations."
+        },
+        {
+          "name": "Water Utility Fund",
+          "value": 721945.0,
+          "native_value": 1443890.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Enterprise",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "County water utility system operations."
+        }
+      ],
+      "value": 280437640.0,
+      "native_value": 560875280.0,
+      "cycle": "2026-2027 Biennial",
+      "category": "Enterprise",
+      "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)"
+    },
+    {
+      "name": "Capital Projects Funds (9 Funds \u00b7 Roads, Flood Control, Parks)",
+      "children": [
+        {
+          "name": "Public Works Construction Fund",
+          "value": 64248230.0,
+          "native_value": 128496460.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Capital",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "County road, bridge, intersection, and corridor construction projects."
+        },
+        {
+          "name": "REET Capital Improvement Fund",
+          "value": 47940495.0,
+          "native_value": 95880990.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Capital",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "Real Estate Excise Tax capital projects across county facilities and parks."
+        },
+        {
+          "name": "Surface Water Management Construction Fund",
+          "value": 34641830.0,
+          "native_value": 69283660.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Capital",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "Flood control, levee setbacks, salmon habitat, and stormwater capital."
+        },
+        {
+          "name": "Parks Construction Fund",
+          "value": 21879545.0,
+          "native_value": 43759090.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Capital",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "Regional parks, trails, and recreation facility capital improvements."
+        },
+        {
+          "name": "Conservation Futures Capital Fund",
+          "value": 3564250.0,
+          "native_value": 7128500.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Capital",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "Open space, farmland, and habitat land acquisition."
+        },
+        {
+          "name": "Government Services Capital Fund",
+          "value": 3500000.0,
+          "native_value": 7000000.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Capital",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "County administrative and justice facility capital projects."
+        },
+        {
+          "name": "Transportation Facilities Fund",
+          "value": 630000.0,
+          "native_value": 1260000.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Capital",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "Public works maintenance and transportation facility upgrades."
+        },
+        {
+          "name": "1% For Arts Construction Fund",
+          "value": 319410.0,
+          "native_value": 638820.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Capital",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "Public art integrated into county capital construction."
+        },
+        {
+          "name": "Clear Zone Land Acquisition Fund",
+          "value": 120960.0,
+          "native_value": 241920.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Capital",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "Safety clear-zone land acquisition near county airports/JBLM."
+        }
+      ],
+      "value": 176844720.0,
+      "native_value": 353689440.0,
+      "cycle": "2026-2027 Biennial",
+      "category": "Capital",
+      "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)"
+    },
+    {
+      "name": "Internal Service Funds (9 Funds \u00b7 IT, Facilities, Fleet, Insurance)",
+      "children": [
+        {
+          "name": "Information Technology Fund",
+          "value": 50339505.0,
+          "native_value": 100679010.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Internal Service",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "Countywide IT infrastructure, ERP, cybersecurity, and software services."
+        },
+        {
+          "name": "Facilities Management Fund",
+          "value": 32262900.0,
+          "native_value": 64525800.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Internal Service",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "County-City Building, courthouse, jail, and county facility maintenance."
+        },
+        {
+          "name": "Equipment Services Division Fund",
+          "value": 25020130.0,
+          "native_value": 50040260.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Internal Service",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "Heavy road equipment and public works fleet maintenance & replacement."
+        },
+        {
+          "name": "Self Insurance Fund",
+          "value": 23867000.0,
+          "native_value": 47734000.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Internal Service",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "Risk management, tort liability claims, and property/casualty insurance."
+        },
+        {
+          "name": "Workers Compensation Fund",
+          "value": 16377475.0,
+          "native_value": 32754950.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Internal Service",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "Self-insured employee workers' compensation claims."
+        },
+        {
+          "name": "Fleet Rental Fund",
+          "value": 8833035.0,
+          "native_value": 17666070.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Internal Service",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "County passenger vehicles and sheriff patrol vehicle replacement."
+        },
+        {
+          "name": "Radio Communications Fund",
+          "value": 6705710.0,
+          "native_value": 13411420.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Internal Service",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "Countywide emergency radio network and maintenance."
+        },
+        {
+          "name": "General Services Fund",
+          "value": 4649165.0,
+          "native_value": 9298330.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Internal Service",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "Mail, print, records, and centralized county support services."
+        },
+        {
+          "name": "Medical Self Insurance Fund",
+          "value": 1512535.0,
+          "native_value": 3025070.0,
+          "cycle": "2026-2027 Biennial",
+          "category": "Internal Service",
+          "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+          "notes": "Employee self-insured medical administration and claims."
+        }
+      ],
+      "value": 169567455.0,
+      "native_value": 339134910.0,
+      "cycle": "2026-2027 Biennial",
+      "category": "Internal Service",
+      "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+      "notes": "Exact $339,134,910 per O2025-562s3 Final Ordinance. Net county budget excluding internal service transfers is $3,155.85M."
+    }
+  ],
+  "value": 1732818045.0,
+  "native_value": 3465636090.0,
+  "cycle": "2026-2027 Biennial",
+  "category": "County Government",
+  "source": "Pierce County Adopted Ordinance O2025-562s3 (Nov 25, 2025)",
+  "notes": "Total Adopted 2026-2027 Biennial Budget = $3,465,636,090 ($1,732.82M/yr across ~940,000 Pierce County residents). Annualized = Biennial / 2."
+}
