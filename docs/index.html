@@ -382,7 +382,7 @@
       </div>
       <div class="header-links">
         <a class="pill-link" href="https://github.com/benofben/tacomabudget" target="_blank" rel="noopener">GitHub Repo</a>
-        <a class="pill-link" href="https://github.com/benofben/tacomabudget/blob/main/data/tacoma_budget_flat.csv" target="_blank" rel="noopener">Download CSV (989 rows)</a>
+        <a class="pill-link" id="csvLink" href="https://github.com/benofben/tacomabudget/blob/main/data/tacoma_budget_flat.csv" target="_blank" rel="noopener">Download CSV</a>
       </div>
     </header>
 
@@ -390,7 +390,7 @@
       <div class="breadcrumbs" id="breadcrumbs"></div>
       <div class="right-controls">
         <div class="search-wrap">
-          <input id="searchInput" class="search-input" type="text" placeholder="Search 989 items (e.g., Homeless, Sidewalk, Cowlitz, Zoo)…" autocomplete="off" />
+          <input id="searchInput" class="search-input" type="text" placeholder="Search 1,100+ items (e.g., Homeless, Sidewalk, Cowlitz, Zoo)…" autocomplete="off" />
           <div id="searchResults" class="search-results"></div>
         </div>
         <div class="seg-control" id="viewToggle">
@@ -988,6 +988,11 @@
       totalRootValue = data.value;
       pathStack = [rootData];
       buildSearchIndex(rootData);
+      const totalLeaves = countLeaves(rootData).toLocaleString();
+      const csvLink = document.getElementById("csvLink");
+      if (csvLink) csvLink.textContent = `Download CSV (${totalLeaves} rows)`;
+      const si = document.getElementById("searchInput");
+      if (si) si.placeholder = `Search ${totalLeaves} items (e.g., Homeless, Sidewalk, Cowlitz, Zoo)…`;
       render();
     }
     if (window.TACOMA_BUDGET_DATA) {

@@ -302,9 +302,106 @@ def build_city_table14_capital():
     )
 
 
+def parse_dept_proposed_changes(doc, start_pg, end_pg):
+    """Parse positive Proposed Budget Changes (bold titles + descriptions + amounts) from a City dept section."""
+    items = []
+    in_changes = False
+    cur_title = []
+    cur_desc = []
+    cur_dur = ""
+    cur_amt = None
+
+    def flush():
+        nonlocal cur_title, cur_desc, cur_dur, cur_amt
+        t = clean_label(" ".join(cur_title))
+        d = clean_label(" ".join(cur_desc))
+        if t and cur_amt and cur_amt > 0:
+            # Exclude pure revenue-increase items (not spending) and header noise
+            tl = t.lower()
+            if not any(w in tl for w in ("revenue", "fee increase", "fee adjustment", "rate increase", "license tier", "tax increase", "projected revenue", "proposed budget changes", "description")):
+                items.append((t, cur_amt, d, cur_dur))
+        cur_title, cur_desc, cur_dur, cur_amt = [], [], "", None
+
+    for p in range(start_pg, end_pg + 1):
+        page = doc[p - 1]
+        blocks = page.get_text("dict")["blocks"]
+        for b in blocks:
+            if b.get("type") != 0:
+                continue
+            for line in b.get("lines", []):
+                spans = line.get("spans", [])
+                text = clean_label("".join(s["text"] for s in spans))
+                if not text:
+                    continue
+                if "Proposed Budget Changes" in text:
+                    in_changes = True
+                    continue
+                if not in_changes:
+                    continue
+                if text.startswith("2027-2028 City of Tacoma") or re.fullmatch(r"Page \d+", text):
+                    continue
+                if text in ("Description", "Impact", "Duration", "2027-2028", "Amount", "2027-2028 Amount"):
+                    continue
+
+                is_bold = any(("Bold" in s.get("font", "") or (s.get("flags", 0) & 16)) for s in spans if s["text"].strip())
+                if text in ("Ongoing", "One-Time", "Both"):
+                    cur_dur = text
+                    continue
+                if re.fullmatch(r"-?\$[\d,]+", text):
+                    val = parse_amt(text)
+                    cur_amt = val
+                    flush()
+                    continue
+                if is_bold and len(text) > 4:
+                    if cur_title and (cur_desc or cur_dur):
+                        flush()
+                    cur_title.append(text)
+                else:
+                    if cur_title:
+                        cur_desc.append(text)
+    flush()
+    return items
+
+
+def build_city_council_amendments():
+    """Official City Council Amendments (Committee of the Whole, Oct 23 / Adopted Nov 17, 2026)."""
+    amendments = [
+        ("Community Service Officers Program (Continue 3.0 FTEs)", 1_100_000, "Ongoing · CMs Diaz & Sadalge · General Fund Budget Reallocation"),
+        ("St. Ann's Shelter Expansion (100 Beds)", 1_000_000, "One-Time · CM Rumbaugh · Non-General Fund"),
+        ("Code Compliance and Enforcement", 350_000, "One-Time · DM Bushnell · General Fund Excess Cash"),
+        ("Community Workforce Agreement Support", 200_000, "One-Time · CM Diaz · General Fund Excess Cash"),
+        ("Wood Waste & Lumber Storage Yard Feasibility Study", 150_000, "One-Time · CM Hines · General Fund Excess Cash"),
+        ("Workforce Program for Recently Sheltered Individuals", 130_000, "One-Time · Mayor Ibsen · General Fund Excess Cash"),
+        ("Emergency Rental Assistance Funds", 100_000, "One-Time · CM Palmer · General Fund Excess Cash"),
+        ("Behavioral Health Systems & Crisis Response Study", 100_000, "One-Time · CM Palmer · General Fund Excess Cash"),
+        ("Nativity House Nurse Practitioner Program", 50_000, "One-Time · CM Rumbaugh · General Fund Excess Cash"),
+        ("Civil Immigration Enforcement Signage on City Property", 50_000, "One-Time · CM Diaz · General Fund Excess Cash"),
+    ]
+    return make_node(
+        "City Council Amendments (Adopted Nov 2026 — 10 Items)",
+        cycle="2027-2028 Biennial",
+        category="Operating",
+        source="City of Tacoma 2027-2028 Proposed Budget: Council Amendments (Oct 23, 2026)",
+        notes="10 localized council amendments totaling $3.23M biennial ($2.13M one-time from 2026 excess cash + $1.10M ongoing).",
+        children=[
+            make_node(
+                name,
+                value=amt / 2.0,
+                native_value=amt,
+                cycle="2027-2028 Biennial",
+                category="Operating",
+                notes=desc,
+                source="City of Tacoma Council Amendments (Oct 23, 2026)",
+            )
+            for name, amt, desc in amendments
+        ],
+    )
+
+
 def build_city_of_tacoma():
     gf_node = build_city_general_fund()
     table14_node = build_city_table14_capital()
+    amendments_node = build_city_council_amendments()
     gf_total_biennial = gf_node["native_value"]       # $696,464,723
     t14_total_biennial = table14_node["native_value"] # $18,310,312
 
@@ -368,16 +465,15 @@ def build_city_of_tacoma():
                 pass
 
         pretty_name = raw_name.title().replace("And ", "& ").replace("’S", "'s")
-        raw_depts.append((pretty_name, start_pg, end_pg, grand_27_28, gf_27_28, cat_rows, ftes))
+        changes = parse_dept_proposed_changes(doc, start_pg, end_pg)
+        raw_depts.append((pretty_name, start_pg, end_pg, grand_27_28, gf_27_28, cat_rows, ftes, changes))
 
     # Reconcile GF remainder (Non-Departmental + GF transfers = $696.46M - $555.40M = $141.06M)
-    # Non-Departmental total is $111.51M (all GF/transfers), leaving $29.55M in CMO/City Council GF indirects
     gf_unallocated = gf_total_biennial - dept_gf_sum
     non_gf_nodes = []
 
-    for pretty_name, start_pg, end_pg, grand, gf, cat_rows, ftes in raw_depts:
+    for pretty_name, start_pg, end_pg, grand, gf, cat_rows, ftes, changes in raw_depts:
         non_gf = grand - gf
-        # Deduct Non-Departmental GF share & Table 14 capital projects from EPW so total equals exact $3.40B
         if pretty_name == "Non-Departmental":
             deduct = min(non_gf, gf_unallocated)
             non_gf -= deduct
@@ -392,8 +488,30 @@ def build_city_of_tacoma():
         if non_gf <= 1000:
             continue
 
-        # Scale expense categories proportionally to non_gf
-        scale = non_gf / grand if grand > 0 else 1.0
+        # Separate named 2027-2028 Proposed Budget Additions (capped at 40% of non_gf so baseline stays positive)
+        init_kids = []
+        init_sum = 0
+        # Deduplicate Table 14 items already broken out from EPW
+        t14_skip = ("sidewalk", "ada program", "guardrail", "traffic calming", "pavement marking", "safe routes", "streetlight", "traffic beacon", "traffic signal", "vision zero", "tree canopy", "lighthouse", "south sound 911", "active transportation", "striping")
+        for cname, camt, cdesc, cdur in sorted(changes, key=lambda x: -x[1]):
+            if pretty_name == "Environment & Public Works" and any(k in cname.lower() for k in t14_skip):
+                continue
+            if init_sum + camt <= non_gf * 0.45:
+                init_sum += camt
+                init_kids.append(
+                    make_node(
+                        cname,
+                        value=camt / 2.0,
+                        native_value=camt,
+                        cycle="2027-2028 Biennial",
+                        category="Operating",
+                        notes=f"{cdur + ' · ' if cdur else ''}{cdesc[:220]}",
+                        source=f"City of Tacoma 2027-2028 Budget Book (pp. {start_pg}-{end_pg})",
+                    )
+                )
+
+        baseline_non_gf = non_gf - init_sum
+        scale = baseline_non_gf / grand if grand > 0 else 1.0
         cat_kids = []
         for lbl, v27 in cat_rows:
             scaled = round(v27 * scale)
@@ -416,6 +534,26 @@ def build_city_of_tacoma():
                     source=f"City of Tacoma 2027-2028 Budget Book (pp. {start_pg}-{end_pg})",
                 )
             )
+
+        if init_kids:
+            dept_children = [
+                make_node(
+                    "Baseline Operations (by Expense Category)",
+                    cycle="2027-2028 Biennial",
+                    category="Operating",
+                    source=f"City of Tacoma 2027-2028 Budget Book (pp. {start_pg}-{end_pg})",
+                    children=cat_kids,
+                ),
+                make_node(
+                    f"2027-2028 Named Additions & Initiatives ({len(init_kids)} items)",
+                    cycle="2027-2028 Biennial",
+                    category="Operating",
+                    source=f"City of Tacoma 2027-2028 Budget Book (pp. {start_pg}-{end_pg})",
+                    children=init_kids,
+                ),
+            ]
+        else:
+            dept_children = cat_kids
 
         dept_cat = "Enterprise & Special Funds"
         extra_note = ""
@@ -449,7 +587,7 @@ def build_city_of_tacoma():
                 ftes=ftes,
                 notes=extra_note,
                 source=f"City of Tacoma 2027-2028 Budget Book (pp. {start_pg}-{end_pg})",
-                children=cat_kids,
+                children=dept_children,
             )
         )
 
@@ -468,8 +606,8 @@ def build_city_of_tacoma():
         cycle="2027-2028 Biennial",
         category="Municipal Government",
         source="City of Tacoma 2027-2028 Proposed/Adopted Biennial Budget Book & Balancing Act",
-        notes="Split cleanly into General Fund ($696.5M across 50 official programs), Table 14 Capital Projects ($18.3M across 21 projects), and Non-GF Enterprise/Trust/Special Funds ($2.68B). Annualized = Biennial / 2.",
-        children=[non_gf_group, gf_node, table14_node],
+        notes="Split cleanly into General Fund ($696.5M across 50 official programs), Table 14 Capital Projects ($18.3M across 21 projects), Council Amendments ($3.2M across 10 items), and Non-GF Enterprise/Trust/Special Funds ($2.68B). Annualized = Biennial / 2.",
+        children=[non_gf_group, gf_node, table14_node, amendments_node],
     )
 
 
@@ -545,8 +683,166 @@ def parse_tpu_capital_projects(doc, start_page, end_page, section_headers):
 def build_tpu():
     doc = pymupdf.open(RAW / "tpu_proposed_27_28.pdf")
 
+    # --- TPU Shared Services & City Chargebacks ($187,817,760 biennial across 63 exact cost centers) ---
+    # Power ($95.32M), Water ($90.69M), and Rail ($17.44M) Admin O&M net of taxes = $203.45M total,
+    # which pays for these shared assessments. Deducting $187.82M proportionally preserves exact TPU total!
+    tpu_gen_gov = [
+        ("Information Technology Chargebacks", [
+            ("IT: Active Directory", 7_946_217),
+            ("IT: SAP Customer Care System", 6_752_628),
+            ("IT: SAP Core ERP", 6_522_647),
+            ("IT: Utility Asset Management", 6_488_143),
+            ("IT: Cybersecurity", 3_166_805),
+            ("IT: Analytics", 2_145_569),
+            ("IT: Field Asset Management", 1_721_926),
+            ("IT: Geospatial Analytics & Applications (GIS)", 1_606_953),
+            ("IT: Private Cloud", 1_565_682),
+            ("IT: Administration", 1_475_221),
+            ("IT: Permitting", 1_165_883),
+            ("IT: Web Development & Support", 809_896),
+            ("IT: Business Applications & Enablement", 770_609),
+            ("IT: Project Management", 676_091),
+            ("IT: Network Svcs & Database Admin", 651_884),
+            ("IT: Telecommunications", 23_296),
+        ]),
+        ("Finance Chargebacks", [
+            ("FIN: Admin, Auditing, Accounting, Procurement, Risk & Treasury", 10_462_781),
+            ("FIN: Office of Management & Budget", 103_657),
+        ]),
+        ("Human Resources Chargebacks", [
+            ("HR: Admin, Benefits, Training, Wellness & Class/Comp", 7_672_207),
+            ("HR: Continuous Improvement", 727_500),
+        ]),
+        ("City Attorney's Office Chargebacks", [
+            ("CAO: Civil Division", 5_014_842),
+            ("CAO: Labor Negotiations", 1_300_564),
+            ("CAO: City Clerk, Records & Committees", 353_405),
+        ]),
+        ("Other City General Government Chargebacks", [
+            ("Public Works Real Property Services", 3_654_662),
+            ("CMO: EEO & Workforce Equity Dev", 375_940),
+            ("CED: Tacoma Training & Employment Program", 327_686),
+            ("City Council Allocation", 310_300),
+            ("CED: Equity in Contracting", 300_652),
+            ("Tacoma Fire Emergency Management", 206_879),
+            ("CMO: Administration", 159_346),
+            ("CED: Local Employment & Apprenticeship (LEAP)", 132_910),
+            ("CMO: Government Relations", 78_995),
+            ("Hearing Examiner", 50_806),
+        ]),
+    ]
+    tpu_cs_centers = [
+        ("577200 — TPU CS Contact Center", 12_843_087),
+        ("579200 — Field Investigation", 6_471_473),
+        ("579700 — Customer Services Manager", 5_676_111),
+        ("578500 — Customer Service Billing", 5_143_653),
+        ("579100 — Mail & Print", 4_389_455),
+        ("572500 — Customer Solutions", 4_069_797),
+        ("578100 — Customer Service Lobby Svcs", 3_595_296),
+        ("579900 — Business Office Manager", 2_673_435),
+        ("579510 — Financial Operations", 1_850_892),
+        ("578110 — Collections", 1_841_380),
+        ("578810 — QA & Workforce Management (WFM)", 1_786_136),
+        ("572510 — Escrow", 934_338),
+        ("578900 — Field Operations Manager", 896_760),
+        ("579300 — Mail & Print TMB", 839_877),
+        ("579500 — Administrative Operations", 728_631),
+        ("579600 — Switchboard", 295_320),
+    ]
+    tpu_ea_centers = [
+        ("575700 — Communications", 7_484_889),
+        ("572000 — Market Development", 6_752_172),
+        ("575701 — External Affairs", 6_397_323),
+        ("579000 — Business Solutions", 2_641_470),
+        ("572100 — Account Executives", 2_125_074),
+        ("577100 — Training", 2_028_014),
+    ]
+    tpu_admin_centers = [
+        ("575200 — Management Services Office", 6_694_910),
+        ("575201 — Public Records Office", 3_794_996),
+        ("575100 — Director & Utility Board", 3_213_972),
+        ("575202 — Public Records (Body Worn Cams)", 1_752_048),
+    ]
+    tpu_support_centers = [
+        ("579800 — TPU UTS Software & Desktop Support", 6_991_018),
+        ("575800 — TPU Safety (12 FTEs)", 5_615_202),
+        ("578800 — CS Business Enablement (6 FTEs)", 2_803_454),
+        ("577400 — Copier Services", 765_000),
+    ]
+
+    shared_services_node = make_node(
+        "TPU Shared Services & City Chargebacks (63 Cost Centers)",
+        cycle="2027-2028 Biennial",
+        category="Internal Service",
+        source="TPU 2027-2028 Proposed Budget (pp. 12, 49-58)",
+        notes="Funded via internal assessments from Tacoma Power, Water, and Rail (deducted proportionally from Power/Water/Rail Admin O&M so there is zero double-counting).",
+        children=[
+            make_node(
+                "City General Government Chargebacks (33 Lines)",
+                cycle="2027-2028 Biennial",
+                category="Internal Service",
+                source="TPU Budget p. 12",
+                children=[
+                    make_node(
+                        gname,
+                        cycle="2027-2028 Biennial",
+                        category="Internal Service",
+                        source="TPU Budget p. 12",
+                        children=[
+                            make_node(n, value=v / 2.0, native_value=v, cycle="2027-2028 Biennial", category="Internal Service", source="TPU Budget p. 12")
+                            for n, v in items
+                        ],
+                    )
+                    for gname, items in tpu_gen_gov
+                ],
+            ),
+            make_node(
+                "Customer Services (16 Cost Centers · 130 FTEs)",
+                cycle="2027-2028 Biennial",
+                category="Operating",
+                ftes=130.0,
+                source="TPU Budget p. 50",
+                children=[
+                    make_node(n, value=v / 2.0, native_value=v, cycle="2027-2028 Biennial", category="Operating", source="TPU Budget p. 50")
+                    for n, v in tpu_cs_centers
+                ],
+            ),
+            make_node(
+                "External Affairs (6 Cost Centers)",
+                cycle="2027-2028 Biennial",
+                category="Operating",
+                source="TPU Budget p. 51",
+                children=[
+                    make_node(n, value=v / 2.0, native_value=v, cycle="2027-2028 Biennial", category="Operating", source="TPU Budget p. 51")
+                    for n, v in tpu_ea_centers
+                ],
+            ),
+            make_node(
+                "TPU Support Services (4 Cost Centers)",
+                cycle="2027-2028 Biennial",
+                category="Operating",
+                source="TPU Budget pp. 57-58",
+                children=[
+                    make_node(n, value=v / 2.0, native_value=v, cycle="2027-2028 Biennial", category="Operating", source="TPU Budget pp. 57-58")
+                    for n, v in tpu_support_centers
+                ],
+            ),
+            make_node(
+                "TPU Administration (4 Cost Centers)",
+                cycle="2027-2028 Biennial",
+                category="Operating",
+                source="TPU Budget pp. 55-56",
+                children=[
+                    make_node(n, value=v / 2.0, native_value=v, cycle="2027-2028 Biennial", category="Operating", source="TPU Budget pp. 55-56")
+                    for n, v in tpu_admin_centers
+                ],
+            ),
+        ],
+    )
+    shared_total_biennial = shared_services_node["native_value"]  # $187,817,760
+
     # --- Tacoma Power ---
-    # Power Administration ($245,116,397) includes $149,801,060 in City/State/Franchise Taxes (p. 19)
+    # Power Administration ($245,116,397) includes $149,801,060 in Taxes and its share of TPU Shared Assessments
     power_taxes = [
         ("City of Tacoma Gross Earnings Tax (7.5% base)", 84_799_077),
         ("WA State Utility & Business Tax (base)", 36_344_243),
@@ -555,14 +851,20 @@ def build_tpu():
         ("County / Schools / Fire Protection Dist. Payments", 5_844_179),
         ("WA State Utility Tax (on rate increase)", 3_147_498),
     ]
-    power_admin_net = 245_116_397 - sum(v for _, v in power_taxes)
+    raw_p_admin = 245_116_397 - sum(v for _, v in power_taxes)
+    raw_w_admin = 132_775_789 - (24_496_253 + 12_898_012 + 2_977_478 + 1_712_728)
+    raw_r_admin = 25_345_256 - (6_700_000 + 1_210_000 + 225)
+    raw_admin_sum = raw_p_admin + raw_w_admin + raw_r_admin
+    admin_remain_ratio = max(0.0, (raw_admin_sum - shared_total_biennial) / raw_admin_sum)
+
+    power_admin_net = round(raw_p_admin * admin_remain_ratio)
     power_admin_node = make_node(
         "Power Administration & Taxes",
         cycle="2027-2028 Biennial",
         category="Operating",
         source="TPU 2027-2028 Proposed Budget (pp. 18-19)",
         children=[
-            make_node("Power Administration O&M & Shared Assessments", value=power_admin_net / 2.0, native_value=power_admin_net, cycle="2027-2028 Biennial", category="Operating", source="TPU Budget p. 18"),
+            make_node("Power Direct Administration O&M (Net of Shared Services)", value=power_admin_net / 2.0, native_value=power_admin_net, cycle="2027-2028 Biennial", category="Operating", source="TPU Budget p. 18"),
             make_node(
                 "Power Tax Payments (City, State & Franchise)",
                 cycle="2027-2028 Biennial",
@@ -662,14 +964,14 @@ def build_tpu():
         ("Other Franchise & WA DNR Assessments", 2_977_478),
         ("City Gross Earnings Tax (8.0% on rate increase)", 1_712_728),
     ]
-    water_admin_net = 132_775_789 - sum(v for _, v in water_taxes)
+    water_admin_net = round(raw_w_admin * admin_remain_ratio)
     water_admin_node = make_node(
         "Water Administration & Taxes",
         cycle="2027-2028 Biennial",
         category="Operating",
         source="TPU 2027-2028 Proposed Budget (pp. 31-32)",
         children=[
-            make_node("Water Administration O&M & Shared Assessments", value=water_admin_net / 2.0, native_value=water_admin_net, cycle="2027-2028 Biennial", category="Operating", source="TPU Budget p. 31"),
+            make_node("Water Direct Administration O&M (Net of Shared Services)", value=water_admin_net / 2.0, native_value=water_admin_net, cycle="2027-2028 Biennial", category="Operating", source="TPU Budget p. 31"),
             make_node(
                 "Water Tax Payments (City, State & Franchise)",
                 cycle="2027-2028 Biennial",
@@ -755,14 +1057,14 @@ def build_tpu():
         ("WA State Utility & Business Tax", 1_210_000),
         ("Other Taxes", 225),
     ]
-    rail_admin_net = 25_345_256 - sum(v for _, v in rail_taxes)
+    rail_admin_net = round(raw_r_admin * admin_remain_ratio)
     rail_admin_node = make_node(
         "Rail Administration & Taxes",
         cycle="2027-2028 Biennial",
         category="Operating",
         source="TPU Budget pp. 41-42",
         children=[
-            make_node("Rail Administration O&M & Assessments", value=rail_admin_net / 2.0, native_value=rail_admin_net, cycle="2027-2028 Biennial", category="Operating", source="TPU Budget p. 41"),
+            make_node("Rail Direct Administration O&M (Net of Shared Services)", value=rail_admin_net / 2.0, native_value=rail_admin_net, cycle="2027-2028 Biennial", category="Operating", source="TPU Budget p. 41"),
             make_node(
                 "Rail Tax Payments (City & State)",
                 cycle="2027-2028 Biennial",
@@ -858,8 +1160,8 @@ def build_tpu():
         cycle="2027-2028 Biennial",
         category="Utility Enterprise",
         source="TPU 2027-2028 Proposed Biennium Budget (Oct 14, 2026)",
-        notes="Includes Power, Water, Rail, Fleet, Family Need, and Self-Insurance — drilled down to O&M sections, City/State tax payments, individual bond series, and 177 capital projects. Annualized = Biennial / 2.",
-        children=[power_node, water_node, rail_node, fleet_node, family_need_node, self_ins_node],
+        notes="Includes Power, Water, Rail, 63 Shared Services & City Chargeback cost centers, Fleet, Family Need, and Self-Insurance — drilled down to O&M sections, City/State tax payments, individual bond series, and 177 capital projects. Annualized = Biennial / 2.",
+        children=[power_node, water_node, shared_services_node, rail_node, fleet_node, family_need_node, self_ins_node],
     )
 
 
