@@ -9,6 +9,7 @@
   <script src="data/pierce_county_budget_tree.js"></script>
   <script src="data/washington_state_budget_tree.js"></script>
   <script src="data/federal_budget_tree.js"></script>
+  <script src="data/historical_spending.js"></script>
   <style>
     :root {
       --bg: #f6f5f0;
@@ -315,6 +316,44 @@
       font-size: 0.8rem;
       color: var(--muted);
     }
+    .history-card {
+      margin-top: 16px;
+    }
+    .history-header-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .growth-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #eef5fb;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .history-chart-box {
+      padding: 16px 20px 10px;
+      min-height: 290px;
+      width: 100%;
+    }
+    .history-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 0 20px 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--text);
+    }
 
     /* Table */
     .table-wrap { max-height: 550px; overflow-y: auto; }
@@ -475,6 +514,25 @@
       </div>
     </div>
 
+    <div class="card history-card" id="historyCard">
+      <div class="card-header">
+        <div>
+          <div class="card-title" id="historyTitle">Spending Over Time</div>
+          <div class="card-hint" id="historySubtitle">—</div>
+        </div>
+        <div class="history-header-right">
+          <span class="growth-pill" id="historyGrowth">—</span>
+          <div class="seg-control" id="inflationToggle">
+            <button class="seg-btn active" data-mode="real_2026">Inflation-Adjusted (2026 $)</button>
+            <button class="seg-btn" data-mode="nominal">Nominal ($)</button>
+          </div>
+        </div>
+      </div>
+      <div class="history-chart-box" id="historyChartBox"></div>
+      <div class="history-legend" id="historyLegend" style="display:none"></div>
+      <div class="note-banner" id="historyNote"></div>
+    </div>
+
     <footer>
       <div>
         Sources: <a href="https://www.tacoma.gov/budget" target="_blank">City of Tacoma Ord. 29140</a> ·
@@ -572,6 +630,8 @@
     let flatIndex = [];
     let leafIndex = [];
     let activeSearchQuery = null;
+    let historyData = null;
+    let historyMode = "real_2026"; // "real_2026" or "nominal"
 
     const fmtMoney = (v) => {
       if (v >= 1e12) return "$" + (v / 1e12).toFixed(2) + "T";
@@ -1341,6 +1401,172 @@
       });
     }
 
+    function renderHistory() {
+      if (!historyData || !historyData.series) return;
+      const s = historyData.series[activeTabId];
+      if (!s || !s.points || !s.points.length) return;
+
+      const pts = s.points;
+      const isReal = historyMode === "real_2026";
+      const isPerPerson = s.unit === "per_person";
+      const valKey = isReal ? "real_2026" : "nominal";
+
+      document.getElementById("historyTitle").textContent = s.title;
+      document.getElementById("historySubtitle").textContent = s.subtitle;
+      document.getElementById("historyNote").textContent = `Source: ${s.source} · CPI-U 2026 base = ${historyData.cpi_base_value}`;
+
+      const firstVal = pts[0][valKey];
+      const lastVal = pts[pts.length - 1][valKey];
+      const pctGrowth = firstVal ? ((lastVal - firstVal) / firstVal * 100) : 0;
+      const sign = pctGrowth >= 0 ? "+" : "";
+      document.getElementById("historyGrowth").textContent =
+        `${sign}${pctGrowth.toFixed(0)}% ${isReal ? "real" : "nominal"} (${pts[0].label} → ${pts[pts.length - 1].label})`;
+
+      const box = document.getElementById("historyChartBox");
+      const legendEl = document.getElementById("historyLegend");
+      box.innerHTML = "";
+      legendEl.innerHTML = "";
+
+      const w = Math.max(320, box.clientWidth - 40);
+      const h = 270;
+      const margin = { top: 16, right: 24, bottom: 32, left: 72 };
+      const innerW = Math.max(120, w - margin.left - margin.right);
+      const innerH = h - margin.top - margin.bottom;
+
+      const svg = d3.select(box).append("svg").attr("width", w).attr("height", h);
+      const g = svg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
+
+      const x = d3.scaleLinear()
+        .domain(d3.extent(pts, d => d.year))
+        .range([0, innerW]);
+
+      const yMax = d3.max(pts, d => d[valKey]) * 1.12;
+      const y = d3.scaleLinear().domain([0, yMax || 1]).nice().range([innerH, 0]);
+
+      // Horizontal gridlines
+      g.append("g")
+        .call(d3.axisLeft(y).ticks(5).tickSize(-innerW).tickFormat(""))
+        .selectAll("line").attr("stroke", "#eceae2");
+      g.selectAll(".domain").remove();
+
+      // Axes
+      g.append("g")
+        .attr("transform", `translate(0,${innerH})`)
+        .call(d3.axisBottom(x).ticks(Math.min(pts.length, 8)).tickFormat(d3.format("d")))
+        .selectAll("text").style("font-size", "11px").style("fill", "#5a6872");
+
+      g.append("g")
+        .call(d3.axisLeft(y).ticks(5).tickFormat(v => isPerPerson ? fmtExact(v) : fmtMoney(v)))
+        .selectAll("text").style("font-size", "11px").style("fill", "#5a6872");
+
+      if (activeTabId === "overview") {
+        // Stacked area across the 4 tiers!
+        const suffix = isReal ? "_real" : "_nom";
+        const layersMeta = [
+          { key: "pierce" + suffix, label: "Pierce County", color: "#6d4c9c" },
+          { key: "tacoma" + suffix, label: "City of Tacoma (+TPU)", color: "#1d5c8c" },
+          { key: "wa" + suffix, label: "Washington State", color: "#2b7a57" },
+          { key: "federal" + suffix, label: "U.S. Federal", color: "#b8433e" }
+        ];
+        legendEl.style.display = "flex";
+        layersMeta.slice().reverse().forEach(l => {
+          const sp = document.createElement("span");
+          sp.className = "legend-item";
+          sp.innerHTML = `<span class="swatch" style="background:${l.color}"></span>${l.label}`;
+          legendEl.appendChild(sp);
+        });
+
+        const stack = d3.stack().keys(layersMeta.map(l => l.key))(pts);
+        const area = d3.area()
+          .x(d => x(d.data.year))
+          .y0(d => y(d[0]))
+          .y1(d => y(d[1]))
+          .curve(d3.curveMonotoneX);
+
+        g.selectAll("path.stack-layer")
+          .data(stack)
+          .enter()
+          .append("path")
+          .attr("d", area)
+          .attr("fill", (d, i) => layersMeta[i].color)
+          .attr("opacity", 0.82);
+
+        // Total top line + dots
+        const line = d3.line().x(d => x(d.year)).y(d => y(d[valKey])).curve(d3.curveMonotoneX);
+        g.append("path").datum(pts).attr("fill", "none").attr("stroke", "#14212b").attr("stroke-width", 2).attr("d", line);
+
+        g.selectAll("circle.pt")
+          .data(pts)
+          .enter()
+          .append("circle")
+          .attr("cx", d => x(d.year))
+          .attr("cy", d => y(d[valKey]))
+          .attr("r", 4.5)
+          .attr("fill", "#14212b")
+          .attr("stroke", "#fff")
+          .attr("stroke-width", 1.5)
+          .style("cursor", "pointer")
+          .on("mouseenter", (evt, d) => {
+            tooltip.style("opacity", 1).html(`
+              <div class="tooltip-title">${d.label} (${isReal ? "2026 $" : "Nominal $"})</div>
+              <div><strong>${fmtExact(d[valKey])}</strong> / resident / yr</div>
+              <div class="tooltip-meta">
+                Federal: ${fmtExact(d["federal" + suffix])}<br>
+                WA State: ${fmtExact(d["wa" + suffix])}<br>
+                Tacoma (+TPU): ${fmtExact(d["tacoma" + suffix])}<br>
+                Pierce County: ${fmtExact(d["pierce" + suffix])}
+              </div>
+            `);
+            moveTip(evt);
+          })
+          .on("mousemove", moveTip)
+          .on("mouseleave", hideTip);
+      } else {
+        legendEl.style.display = "none";
+        const col = s.color || "#1d5c8c";
+
+        const area = d3.area()
+          .x(d => x(d.year))
+          .y0(innerH)
+          .y1(d => y(d[valKey]))
+          .curve(d3.curveMonotoneX);
+        const line = d3.line()
+          .x(d => x(d.year))
+          .y(d => y(d[valKey]))
+          .curve(d3.curveMonotoneX);
+
+        g.append("path").datum(pts).attr("fill", col).attr("opacity", 0.14).attr("d", area);
+        g.append("path").datum(pts).attr("fill", "none").attr("stroke", col).attr("stroke-width", 2.5).attr("d", line);
+
+        g.selectAll("circle.pt")
+          .data(pts)
+          .enter()
+          .append("circle")
+          .attr("cx", d => x(d.year))
+          .attr("cy", d => y(d[valKey]))
+          .attr("r", pts.length > 20 ? 3.5 : 4.5)
+          .attr("fill", col)
+          .attr("stroke", "#fff")
+          .attr("stroke-width", 1.5)
+          .style("cursor", "pointer")
+          .on("mouseenter", (evt, d) => {
+            const pc = isReal ? d.per_cap_real_2026 : d.per_cap_nominal;
+            tooltip.style("opacity", 1).html(`
+              <div class="tooltip-title">${d.label}</div>
+              <div><strong>${fmtMoney(d[valKey])}</strong> / yr (${isReal ? "2026 $" : "Nominal $"})</div>
+              <div class="tooltip-meta">
+                Nominal: ${fmtMoney(d.nominal)}/yr<br>
+                Inflation-Adj (2026 $): ${fmtMoney(d.real_2026)}/yr
+                ${pc ? `<br>Per Resident: ${fmtExact(pc)}/yr` : ""}
+              </div>
+            `);
+            moveTip(evt);
+          })
+          .on("mousemove", moveTip)
+          .on("mouseleave", hideTip);
+      }
+    }
+
     function render() {
       const current = pathStack[pathStack.length - 1];
       const colors = getChildColors(current, pathStack);
@@ -1348,6 +1574,7 @@
       renderKPIs(current);
       renderChart(current, colors);
       renderTable(current, colors);
+      renderHistory();
     }
 
     document.querySelectorAll("#viewToggle .seg-btn").forEach(btn => {
@@ -1356,6 +1583,15 @@
         btn.classList.add("active");
         currentView = btn.dataset.view;
         render();
+      });
+    });
+
+    document.querySelectorAll("#inflationToggle .seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#inflationToggle .seg-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        historyMode = btn.dataset.mode;
+        renderHistory();
       });
     });
 
@@ -1451,6 +1687,12 @@
           datasets[t.id] = await res.json();
         }
       });
+      if (window.HISTORICAL_SPENDING_DATA) {
+        historyData = window.HISTORICAL_SPENDING_DATA;
+      } else {
+        const hRes = await fetch("data/historical_spending.json");
+        historyData = await hRes.json();
+      }
       await Promise.all(loaders);
       switchTab("overview");
     }

@@ -1,0 +1,726 @@
+{
+  "cpi_base_year": 2026,
+  "cpi_base_value": 333.07,
+  "cpi_source": "U.S. Bureau of Labor Statistics CPI-U Annual Averages (CUUR0000SA0)",
+  "series": {
+    "overview": {
+      "title": "Combined Per-Person Spending Over Time (2014\u20132026)",
+      "subtitle": "Annual public spending per Tacoma resident across Federal, WA State, City of Tacoma (+TPU), and Pierce County (excludes Schools & Parks from historical series)",
+      "unit": "per_person",
+      "color": "#14212b",
+      "source": "OMB Table 1.1, US Treasury MTS, WA LEAP, City of Tacoma & Pierce County Adopted Budgets; adjusted via BLS CPI-U",
+      "points": [
+        {
+          "year": 2014,
+          "label": "2014",
+          "nominal": 24662.46,
+          "real_2026": 34703.52,
+          "federal_nom": 11015.65,
+          "wa_nom": 5707.8,
+          "tacoma_nom": 6763.41,
+          "pierce_nom": 1175.6,
+          "federal_real": 15500.55,
+          "wa_real": 8031.67,
+          "tacoma_real": 9517.07,
+          "pierce_real": 1654.23
+        },
+        {
+          "year": 2016,
+          "label": "2016",
+          "nominal": 26528.44,
+          "real_2026": 36815.95,
+          "federal_nom": 11928.51,
+          "wa_nom": 6201.92,
+          "tacoma_nom": 7345.97,
+          "pierce_nom": 1052.04,
+          "federal_real": 16554.28,
+          "wa_real": 8606.98,
+          "tacoma_real": 10194.68,
+          "pierce_real": 1460.01
+        },
+        {
+          "year": 2018,
+          "label": "2018",
+          "nominal": 28109.8,
+          "real_2026": 37257.36,
+          "federal_nom": 12569.46,
+          "wa_nom": 6698.14,
+          "tacoma_nom": 7638.89,
+          "pierce_nom": 1203.31,
+          "federal_real": 16672.68,
+          "wa_real": 8884.7,
+          "tacoma_real": 10132.56,
+          "pierce_real": 1567.42
+        },
+        {
+          "year": 2020,
+          "label": "2020",
+          "nominal": 36683.97,
+          "real_2026": 47230.27,
+          "federal_nom": 19764.4,
+          "wa_nom": 7738.0,
+          "tacoma_nom": 7978.26,
+          "pierce_nom": 1203.31,
+          "federal_real": 25436.36,
+          "wa_real": 9958.64,
+          "tacoma_real": 10267.85,
+          "pierce_real": 1567.42
+        },
+        {
+          "year": 2022,
+          "label": "2022",
+          "nominal": 37797.06,
+          "real_2026": 43128.34,
+          "federal_nom": 18816.38,
+          "wa_nom": 9312.34,
+          "tacoma_nom": 8371.04,
+          "pierce_nom": 1297.3,
+          "federal_real": 21411.59,
+          "wa_real": 10596.72,
+          "tacoma_real": 9525.6,
+          "pierce_real": 1594.43
+        },
+        {
+          "year": 2024,
+          "label": "2024",
+          "nominal": 41658.02,
+          "real_2026": 44280.96,
+          "federal_nom": 20046.32,
+          "wa_nom": 10354.06,
+          "tacoma_nom": 9641.26,
+          "pierce_nom": 1616.38,
+          "federal_real": 21284.12,
+          "wa_real": 10993.39,
+          "tacoma_real": 10236.57,
+          "pierce_real": 1766.88
+        },
+        {
+          "year": 2026,
+          "label": "2026",
+          "nominal": 47615.22,
+          "real_2026": 47615.22,
+          "federal_nom": 21752.35,
+          "wa_nom": 12101.25,
+          "tacoma_nom": 11918.22,
+          "pierce_nom": 1843.4,
+          "federal_real": 21752.35,
+          "wa_real": 12101.25,
+          "tacoma_real": 11918.22,
+          "pierce_real": 1843.4
+        }
+      ]
+    },
+    "tacoma": {
+      "title": "City of Tacoma (+TPU) Annualized Budget Over Time (2013\u20132028)",
+      "subtitle": "Adopted biennial all-funds budget \u00f7 2 (excludes Tacoma Public Schools & Parks Tacoma, which add $1.07B/yr in FY2027)",
+      "unit": "total",
+      "color": "#1d5c8c",
+      "source": "City of Tacoma Adopted Biennial Budgets (2013-14 through 2027-28 Ord. 29140); adjusted via BLS CPI-U",
+      "points": [
+        {
+          "year": 2014,
+          "label": "2013-14",
+          "nominal": 1386500000.0,
+          "real_2026": 1950999387.41,
+          "pop": 205000,
+          "per_cap_nominal": 6763.41,
+          "per_cap_real_2026": 9517.07
+        },
+        {
+          "year": 2016,
+          "label": "2015-16",
+          "nominal": 1550000000.0,
+          "real_2026": 2151077083.33,
+          "pop": 211000,
+          "per_cap_nominal": 7345.97,
+          "per_cap_real_2026": 10194.68
+        },
+        {
+          "year": 2018,
+          "label": "2017-18",
+          "nominal": 1650000000.0,
+          "real_2026": 2188632019.12,
+          "pop": 216000,
+          "per_cap_nominal": 7638.89,
+          "per_cap_real_2026": 10132.56
+        },
+        {
+          "year": 2020,
+          "label": "2019-20",
+          "nominal": 1750000000.0,
+          "real_2026": 2252212132.92,
+          "pop": 219346,
+          "per_cap_nominal": 7978.26,
+          "per_cap_real_2026": 10267.85
+        },
+        {
+          "year": 2022,
+          "label": "2021-22",
+          "nominal": 1850000000.0,
+          "real_2026": 2105157157.5,
+          "pop": 221000,
+          "per_cap_nominal": 8371.04,
+          "per_cap_real_2026": 9525.6
+        },
+        {
+          "year": 2024,
+          "label": "2023-24",
+          "nominal": 2150000000.0,
+          "real_2026": 2282755817.66,
+          "pop": 223000,
+          "per_cap_nominal": 9641.26,
+          "per_cap_real_2026": 10236.57
+        },
+        {
+          "year": 2025,
+          "label": "2025-26",
+          "nominal": 2350000000.0,
+          "real_2026": 2424766109.05,
+          "pop": 224000,
+          "per_cap_nominal": 10491.07,
+          "per_cap_real_2026": 10824.85
+        },
+        {
+          "year": 2026,
+          "label": "2027-28",
+          "nominal": 2681600000.0,
+          "real_2026": 2681600000.0,
+          "pop": 225000,
+          "per_cap_nominal": 11918.22,
+          "per_cap_real_2026": 11918.22
+        }
+      ]
+    },
+    "pierce": {
+      "title": "Pierce County Annualized Budget Over Time (2010\u20132027)",
+      "subtitle": "Adopted annual budgets (2010\u20132019) and adopted biennial budgets \u00f7 2 (2020\u20132027)",
+      "unit": "total",
+      "color": "#6d4c9c",
+      "source": "Pierce County Adopted Annual & Biennial Budgets (2010 through 2026-27 O2025-562s3); adjusted via BLS CPI-U",
+      "points": [
+        {
+          "year": 2010,
+          "label": "2010",
+          "nominal": 796500000.0,
+          "real_2026": 1216369807.43,
+          "pop": 795000,
+          "per_cap_nominal": 1001.89,
+          "per_cap_real_2026": 1530.02
+        },
+        {
+          "year": 2011,
+          "label": "2011",
+          "nominal": 762300000.0,
+          "real_2026": 1128942912.41,
+          "pop": 805000,
+          "per_cap_nominal": 946.96,
+          "per_cap_real_2026": 1402.41
+        },
+        {
+          "year": 2014,
+          "label": "2014",
+          "nominal": 978100000.0,
+          "real_2026": 1376323476.98,
+          "pop": 832000,
+          "per_cap_nominal": 1175.6,
+          "per_cap_real_2026": 1654.23
+        },
+        {
+          "year": 2016,
+          "label": "2016",
+          "nominal": 903700000.0,
+          "real_2026": 1254147329.17,
+          "pop": 859000,
+          "per_cap_nominal": 1052.04,
+          "per_cap_real_2026": 1460.01
+        },
+        {
+          "year": 2019,
+          "label": "2019",
+          "nominal": 1089000000.0,
+          "real_2026": 1418510872.12,
+          "pop": 905000,
+          "per_cap_nominal": 1203.31,
+          "per_cap_real_2026": 1567.42
+        },
+        {
+          "year": 2021,
+          "label": "2020-21",
+          "nominal": 1200000000.0,
+          "real_2026": 1474848708.49,
+          "pop": 925000,
+          "per_cap_nominal": 1297.3,
+          "per_cap_real_2026": 1594.43
+        },
+        {
+          "year": 2023,
+          "label": "2022-23",
+          "nominal": 1500000000.0,
+          "real_2026": 1639661962.59,
+          "pop": 928000,
+          "per_cap_nominal": 1616.38,
+          "per_cap_real_2026": 1766.88
+        },
+        {
+          "year": 2025,
+          "label": "2024-25",
+          "nominal": 1600000000.0,
+          "real_2026": 1650904584.88,
+          "pop": 935000,
+          "per_cap_nominal": 1711.23,
+          "per_cap_real_2026": 1765.67
+        },
+        {
+          "year": 2026,
+          "label": "2026-27",
+          "nominal": 1732800000.0,
+          "real_2026": 1732800000.0,
+          "pop": 940000,
+          "per_cap_nominal": 1843.4,
+          "per_cap_real_2026": 1843.4
+        }
+      ]
+    },
+    "wa": {
+      "title": "Washington State Annualized Budget Over Time (1999\u20132027)",
+      "subtitle": "Enacted biennial all-funds budget (Operating + Capital + Transportation) \u00f7 2",
+      "unit": "total",
+      "color": "#2b7a57",
+      "source": "WA State LEAP / fiscal.wa.gov Historical Biennial Budgets (1999-01 through 2025-27 + 2026 Supp); adjusted via BLS CPI-U",
+      "points": [
+        {
+          "year": 2000,
+          "label": "1999-01",
+          "nominal": 22630000000.0,
+          "real_2026": 43771045876.89,
+          "pop": 5890000.0,
+          "per_cap_nominal": 3842.11,
+          "per_cap_real_2026": 7431.42
+        },
+        {
+          "year": 2002,
+          "label": "2001-03",
+          "nominal": 25900000000.0,
+          "real_2026": 47951712062.26,
+          "pop": 6050000.0,
+          "per_cap_nominal": 4280.99,
+          "per_cap_real_2026": 7925.9
+        },
+        {
+          "year": 2004,
+          "label": "2003-05",
+          "nominal": 27500000000.0,
+          "real_2026": 48488221281.1,
+          "pop": 6180000.0,
+          "per_cap_nominal": 4449.84,
+          "per_cap_real_2026": 7845.99
+        },
+        {
+          "year": 2006,
+          "label": "2005-07",
+          "nominal": 31450000000.0,
+          "real_2026": 51959580853.17,
+          "pop": 6370000.0,
+          "per_cap_nominal": 4937.21,
+          "per_cap_real_2026": 8156.92
+        },
+        {
+          "year": 2008,
+          "label": "2007-09",
+          "nominal": 35750000000.0,
+          "real_2026": 55305399442.64,
+          "pop": 6560000.0,
+          "per_cap_nominal": 5449.7,
+          "per_cap_real_2026": 8430.7
+        },
+        {
+          "year": 2010,
+          "label": "2009-11",
+          "nominal": 31050000000.0,
+          "real_2026": 47417806052.27,
+          "pop": 6720000.0,
+          "per_cap_nominal": 4620.54,
+          "per_cap_real_2026": 7056.22
+        },
+        {
+          "year": 2012,
+          "label": "2011-13",
+          "nominal": 35370000000.0,
+          "real_2026": 51309607578.4,
+          "pop": 6890000.0,
+          "per_cap_nominal": 5133.53,
+          "per_cap_real_2026": 7446.97
+        },
+        {
+          "year": 2014,
+          "label": "2013-15",
+          "nominal": 40240000000.0,
+          "real_2026": 56623307139.84,
+          "pop": 7050000.0,
+          "per_cap_nominal": 5707.8,
+          "per_cap_real_2026": 8031.67
+        },
+        {
+          "year": 2016,
+          "label": "2015-17",
+          "nominal": 45150000000.0,
+          "real_2026": 62658793750.0,
+          "pop": 7280000.0,
+          "per_cap_nominal": 6201.92,
+          "per_cap_real_2026": 8606.98
+        },
+        {
+          "year": 2018,
+          "label": "2017-19",
+          "nominal": 50370000000.0,
+          "real_2026": 66812966547.19,
+          "pop": 7520000.0,
+          "per_cap_nominal": 6698.14,
+          "per_cap_real_2026": 8884.7
+        },
+        {
+          "year": 2020,
+          "label": "2019-21",
+          "nominal": 59660000000.0,
+          "real_2026": 76781129057.19,
+          "pop": 7710000.0,
+          "per_cap_nominal": 7738.0,
+          "per_cap_real_2026": 9958.64
+        },
+        {
+          "year": 2022,
+          "label": "2021-23",
+          "nominal": 72450000000.0,
+          "real_2026": 82442505978.82,
+          "pop": 7780000.0,
+          "per_cap_nominal": 9312.34,
+          "per_cap_real_2026": 10596.72
+        },
+        {
+          "year": 2024,
+          "label": "2023-25",
+          "nominal": 81590000000.0,
+          "real_2026": 86627928912.97,
+          "pop": 7880000.0,
+          "per_cap_nominal": 10354.06,
+          "per_cap_real_2026": 10993.39
+        },
+        {
+          "year": 2026,
+          "label": "2025-27",
+          "nominal": 96810000000.0,
+          "real_2026": 96810000000.0,
+          "pop": 8000000.0,
+          "per_cap_nominal": 12101.25,
+          "per_cap_real_2026": 12101.25
+        }
+      ]
+    },
+    "federal": {
+      "title": "U.S. Federal Outlays Over Time (FY1940\u2013FY2026)",
+      "subtitle": "87 years of actual federal net outlays \u2014 WWII peak, Cold War, Great Recession, COVID-19 surge, and FY2026",
+      "unit": "total",
+      "color": "#b8433e",
+      "source": "OMB Historical Table 1.1 (FY1940\u2013FY2014) & U.S. Treasury MTS Table 5 (FY2015\u2013FY2026 Final); adjusted via BLS CPI-U",
+      "points": [
+        {
+          "year": 1940,
+          "label": "FY1940",
+          "nominal": 9470000000.0,
+          "real_2026": 225298064285.71,
+          "pop": 132100000.0,
+          "per_cap_nominal": 71.69,
+          "per_cap_real_2026": 1705.51
+        },
+        {
+          "year": 1945,
+          "label": "FY1945 (WWII Peak)",
+          "nominal": 92710000000.0,
+          "real_2026": 1715495538888.89,
+          "pop": 139900000.0,
+          "per_cap_nominal": 662.69,
+          "per_cap_real_2026": 12262.3
+        },
+        {
+          "year": 1950,
+          "label": "FY1950",
+          "nominal": 42560000000.0,
+          "real_2026": 588193327800.83,
+          "pop": 152300000.0,
+          "per_cap_nominal": 279.45,
+          "per_cap_real_2026": 3862.07
+        },
+        {
+          "year": 1955,
+          "label": "FY1955",
+          "nominal": 68440000000.0,
+          "real_2026": 850571298507.46,
+          "pop": 165900000.0,
+          "per_cap_nominal": 412.54,
+          "per_cap_real_2026": 5127.01
+        },
+        {
+          "year": 1960,
+          "label": "FY1960",
+          "nominal": 92190000000.0,
+          "real_2026": 1037355516891.89,
+          "pop": 180700000.0,
+          "per_cap_nominal": 510.18,
+          "per_cap_real_2026": 5740.76
+        },
+        {
+          "year": 1965,
+          "label": "FY1965",
+          "nominal": 118230000000.0,
+          "real_2026": 1250122733333.33,
+          "pop": 194300000.0,
+          "per_cap_nominal": 608.49,
+          "per_cap_real_2026": 6433.98
+        },
+        {
+          "year": 1970,
+          "label": "FY1970",
+          "nominal": 195650000000.0,
+          "real_2026": 1679514059278.35,
+          "pop": 205100000.0,
+          "per_cap_nominal": 953.92,
+          "per_cap_real_2026": 8188.76
+        },
+        {
+          "year": 1975,
+          "label": "FY1975",
+          "nominal": 332330000000.0,
+          "real_2026": 2057419202602.23,
+          "pop": 216000000.0,
+          "per_cap_nominal": 1538.56,
+          "per_cap_real_2026": 9525.09
+        },
+        {
+          "year": 1980,
+          "label": "FY1980",
+          "nominal": 590940000000.0,
+          "real_2026": 2388645458737.86,
+          "pop": 227200000.0,
+          "per_cap_nominal": 2600.97,
+          "per_cap_real_2026": 10513.4
+        },
+        {
+          "year": 1985,
+          "label": "FY1985",
+          "nominal": 946400000000.0,
+          "real_2026": 2929530185873.61,
+          "pop": 237900000.0,
+          "per_cap_nominal": 3978.14,
+          "per_cap_real_2026": 12314.12
+        },
+        {
+          "year": 1990,
+          "label": "FY1990",
+          "nominal": 1253000000000.0,
+          "real_2026": 3193088829380.26,
+          "pop": 249600000.0,
+          "per_cap_nominal": 5020.03,
+          "per_cap_real_2026": 12792.82
+        },
+        {
+          "year": 1995,
+          "label": "FY1995",
+          "nominal": 1515750000000.0,
+          "real_2026": 3312669635826.77,
+          "pop": 266300000.0,
+          "per_cap_nominal": 5691.89,
+          "per_cap_real_2026": 12439.62
+        },
+        {
+          "year": 2000,
+          "label": "FY2000",
+          "nominal": 1788950000000.0,
+          "real_2026": 3460194985482.0,
+          "pop": 282200000.0,
+          "per_cap_nominal": 6339.3,
+          "per_cap_real_2026": 12261.5
+        },
+        {
+          "year": 2005,
+          "label": "FY2005",
+          "nominal": 2471960000000.0,
+          "real_2026": 4215748679979.52,
+          "pop": 295500000.0,
+          "per_cap_nominal": 8365.35,
+          "per_cap_real_2026": 14266.49
+        },
+        {
+          "year": 2008,
+          "label": "FY2008",
+          "nominal": 2982540000000.0,
+          "real_2026": 4614001847654.43,
+          "pop": 304100000.0,
+          "per_cap_nominal": 9807.76,
+          "per_cap_real_2026": 15172.65
+        },
+        {
+          "year": 2009,
+          "label": "FY2009 (GFC)",
+          "nominal": 3517680000000.0,
+          "real_2026": 5462161667132.87,
+          "pop": 306800000.0,
+          "per_cap_nominal": 11465.71,
+          "per_cap_real_2026": 17803.66
+        },
+        {
+          "year": 2010,
+          "label": "FY2010",
+          "nominal": 3457080000000.0,
+          "real_2026": 5279457292984.87,
+          "pop": 309300000.0,
+          "per_cap_nominal": 11177.11,
+          "per_cap_real_2026": 17069.05
+        },
+        {
+          "year": 2011,
+          "label": "FY2011",
+          "nominal": 3603060000000.0,
+          "real_2026": 5336021317029.79,
+          "pop": 311600000.0,
+          "per_cap_nominal": 11563.09,
+          "per_cap_real_2026": 17124.59
+        },
+        {
+          "year": 2012,
+          "label": "FY2012",
+          "nominal": 3526560000000.0,
+          "real_2026": 5115815937282.23,
+          "pop": 313800000.0,
+          "per_cap_nominal": 11238.24,
+          "per_cap_real_2026": 16302.79
+        },
+        {
+          "year": 2013,
+          "label": "FY2013",
+          "nominal": 3454880000000.0,
+          "real_2026": 4938699062660.94,
+          "pop": 316000000.0,
+          "per_cap_nominal": 10933.16,
+          "per_cap_real_2026": 15628.79
+        },
+        {
+          "year": 2014,
+          "label": "FY2014",
+          "nominal": 3506280000000.0,
+          "real_2026": 4933826276299.11,
+          "pop": 318300000.0,
+          "per_cap_nominal": 11015.65,
+          "per_cap_real_2026": 15500.55
+        },
+        {
+          "year": 2015,
+          "label": "FY2015",
+          "nominal": 3687600000000.0,
+          "real_2026": 5182400556962.03,
+          "pop": 320700000.0,
+          "per_cap_nominal": 11498.6,
+          "per_cap_real_2026": 16159.65
+        },
+        {
+          "year": 2016,
+          "label": "FY2016",
+          "nominal": 3854100000000.0,
+          "real_2026": 5348687862500.0,
+          "pop": 323100000.0,
+          "per_cap_nominal": 11928.51,
+          "per_cap_real_2026": 16554.28
+        },
+        {
+          "year": 2017,
+          "label": "FY2017",
+          "nominal": 3980600000000.0,
+          "real_2026": 5409295968992.25,
+          "pop": 325100000.0,
+          "per_cap_nominal": 12244.23,
+          "per_cap_real_2026": 16638.87
+        },
+        {
+          "year": 2018,
+          "label": "FY2018",
+          "nominal": 4107700000000.0,
+          "real_2026": 5448632572680.21,
+          "pop": 326800000.0,
+          "per_cap_nominal": 12569.46,
+          "per_cap_real_2026": 16672.68
+        },
+        {
+          "year": 2019,
+          "label": "FY2019",
+          "nominal": 4446600000000.0,
+          "real_2026": 5792057340633.56,
+          "pop": 328300000.0,
+          "per_cap_nominal": 13544.32,
+          "per_cap_real_2026": 17642.57
+        },
+        {
+          "year": 2020,
+          "label": "FY2020 (COVID)",
+          "nominal": 6551900000000.0,
+          "real_2026": 8432153527820.71,
+          "pop": 331500000.0,
+          "per_cap_nominal": 19764.4,
+          "per_cap_real_2026": 25436.36
+        },
+        {
+          "year": 2021,
+          "label": "FY2021 (COVID)",
+          "nominal": 6818200000000.0,
+          "real_2026": 8379844553505.54,
+          "pop": 332000000.0,
+          "per_cap_nominal": 20536.75,
+          "per_cap_real_2026": 25240.5
+        },
+        {
+          "year": 2022,
+          "label": "FY2022",
+          "nominal": 6271500000000.0,
+          "real_2026": 7136482763922.1,
+          "pop": 333300000.0,
+          "per_cap_nominal": 18816.38,
+          "per_cap_real_2026": 21411.59
+        },
+        {
+          "year": 2023,
+          "label": "FY2023",
+          "nominal": 6134400000000.0,
+          "real_2026": 6705561562192.32,
+          "pop": 334900000.0,
+          "per_cap_nominal": 18317.11,
+          "per_cap_real_2026": 20022.58
+        },
+        {
+          "year": 2024,
+          "label": "FY2024",
+          "nominal": 6751600000000.0,
+          "real_2026": 7168490315588.14,
+          "pop": 336800000.0,
+          "per_cap_nominal": 20046.32,
+          "per_cap_real_2026": 21284.12
+        },
+        {
+          "year": 2025,
+          "label": "FY2025",
+          "nominal": 7010000000000.0,
+          "real_2026": 7233025712515.49,
+          "pop": 338500000.0,
+          "per_cap_nominal": 20709.01,
+          "per_cap_real_2026": 21367.88
+        },
+        {
+          "year": 2026,
+          "label": "FY2026",
+          "nominal": 7395800000000.0,
+          "real_2026": 7395800000000.0,
+          "pop": 340000000.0,
+          "per_cap_nominal": 21752.35,
+          "per_cap_real_2026": 21752.35
+        }
+      ]
+    }
+  }
+}
