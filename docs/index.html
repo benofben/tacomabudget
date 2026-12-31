@@ -474,6 +474,17 @@
     .reconcile-list li { margin-bottom: 6px; }
     .reconcile-list strong { color: var(--text); }
 
+    /* Peer City Comparison Card */
+    .peer-card {
+      margin-top: 18px;
+      padding: 16px 20px;
+    }
+    .peer-chart-box {
+      width: 100%;
+      min-height: 255px;
+      margin-top: 10px;
+    }
+
     @media (max-width: 960px) {
       .main-grid { grid-template-columns: 1fr; }
       .reconcile-grid { grid-template-columns: 1fr; }
@@ -636,6 +647,22 @@
       </div>
     </div>
 
+    <div class="card peer-card" id="peerCard" style="display:none">
+      <div class="card-header" style="padding:0 0 10px 0; border-bottom:1px solid var(--border);">
+        <div>
+          <div class="card-title" id="peerTitle">How Tacoma Compares to Peer PNW Cities (Income-Adjusted)</div>
+          <div class="card-hint" id="peerSubtitle">Core municipal General Fund spending per resident vs. U.S. Census ACS income (Parks included inside City GF for peers; shown both with &amp; without Parks Tacoma OpEx)</div>
+        </div>
+        <div class="seg-control" id="peerModeToggle">
+          <button class="seg-btn active" data-peermode="pci">% of Per-Capita Income</button>
+          <button class="seg-btn" data-peermode="mhi">% of Median Household Income</button>
+          <button class="seg-btn" data-peermode="raw">Raw $/Resident</button>
+        </div>
+      </div>
+      <div class="peer-chart-box" id="peerChartBox"></div>
+      <div class="note-banner" id="peerNote"></div>
+    </div>
+
     <div class="card history-card" id="historyCard">
       <div class="card-header">
         <div>
@@ -755,6 +782,75 @@
     let historyData = null;
     let historyMode = "real_2026"; // "real_2026" or "nominal"
     let overviewMode = "net_tax";  // "net_tax", "net_util", or "gross"
+    let peerMode = "pci";          // "pci", "mhi", or "raw"
+
+    const PEER_CITIES = [
+      {
+        name: "Tacoma (+Parks OpEx)",
+        gfPerCap: 1981,
+        allPerCap: 12674,
+        mhi: 86328,
+        pci: 44058,
+        pop: "~225k",
+        highlight: "primary",
+        note: "Apples-to-apples: City GF ($1,551/res) + Parks Tacoma Operating ($430/res), since peer cities fund Parks inside their City General Fund."
+      },
+      {
+        name: "Tacoma (City GF only)",
+        gfPerCap: 1551,
+        allPerCap: 11918,
+        mhi: 86328,
+        pci: 44058,
+        pop: "~225k",
+        highlight: "secondary",
+        note: "City of Tacoma General Fund only ($348.9M/yr). Excludes Parks Tacoma (separate taxing district) & TPU ($979M/yr utility)."
+      },
+      {
+        name: "Seattle, WA",
+        gfPerCap: 2500,
+        allPerCap: 11125,
+        mhi: 118745,
+        pci: 87150,
+        pop: "~800k",
+        note: "2026 Adopted GF $2.0B ($8.9B all-funds incl. Seattle City Light & SPU). Parks funded inside City budget."
+      },
+      {
+        name: "Spokane, WA",
+        gfPerCap: 1162,
+        allPerCap: 5435,
+        mhi: 70064,
+        pci: 40880,
+        pop: "~230k",
+        note: "2025–26 Adopted GF $534.6M biennial ($267.3M/yr). Nearly identical population to Tacoma; private electric (Avista); Parks inside City."
+      },
+      {
+        name: "Vancouver, WA",
+        gfPerCap: 1319,
+        allPerCap: 5250,
+        mhi: 82928,
+        pci: 46993,
+        pop: "~200k",
+        note: "2025–26 Adopted GF $527.6M biennial ($263.8M/yr). Separate electric PUD (Clark PUD); Parks inside City."
+      },
+      {
+        name: "Bellevue, WA",
+        gfPerCap: 2635,
+        allPerCap: 5645,
+        mhi: 161194,
+        pci: 101917,
+        pop: "~155k",
+        note: "2025–26 Adopted GF $816.9M biennial ($408.5M/yr). Highest raw $/res, but 2.3× Tacoma's per-capita income keeps burden low."
+      },
+      {
+        name: "Portland, OR",
+        gfPerCap: 1270,
+        allPerCap: 13606,
+        mhi: 91478,
+        pci: 57668,
+        pop: "~635k",
+        note: "FY2025–26 Discretionary GF $806.4M ($8.64B gross all-funds across dedicated bureaus, water/sewer & housing funds)."
+      }
+    ];
 
     const fmtMoney = (v) => {
       if (v >= 1e12) return "$" + (v / 1e12).toFixed(2) + "T";
@@ -1005,6 +1101,7 @@
         document.getElementById("searchWrap").style.display = "none";
         document.getElementById("overviewModeToggle").style.display = "inline-flex";
         document.getElementById("reconcileCard").style.display = "block";
+        document.getElementById("peerCard").style.display = "block";
         document.getElementById("csvLink").textContent = "Browse All CSVs";
         document.getElementById("csvLink").href = tab.csvUrl;
       } else {
@@ -1021,6 +1118,7 @@
         document.getElementById("searchWrap").style.display = "block";
         document.getElementById("overviewModeToggle").style.display = "none";
         document.getElementById("reconcileCard").style.display = "none";
+        document.getElementById("peerCard").style.display = "none";
         document.getElementById("searchInput").placeholder = `Search ${totalLeaves} items & press Enter to chart…`;
         document.getElementById("csvLink").textContent = `Download CSV (${totalLeaves} rows)`;
         document.getElementById("csvLink").href = tab.csvUrl;
@@ -1759,6 +1857,108 @@
       }
     }
 
+    function renderPeerCities() {
+      if (activeTabId !== "overview") return;
+      const box = document.getElementById("peerChartBox");
+      box.innerHTML = "";
+
+      const metricFn = (c) => {
+        if (peerMode === "pci") return (c.gfPerCap / c.pci) * 100;
+        if (peerMode === "mhi") return (c.gfPerCap / c.mhi) * 100;
+        return c.gfPerCap;
+      };
+      const fmtMetric = (v) => peerMode === "raw" ? fmtExact(v) + "/res" : v.toFixed(2) + "%";
+
+      const rows = PEER_CITIES.map(c => ({ ...c, metric: metricFn(c) }))
+        .sort((a, b) => b.metric - a.metric);
+
+      const noteEl = document.getElementById("peerNote");
+      if (peerMode === "pci") {
+        noteEl.textContent = "Insight: Relative to per-capita income ($44k), Tacoma + Parks (4.50%) is 57% higher than Seattle (2.87%) and 74% higher than Bellevue (2.59%). Even City GF alone (3.52%) ranks #1 among PNW peers. Sources: Adopted 2025–27 city budgets & U.S. Census ACS.";
+      } else if (peerMode === "mhi") {
+        noteEl.textContent = "Insight: Relative to median household income ($86.3k), Tacoma + Parks (2.29%) ranks #1 ahead of Seattle (2.11%) and ~40% above Bellevue (1.63%), Spokane (1.66%), and Vancouver (1.59%). Sources: Adopted 2025–27 city budgets & U.S. Census ACS.";
+      } else {
+        noteEl.textContent = "Insight: On raw General Fund dollars per resident, Tacoma ($1,551; $1,981 incl. Parks OpEx) sits solidly mid-pack — well below Seattle ($2,500) and Bellevue ($2,635), and above Vancouver ($1,319) and Spokane ($1,162).";
+      }
+
+      const w = Math.max(320, box.clientWidth);
+      const rowH = 34;
+      const margin = { top: 8, right: 92, bottom: 26, left: 175 };
+      const innerW = Math.max(120, w - margin.left - margin.right);
+      const innerH = rows.length * rowH;
+      const h = innerH + margin.top + margin.bottom;
+
+      const svg = d3.select(box).append("svg").attr("width", w).attr("height", h);
+      const g = svg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
+
+      const maxVal = d3.max(rows, d => d.metric) * 1.12;
+      const x = d3.scaleLinear().domain([0, maxVal || 1]).range([0, innerW]);
+      const y = d3.scaleBand().domain(rows.map(d => d.name)).range([0, innerH]).padding(0.24);
+
+      g.append("g")
+        .call(d3.axisBottom(x).ticks(5).tickSize(innerH).tickFormat(""))
+        .selectAll("line").attr("stroke", "#eceae2");
+      g.selectAll(".domain").remove();
+
+      g.append("g")
+        .attr("transform", `translate(0,${innerH})`)
+        .call(d3.axisBottom(x).ticks(5).tickFormat(v => peerMode === "raw" ? "$" + Math.round(v).toLocaleString() : v.toFixed(1) + "%"))
+        .selectAll("text").style("font-size", "11px").style("fill", "#5a6872");
+
+      g.append("g")
+        .call(d3.axisLeft(y).tickSize(0))
+        .selectAll("text")
+        .style("font-size", "12px")
+        .style("font-weight", d => d.startsWith("Tacoma") ? "700" : "500")
+        .style("fill", d => d.startsWith("Tacoma") ? "#14212b" : "#4a5862")
+        .attr("dx", "-6");
+      g.selectAll(".domain").remove();
+
+      const barFill = (d) => {
+        if (d.highlight === "primary") return "#1d5c8c";
+        if (d.highlight === "secondary") return "#4a89b8";
+        return "#9aa8b4";
+      };
+
+      g.selectAll("rect.peer-bar")
+        .data(rows)
+        .enter()
+        .append("rect")
+        .attr("x", 0)
+        .attr("y", d => y(d.name))
+        .attr("height", y.bandwidth())
+        .attr("width", d => Math.max(2, x(d.metric)))
+        .attr("rx", 4)
+        .attr("fill", barFill)
+        .style("cursor", "pointer")
+        .on("mouseenter", (evt, d) => {
+          tooltip.style("opacity", 1).html(`
+            <div class="tooltip-title">${d.name} (${d.pop})</div>
+            <div><strong>${fmtMetric(d.metric)}</strong></div>
+            <div class="tooltip-meta">
+              Core GF / Res: ${fmtExact(d.gfPerCap)}/yr<br>
+              Median Household Income: ${fmtExact(d.mhi)} (${(d.gfPerCap / d.mhi * 100).toFixed(2)}%)<br>
+              Per-Capita Income: ${fmtExact(d.pci)} (${(d.gfPerCap / d.pci * 100).toFixed(2)}%)<br>
+              ${d.note}
+            </div>
+          `);
+          moveTip(evt);
+        })
+        .on("mousemove", moveTip)
+        .on("mouseleave", hideTip);
+
+      g.selectAll("text.peer-val")
+        .data(rows)
+        .enter()
+        .append("text")
+        .attr("x", d => x(d.metric) + 7)
+        .attr("y", d => y(d.name) + y.bandwidth() / 2 + 4)
+        .style("font-size", "12px")
+        .style("font-weight", d => d.highlight ? "700" : "600")
+        .style("fill", d => d.highlight ? "#1d5c8c" : "#3a4854")
+        .text(d => fmtMetric(d.metric));
+    }
+
     function render() {
       const current = pathStack[pathStack.length - 1];
       const colors = getChildColors(current, pathStack);
@@ -1766,6 +1966,7 @@
       renderKPIs(current);
       renderChart(current, colors);
       renderTable(current, colors);
+      renderPeerCities();
       renderHistory();
     }
 
@@ -1790,6 +1991,15 @@
           renderTabs();
           render();
         }
+      });
+    });
+
+    document.querySelectorAll("#peerModeToggle .seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#peerModeToggle .seg-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        peerMode = btn.dataset.peermode;
+        renderPeerCities();
       });
     });
 
