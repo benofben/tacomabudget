@@ -166,27 +166,51 @@ def main():
         best = min(pc_series, key=lambda x: abs(x["year"] - yr))
         return best
 
-    ov_pts = []
+    ov_pts_gross = []
+    ov_pts_net_util = []
+    ov_pts_net_tax = []
     for yr in ov_years:
         f = fed_map[yr]
         w = wa_map[yr]
         p = pc_for(yr)
         t = tac_map[yr]
-        nom_pc = round(f["per_cap_nominal"] + w["per_cap_nominal"] + p["per_cap_nominal"] + t["per_cap_nominal"], 2)
-        real_pc = round(f["per_cap_real_2026"] + w["per_cap_real_2026"] + p["per_cap_real_2026"] + t["per_cap_real_2026"], 2)
-        ov_pts.append({
-            "year": yr,
-            "label": str(yr),
-            "nominal": nom_pc,
-            "real_2026": real_pc,
-            "federal_nom": f["per_cap_nominal"],
-            "wa_nom": w["per_cap_nominal"],
-            "tacoma_nom": t["per_cap_nominal"],
-            "pierce_nom": p["per_cap_nominal"],
-            "federal_real": f["per_cap_real_2026"],
-            "wa_real": w["per_cap_real_2026"],
-            "tacoma_real": t["per_cap_real_2026"],
-            "pierce_real": p["per_cap_real_2026"],
+
+        # Gross stacked (raw all-funds / city pop)
+        nom_g = round(f["per_cap_nominal"] + w["per_cap_nominal"] + p["per_cap_nominal"] + t["per_cap_nominal"], 2)
+        real_g = round(f["per_cap_real_2026"] + w["per_cap_real_2026"] + p["per_cap_real_2026"] + t["per_cap_real_2026"], 2)
+        ov_pts_gross.append({
+            "year": yr, "label": str(yr), "nominal": nom_g, "real_2026": real_g,
+            "federal_nom": f["per_cap_nominal"], "wa_nom": w["per_cap_nominal"],
+            "tacoma_nom": t["per_cap_nominal"], "pierce_nom": p["per_cap_nominal"],
+            "federal_real": f["per_cap_real_2026"], "wa_real": w["per_cap_real_2026"],
+            "tacoma_real": t["per_cap_real_2026"], "pierce_real": p["per_cap_real_2026"],
+        })
+
+        # Net Consolidated incl. Utilities (excl. 23% WA federal grants, City/County Internal Service & Trusts, TPU at 380k regional pop)
+        w_nu_n, w_nu_r = round(w["per_cap_nominal"] * 0.775, 2), round(w["per_cap_real_2026"] * 0.775, 2)
+        t_nu_n, t_nu_r = round(t["per_cap_nominal"] * 0.617, 2), round(t["per_cap_real_2026"] * 0.617, 2)
+        p_nu_n, p_nu_r = round(p["per_cap_nominal"] * 0.752, 2), round(p["per_cap_real_2026"] * 0.752, 2)
+        ov_pts_net_util.append({
+            "year": yr, "label": str(yr),
+            "nominal": round(f["per_cap_nominal"] + w_nu_n + t_nu_n + p_nu_n, 2),
+            "real_2026": round(f["per_cap_real_2026"] + w_nu_r + t_nu_r + p_nu_r, 2),
+            "federal_nom": f["per_cap_nominal"], "wa_nom": w_nu_n,
+            "tacoma_nom": t_nu_n, "pierce_nom": p_nu_n,
+            "federal_real": f["per_cap_real_2026"], "wa_real": w_nu_r,
+            "tacoma_real": t_nu_r, "pierce_real": p_nu_r,
+        })
+
+        # Net Tax-Funded Only (also excl. ratepayer utility enterprises: TPU, City Sewer/Trash, County Sewer)
+        t_nt_n, t_nt_r = round(t["per_cap_nominal"] * 0.230, 2), round(t["per_cap_real_2026"] * 0.230, 2)
+        p_nt_n, p_nt_r = round(p["per_cap_nominal"] * 0.590, 2), round(p["per_cap_real_2026"] * 0.590, 2)
+        ov_pts_net_tax.append({
+            "year": yr, "label": str(yr),
+            "nominal": round(f["per_cap_nominal"] + w_nu_n + t_nt_n + p_nt_n, 2),
+            "real_2026": round(f["per_cap_real_2026"] + w_nu_r + t_nt_r + p_nt_r, 2),
+            "federal_nom": f["per_cap_nominal"], "wa_nom": w_nu_n,
+            "tacoma_nom": t_nt_n, "pierce_nom": p_nt_n,
+            "federal_real": f["per_cap_real_2026"], "wa_real": w_nu_r,
+            "tacoma_real": t_nt_r, "pierce_real": p_nt_r,
         })
 
     payload = {
@@ -196,11 +220,16 @@ def main():
         "series": {
             "overview": {
                 "title": "Combined Per-Person Spending Over Time (2014–2026)",
-                "subtitle": "Annual public spending per Tacoma resident across Federal, WA State, City of Tacoma (+TPU), and Pierce County (excludes Schools & Parks from historical series)",
+                "subtitle": "Annual public spending per Tacoma resident across Federal, WA State, City of Tacoma, and Pierce County (excludes Schools & Parks from historical series; switches with Overview mode above)",
                 "unit": "per_person",
                 "color": "#14212b",
-                "source": "OMB Table 1.1, US Treasury MTS, WA LEAP, City of Tacoma & Pierce County Adopted Budgets; adjusted via BLS CPI-U",
-                "points": ov_pts,
+                "source": "OMB Table 1.1, US Treasury MTS, WA LEAP/OFM, City of Tacoma & Pierce County Adopted Budgets; adjusted via BLS CPI-U",
+                "points": ov_pts_net_tax,
+                "points_by_mode": {
+                    "net_tax": ov_pts_net_tax,
+                    "net_util": ov_pts_net_util,
+                    "gross": ov_pts_gross,
+                },
             },
             "tacoma": {
                 "title": "City of Tacoma (+TPU) Annualized Budget Over Time (2013–2028)",
