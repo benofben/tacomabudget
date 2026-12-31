@@ -166,6 +166,27 @@
       color: var(--muted);
       margin-top: 2px;
     }
+    .search-chart-all {
+      background: #eef5fb;
+      border-bottom: 2px solid #c6dcf0;
+      color: var(--accent);
+    }
+    .search-chart-all:hover {
+      background: #dfeef9;
+    }
+    .crumb.search-pill {
+      background: #1d5c8c;
+      color: #fff;
+      border-color: #1d5c8c;
+    }
+    .crumb.clear-btn {
+      background: #fff;
+      color: #b8433e;
+      border-color: #e3c2c0;
+    }
+    .crumb.clear-btn:hover {
+      background: #fdf2f2;
+    }
 
     .seg-control {
       display: inline-flex;
@@ -390,7 +411,7 @@
       <div class="breadcrumbs" id="breadcrumbs"></div>
       <div class="right-controls">
         <div class="search-wrap">
-          <input id="searchInput" class="search-input" type="text" placeholder="Search 1,100+ items (e.g., Homeless, Sidewalk, Cowlitz, Zoo)…" autocomplete="off" />
+          <input id="searchInput" class="search-input" type="text" placeholder="Search &amp; press Enter to chart (e.g., homeless, police, zoo)…" autocomplete="off" />
           <div id="searchResults" class="search-results"></div>
         </div>
         <div class="seg-control" id="viewToggle">
@@ -487,6 +508,8 @@
     let pathStack = []; // array of node objects from root to current
     let currentView = "donut";
     let flatIndex = [];
+    let leafIndex = [];
+    let activeSearchQuery = null;
 
     const fmtMoney = (v) => {
       if (v >= 1e9) return "$" + (v / 1e9).toFixed(2) + "B";
@@ -504,17 +527,67 @@
 
     function buildSearchIndex(node, ancestors = []) {
       const curPath = [...ancestors, node];
+      const isLeaf = !node.children || !node.children.length;
       if (ancestors.length > 0) {
-        flatIndex.push({
+        const entityName = curPath.length >= 2 ? curPath[1].name : "";
+        const pathStr = ancestors.slice(1).map(n => n.name).join(" › ");
+        const entry = {
           node,
           path: curPath,
+          entityName,
+          isLeaf,
           nameLower: node.name.toLowerCase(),
-          pathStr: ancestors.slice(1).map(n => n.name).join(" › ")
-        });
+          notesLower: (node.notes || "").toLowerCase(),
+          pathLower: pathStr.toLowerCase(),
+          pathStr
+        };
+        flatIndex.push(entry);
+        if (isLeaf) leafIndex.push(entry);
       }
       if (node.children) {
         node.children.forEach(c => buildSearchIndex(c, curPath));
       }
+    }
+
+    function findMatchingLeaves(query) {
+      const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      if (!terms.length) return [];
+      return leafIndex
+        .filter(item => {
+          const hay = item.nameLower + " " + item.pathLower + " " + item.notesLower;
+          return terms.every(t => hay.includes(t));
+        })
+        .sort((a, b) => b.node.value - a.node.value);
+    }
+
+    function openSearchChart(query) {
+      const q = query.trim();
+      if (!q) return;
+      const matches = findMatchingLeaves(q);
+      if (!matches.length) return;
+      activeSearchQuery = q;
+      const totalVal = matches.reduce((s, m) => s + m.node.value, 0);
+      const totalNative = matches.reduce((s, m) => s + (m.node.native_value || m.node.value), 0);
+      const virtualChildren = matches.map(m => ({
+        ...m.node,
+        _entityName: m.entityName,
+        _sourcePath: m.path,
+        _pathStr: m.pathStr,
+        children: [] // leaf items in search view; clicking table row jumps to real parent in tree
+      }));
+      const virtualNode = {
+        name: `Search: "${q}"`,
+        value: totalVal,
+        native_value: totalNative,
+        cycle: "Search Results (Annualized)",
+        category: `${matches.length} matching leaf items`,
+        notes: `All ${matches.length} non-overlapping leaf line items matching "${q}" across City of Tacoma, TPU, Tacoma Public Schools, and Parks Tacoma. Click any row in the table to jump to its place in the budget.`,
+        _isSearch: true,
+        children: virtualChildren
+      };
+      pathStack = [rootData, virtualNode];
+      searchResults.style.display = "none";
+      render();
     }
 
     function getEntityColor(stack) {
@@ -526,6 +599,19 @@
 
     function getChildColors(node, stack) {
       const kids = node.children || [];
+      if (node._isSearch) {
+        const entityCounts = {};
+        return kids.map((c, i) => {
+          const base = ENTITY_COLORS[c._entityName] || FALLBACK_PALETTE[i % FALLBACK_PALETTE.length];
+          const k = c._entityName || "other";
+          const idx = entityCounts[k] || 0;
+          entityCounts[k] = idx + 1;
+          const baseHsl = d3.hsl(base);
+          const h = (baseHsl.h + (idx % 5) * 10 - 12 + 360) % 360;
+          const l = Math.max(0.28, Math.min(0.70, 0.34 + (idx % 8) * 0.045));
+          return d3.hsl(h, Math.max(0.32, baseHsl.s), l).formatHex();
+        });
+      }
       if (stack.length === 1) {
         return kids.map((c, i) => ENTITY_COLORS[c.name] || FALLBACK_PALETTE[i % FALLBACK_PALETTE.length]);
       }
@@ -596,16 +682,30 @@
           el.appendChild(sep);
         }
         const btn = document.createElement("button");
-        btn.className = "crumb" + (idx === pathStack.length - 1 ? " active" : "");
+        const isLast = idx === pathStack.length - 1;
+        btn.className = "crumb" + (node._isSearch ? " search-pill" : (isLast ? " active" : ""));
         btn.textContent = idx === 0 ? "Tacoma All-In" : node.name;
-        if (idx < pathStack.length - 1) {
+        if (!isLast) {
           btn.onclick = () => {
+            activeSearchQuery = null;
             pathStack = pathStack.slice(0, idx + 1);
             render();
           };
         }
         el.appendChild(btn);
       });
+      if (pathStack[pathStack.length - 1]._isSearch) {
+        const clr = document.createElement("button");
+        clr.className = "crumb clear-btn";
+        clr.textContent = "✕ Clear Search";
+        clr.onclick = () => {
+          activeSearchQuery = null;
+          searchInput.value = "";
+          pathStack = [rootData];
+          render();
+        };
+        el.appendChild(clr);
+      }
     }
 
     function renderKPIs(node) {
@@ -881,11 +981,25 @@
 
       kids.forEach((c, idx) => {
         const hasKids = c.children && c.children.length > 0;
+        const canJump = Boolean(node._isSearch && c._sourcePath);
         const tr = document.createElement("tr");
-        tr.className = "data-row" + (hasKids ? " clickable" : "");
+        tr.className = "data-row" + ((hasKids || canJump) ? " clickable" : "");
         tr.dataset.idx = idx;
         if (hasKids) {
           tr.onclick = () => drillInto(c);
+        } else if (canJump) {
+          tr.onclick = () => {
+            activeSearchQuery = null;
+            const parentPath = c._sourcePath.slice(0, -1);
+            jumpToStack(parentPath);
+            const parent = parentPath[parentPath.length - 1];
+            const leafIdx = (parent.children || []).findIndex(ch => ch.name === c.name && ch.value === c.value);
+            if (leafIdx >= 0) {
+              highlightRow(leafIdx, true);
+              const row = document.querySelector(`tr[data-idx="${leafIdx}"]`);
+              if (row) row.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+          };
         }
         tr.innerHTML = `
           <td>
@@ -894,7 +1008,8 @@
               <div>
                 <span>${c.name}</span>
                 ${hasKids ? `<span class="drill-badge">▸ ${c.children.length}</span>` : ""}
-                ${c.category ? `<div class="cat-tag">${c.category}${c.ftes ? ` · ${c.ftes} FTE` : ""}</div>` : ""}
+                ${canJump ? `<span class="drill-badge">View in tree →</span>` : ""}
+                ${c._pathStr ? `<div class="cat-tag">${c._pathStr}</div>` : (c.category ? `<div class="cat-tag">${c.category}${c.ftes ? ` · ${c.ftes} FTE` : ""}</div>` : "")}
                 ${c.notes && !hasKids ? `<div class="cat-tag" style="color:#4a5862">${c.notes.slice(0, 120)}${c.notes.length > 120 ? "…" : ""}</div>` : ""}
               </div>
             </div>
@@ -926,24 +1041,52 @@
       });
     });
 
-    // Global Search
+    // Global Search + Search-to-Pie-Chart
     const searchInput = document.getElementById("searchInput");
     const searchResults = document.getElementById("searchResults");
+    searchInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        openSearchChart(searchInput.value);
+      } else if (e.key === "Escape") {
+        searchResults.style.display = "none";
+      }
+    });
     searchInput.addEventListener("input", () => {
-      const q = searchInput.value.trim().toLowerCase();
+      const qRaw = searchInput.value.trim();
+      const q = qRaw.toLowerCase();
       if (q.length < 2) {
         searchResults.style.display = "none";
         return;
       }
+      const leafMatches = findMatchingLeaves(qRaw);
+      const terms = q.split(/\s+/).filter(Boolean);
       const matches = flatIndex
-        .filter(item => item.nameLower.includes(q) || item.pathStr.toLowerCase().includes(q))
+        .filter(item => {
+          const hay = item.nameLower + " " + item.pathLower + " " + item.notesLower;
+          return terms.every(t => hay.includes(t));
+        })
         .sort((a, b) => b.node.value - a.node.value)
-        .slice(0, 25);
+        .slice(0, 22);
 
-      if (!matches.length) {
+      if (!matches.length && !leafMatches.length) {
         searchResults.innerHTML = `<div class="search-item"><div class="search-item-path">No matching budget items</div></div>`;
       } else {
         searchResults.innerHTML = "";
+        if (leafMatches.length) {
+          const leafTotal = leafMatches.reduce((s, m) => s + m.node.value, 0);
+          const chartAll = document.createElement("div");
+          chartAll.className = "search-item search-chart-all";
+          chartAll.innerHTML = `
+            <div class="search-item-top">
+              <span>Chart all ${leafMatches.length} matches for "${qRaw}" →</span>
+              <span>${fmtMoney(leafTotal)}/yr</span>
+            </div>
+            <div class="search-item-path">Press Enter to build a pie chart / treemap of all matching line items</div>
+          `;
+          chartAll.onclick = () => openSearchChart(qRaw);
+          searchResults.appendChild(chartAll);
+        }
         matches.forEach(m => {
           const div = document.createElement("div");
           div.className = "search-item";
@@ -956,8 +1099,8 @@
           `;
           div.onclick = () => {
             searchResults.style.display = "none";
+            activeSearchQuery = null;
             searchInput.value = "";
-            // If node has children, drill into it; if leaf, drill into its parent
             if (m.node.children && m.node.children.length) {
               jumpToStack(m.path);
             } else {
